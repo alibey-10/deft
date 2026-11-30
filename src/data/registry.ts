@@ -311,7 +311,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/ibelick/ui-skills/blob/main/skills/fixing-accessibility/SKILL.md',
     name: 'fixing-accessibility',
-    topics: ['accessibility', 'testing'],
+    topics: ['accessibility'],
     description:
       'Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.',
   },
@@ -397,7 +397,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/vuejs-ai/skills/main/skills/vue-debug-guides/SKILL.md',
     githubUrl: 'https://github.com/vuejs-ai/skills/blob/main/skills/vue-debug-guides/SKILL.md',
     name: 'vue-debug-guides',
-    topics: ['vue', 'testing', 'tooling'],
+    topics: ['vue', 'debugging'],
     description:
       'Practical debugging workflows for diagnosing and fixing Vue reactivity, rendering, and state issues.',
   },
@@ -1125,7 +1125,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/millionco/react-doctor/main/skills/react-doctor/SKILL.md',
     githubUrl: 'https://github.com/millionco/react-doctor/blob/main/skills/react-doctor/SKILL.md',
     name: 'react-doctor',
-    topics: ['react', 'testing', 'performance'],
+    topics: ['react', 'code-quality', 'performance'],
     description:
       'Run React Doctor to detect regressions in security, performance, correctness, and architecture, with score-based quality checks.',
   },
@@ -1199,7 +1199,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/AccessLint/claude-marketplace/blob/main/plugins/accesslint/skills/accessibility-inspect/SKILL.md',
     name: 'accessibility-inspect',
-    topics: ['accessibility', 'testing', 'interaction', 'color'],
+    topics: ['accessibility', 'testing', 'interaction'],
     description:
       "Manual accessibility pass on a live page: keyboard operation and focus order, screen-reader names and roles, reflow and zoom, reduced motion, form errors, and target size. Use for the checks a rule engine can't decide; it grades findings by evidence and severity but does not fix them.",
   },
@@ -1212,7 +1212,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/AccessLint/claude-marketplace/blob/main/plugins/accesslint/skills/accessibility-fix/SKILL.md',
     name: 'refactor',
-    topics: ['accessibility', 'testing'],
+    topics: ['accessibility'],
     description:
       "Compatibility listing for refactor installs from AccessLint's marketplace skill set.",
   },
@@ -1250,7 +1250,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/emilkowalski/skills/blob/main/skills/improve-animations/SKILL.md',
     files: ['AUDIT.md', 'PLAN-TEMPLATE.md'],
     name: 'improve-animations',
-    topics: ['motion', 'performance', 'testing'],
+    topics: ['motion', 'performance'],
     description:
       "Survey a codebase's animation and motion code as a senior motion advisor, then produce prioritized audit and self-contained implementation plans. Read-only on source code - it plans improvements, it does not apply them. Use when the user asks to improve animations, audit motion, make an app feel better, or wants a roadmap of animation fixes rather than a review of a single diff.",
   },
@@ -1600,7 +1600,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/pbakaus/impeccable/main/skill/reference/critique.md',
     githubUrl: 'https://github.com/pbakaus/impeccable/blob/main/skill/reference/critique.md',
     name: 'critique',
-    topics: ['testing', 'visual', 'taste'],
+    topics: ['visual', 'taste'],
     description:
       'Evaluate design quality with structured UX scoring, persona checks, and actionable remediation guidance.',
   },
@@ -1633,7 +1633,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/pbakaus/impeccable/main/skill/reference/harden.md',
     githubUrl: 'https://github.com/pbakaus/impeccable/blob/main/skill/reference/harden.md',
     name: 'harden',
-    topics: ['testing', 'systems'],
+    topics: ['testing', 'craft'],
     description:
       'Make interfaces production-ready with robust empty states, edge cases, errors, onboarding, and i18n resilience.',
   },
@@ -1666,7 +1666,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/pbakaus/impeccable/main/skill/reference/optimize.md',
     githubUrl: 'https://github.com/pbakaus/impeccable/blob/main/skill/reference/optimize.md',
     name: 'optimize',
-    topics: ['performance', 'testing'],
+    topics: ['performance'],
     description:
       'Diagnose and improve interface performance across rendering, motion smoothness, assets, and load speed.',
   },
@@ -1832,7 +1832,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/PrototyperAI/prototyper-ui/blob/main/apps/docs/skill/build-primitive/SKILL.md',
     name: 'build-primitive',
-    topics: ['react', 'accessibility', 'interaction', 'systems', 'testing'],
+    topics: ['react', 'accessibility', 'interaction', 'systems'],
     description:
       'Build foundational UI primitives from scratch with strong ARIA, keyboard, focus, and state handling.',
   },
@@ -1857,7 +1857,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/emilkowalski/skills/blob/main/skills/review-animations/SKILL.md',
     files: ['STANDARDS.md'],
     name: 'review-animations',
-    topics: ['motion', 'performance', 'testing', 'interaction'],
+    topics: ['motion', 'performance', 'interaction'],
     description:
       'Review animation quality, timing, and motion consistency with a production-critical eye.',
   },
@@ -1920,7 +1920,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md',
     files: ['AGENT-BRIEF.md', 'OUT-OF-SCOPE.md'],
     name: 'triage',
-    topics: ['tooling', 'testing', 'architecture'],
+    topics: ['tooling'],
     description: 'Moves issues through a structured triage state machine.',
   },
   {
@@ -1933,7 +1933,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md',
     files: ['HTML-REPORT.md'],
     name: 'improve-codebase-architecture',
-    topics: ['architecture', 'systems', 'testing'],
+    topics: ['architecture', 'code-quality'],
     description:
       'Scans a codebase for deepening opportunities and turns them into a prioritized visual report.',
   },
@@ -1965,7 +1965,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md',
     name: 'to-issues',
-    topics: ['architecture', 'tooling', 'testing'],
+    topics: ['tooling'],
     description: 'Breaks a plan or PRD into independently actionable issues.',
   },
   {
@@ -2014,7 +2014,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md',
     files: ['mocking.md', 'tests.md'],
     name: 'tdd',
-    topics: ['testing', 'tooling'],
+    topics: ['testing'],
     description: 'Red-green-refactor workflow for building features and fixes one slice at a time.',
   },
   {
@@ -2040,7 +2040,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md',
     files: ['DEEPENING.md', 'DESIGN-IT-TWICE.md'],
     name: 'codebase-design',
-    topics: ['architecture', 'systems', 'testing'],
+    topics: ['architecture', 'code-quality'],
     description: 'Guidance for designing deep modules with small interfaces and clean seams.',
   },
   {
@@ -2050,7 +2050,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/shadcn/improve/main/skills/improve/SKILL.md',
     githubUrl: 'https://github.com/shadcn/improve/blob/main/skills/improve/SKILL.md',
     name: 'improve',
-    topics: ['code-quality', 'architecture', 'testing'],
+    topics: ['code-quality', 'architecture'],
     description:
       'Survey any codebase as a senior advisor and produce prioritized, self-contained implementation plans for OTHER models/agents to execute. Strictly read-only on source code — never implements, fixes, or refactors anything itself. Use when asked to audit a codebase, find improvement opportunities (bugs, security, performance, test coverage, tech debt, migrations, DX), suggest features or take the project next, or generate handoff plans for another agent to implement.',
   },
@@ -2062,7 +2062,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/cursor/plugins/main/thermos/skills/thermo-nuclear-code-quality-review/SKILL.md',
     githubUrl: '',
     name: 'thermo-nuclear-code-quality-review',
-    topics: ['code-quality', 'architecture', 'testing'],
+    topics: ['code-quality', 'architecture'],
     description:
       'Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth.',
   },
@@ -2073,7 +2073,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/kitlangton/skills/main/skills/effect/SKILL.md',
     githubUrl: 'https://github.com/kitlangton/skills/blob/main/skills/effect/SKILL.md',
     name: 'effect',
-    topics: ['architecture', 'tooling', 'testing'],
+    topics: ['architecture'],
     description:
       'Opinionated guidance for building production TypeScript applications with Effect v4, including workflows, services, layers, schemas, configuration, scheduling, caching, streams, HTTP clients, and tests.',
   },
@@ -2361,7 +2361,7 @@ const registrySource: RegistrySourceSkill[] = [
       'RESPONSE.md',
     ],
     name: 'linear-monitor',
-    topics: ['tooling', 'testing', 'architecture'],
+    topics: ['tooling'],
     description:
       'Health-check Linear projects for slipping dates, stale in-progress work, orphan issues, and tracking anti-patterns.',
   },
@@ -2478,7 +2478,7 @@ const registrySource: RegistrySourceSkill[] = [
       'semantics-and-aria.md',
     ],
     name: 'better-accessibility',
-    topics: ['accessibility', 'interaction', 'testing'],
+    topics: ['accessibility', 'interaction'],
     description:
       'Review and improve focus states, keyboard support, ARIA, forms, screen readers, hit areas, and motion accessibility.',
   },
@@ -2530,7 +2530,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/jakubkrehel/skills/blob/main/skills/interface-review/SKILL.md',
     files: ['removed-signals.md', 'scope-resolution.md'],
     name: 'interface-review',
-    topics: ['craft', 'visual', 'testing', 'code-quality'],
+    topics: ['craft', 'visual', 'accessibility'],
     description:
       'Interface review of a change rather than a screen: uncommitted work, the current branch, or a pull request. Covers interface quality, not correctness, tests, or security.',
   },
@@ -2945,7 +2945,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/Superfuture/design-review/blob/main/design-review/skills/design-review/SKILL.md',
     files: ['checklist.md'],
     name: 'design-review',
-    topics: ['visual', 'craft', 'accessibility', 'testing'],
+    topics: ['visual', 'craft', 'accessibility'],
     description:
       'Run a sharp, prioritized design critique of a UI — a URL, a screenshot/image, or a component file — covering visual hierarchy, typography, spacing, color & contrast, motion, component states, responsiveness, accessibility, and brand consistency. Returns findings ranked from blocking to polish, each with a specific fix; can optionally apply the fixes to code. Use when the user asks to review/critique a design, page, screen, component, or screenshot, or to check craft/accessibility before shipping.',
   },
@@ -3285,7 +3285,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/state-machine/SKILL.md',
     githubUrl: 'https://github.com/jakubkrehel/skills/blob/main/skills/state-machine/SKILL.md',
     name: 'state-machine',
-    topics: ['craft', 'interaction', 'testing'],
+    topics: ['craft', 'interaction'],
     description:
       'Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.',
   },
@@ -3733,7 +3733,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/humanlayer/skills/blob/main/plugins/narrow-react-prop-types/skills/narrow-react-prop-types/SKILL.md',
     name: 'narrow-react-prop-types',
-    topics: ['react', 'code-quality', 'testing'],
+    topics: ['react', 'code-quality'],
     description:
       'Narrow React component prop types to match live code paths instead of widened story, mock, or test contracts.',
   },
@@ -3783,7 +3783,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/microsoft/playwright-cli/blob/main/.claude/skills/dev/SKILL.md',
     files: ['release.md', 'roll.md'],
     name: 'dev',
-    topics: ['tooling', 'testing'],
+    topics: ['tooling'],
     description:
       'Development workflows for the playwright-cli repository, including rolling Playwright dependencies and preparing releases.',
   },
@@ -4816,7 +4816,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/addyosmani/agent-skills/blob/main/skills/browser-testing-with-devtools/SKILL.md',
     name: 'browser-testing-with-devtools',
-    topics: ['testing', 'tooling'],
+    topics: ['testing', 'debugging'],
     description:
       'Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser. Use when you need to inspect the DOM, capture console errors, analyze network requests, profile performance, or verify visual output with real runtime data. Requires the chrome-devtools MCP server to be configured.',
   },
