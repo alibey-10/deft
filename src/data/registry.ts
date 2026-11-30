@@ -29,7 +29,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/ibelick/ui-skills/main/skills/ui-skills-root/SKILL.md',
     githubUrl: 'https://github.com/ibelick/ui-skills/blob/main/skills/ui-skills-root/SKILL.md',
     name: 'ui-skills-root',
-    topics: ['systems', 'tooling', 'architecture'],
+    topics: ['tooling'],
     description:
       'Use when the user needs UI help and you must route by topic, stack, and intent to the smallest useful set of UI skills.',
   },
@@ -52,7 +52,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/ibelick/ui-skills/main/skills/create-design-md/SKILL.md',
     githubUrl: 'https://github.com/ibelick/ui-skills/blob/main/skills/create-design-md/SKILL.md',
     name: 'create-design-md',
-    topics: ['systems', 'tooling', 'visual'],
+    topics: ['systems', 'visual'],
     description:
       'Create or update a DESIGN.md from an existing product repository or public website, with evidence-based design tokens and guidance.',
   },
@@ -119,7 +119,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/tailwindcss/SKILL.md',
     files: ['REFERENCES.md'],
     name: 'tailwindcss',
-    topics: ['systems', 'tooling'],
+    topics: ['systems', 'visual'],
     description:
       'Use when you are implementing UI with Tailwind and want reusable, practical utility-first patterns.',
   },
@@ -323,7 +323,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/ibelick/ui-skills/main/skills/fixing-metadata/SKILL.md',
     githubUrl: 'https://github.com/ibelick/ui-skills/blob/main/skills/fixing-metadata/SKILL.md',
     name: 'fixing-metadata',
-    topics: ['architecture', 'tooling'],
+    topics: ['code-quality'],
     description:
       'Audit and fix page metadata including titles, meta descriptions, Open Graph, Twitter cards, canonical URLs, and JSON-LD structured data. Use when shipping new pages or fixing SEO and social preview issues.',
   },
@@ -373,7 +373,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/vuejs-ai/skills/blob/main/skills/create-adaptable-composable/SKILL.md',
     name: 'create-adaptable-composable',
-    topics: ['vue', 'tooling'],
+    topics: ['vue'],
     description:
       'Create library-grade Vue composables that support plain values, refs, and getters with predictable reactivity.',
   },
@@ -410,7 +410,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/vuejs-ai/skills/blob/main/skills/vue-jsx-best-practices/SKILL.md',
     name: 'vue-jsx-best-practices',
-    topics: ['vue', 'tooling'],
+    topics: ['vue'],
     description: 'Guidance for writing robust, type-safe, and readable Vue components using JSX.',
   },
   {
@@ -422,7 +422,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/vuejs-ai/skills/blob/main/skills/vue-options-api-best-practices/SKILL.md',
     name: 'vue-options-api-best-practices',
-    topics: ['vue', 'tooling'],
+    topics: ['vue'],
     description:
       'Best practices for structuring and scaling Vue applications built with the Options API.',
   },
@@ -695,7 +695,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-loaders/SKILL.md',
     name: 'threejs-loaders',
-    topics: ['threejs', 'tooling', 'performance'],
+    topics: ['threejs', 'performance'],
     description:
       'Three.js asset loading patterns for GLTF, textures, HDR assets, async loading, and progress handling.',
   },
@@ -845,7 +845,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/antfu/skills/main/skills/antfu/SKILL.md',
     githubUrl: 'https://github.com/antfu/skills/blob/main/skills/antfu/SKILL.md',
     name: 'antfu',
-    topics: ['tooling', 'performance'],
+    topics: ['tooling'],
     description:
       "Anthony Fu's opinionated tooling and conventions for JavaScript/TypeScript projects.",
   },
@@ -881,7 +881,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/antfu/skills/blob/main/skills/pnpm/SKILL.md',
     files: ['GENERATION.md'],
     name: 'pnpm',
-    topics: ['tooling', 'performance'],
+    topics: ['tooling'],
     description:
       'pnpm package manager guidance for strict dependency resolution, workspaces, catalogs, patches, and overrides.',
   },
@@ -903,7 +903,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/rolldown/tsdown/main/skills/tsdown/SKILL.md',
     githubUrl: 'https://github.com/rolldown/tsdown/blob/main/skills/tsdown/SKILL.md',
     name: 'tsdown',
-    topics: ['tooling', 'performance'],
+    topics: ['tooling'],
     description:
       'Bundle TypeScript and JavaScript libraries with tsdown, including declarations and multi-format builds.',
   },
@@ -914,7 +914,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/vercel/turborepo/main/skills/turborepo/SKILL.md',
     githubUrl: 'https://github.com/vercel/turborepo/blob/main/skills/turborepo/SKILL.md',
     name: 'turborepo',
-    topics: ['tooling', 'performance'],
+    topics: ['tooling'],
     description:
       'Turborepo monorepo build system guidance for pipelines, caching, filtering, CI, and package boundaries.',
   },
@@ -926,7 +926,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/antfu/skills/blob/main/skills/unocss/SKILL.md',
     files: ['GENERATION.md'],
     name: 'unocss',
-    topics: ['tooling', 'visual'],
+    topics: ['tooling'],
     description:
       'UnoCSS atomic CSS engine guidance for rules, shortcuts, and presets like Wind, Icons, and Attributify.',
   },
@@ -938,7 +938,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/antfu/skills/blob/main/skills/vite/SKILL.md',
     files: ['GENERATION.md'],
     name: 'vite',
-    topics: ['tooling', 'performance'],
+    topics: ['tooling'],
     description:
       'Vite configuration and plugin guidance, including SSR and Vite 8 Rolldown migration patterns.',
   },
@@ -985,7 +985,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/vueuse/vueuse/main/skills/vueuse-functions/SKILL.md',
     githubUrl: 'https://github.com/vueuse/vueuse/blob/main/skills/vueuse-functions/SKILL.md',
     name: 'vueuse-functions',
-    topics: ['vue', 'tooling'],
+    topics: ['vue'],
     description: 'Apply VueUse composables to build concise, maintainable Vue and Nuxt features.',
   },
   {
@@ -1287,7 +1287,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/emilkowalski/skills/blob/main/skills/ask-sonner/SKILL.md',
     files: ['API.md'],
     name: 'ask-sonner',
-    topics: ['react', 'interaction', 'tooling'],
+    topics: ['react', 'interaction'],
     description:
       "Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons, positioning and multiple toasters. Use when working with Sonner or troubleshooting it — toasts that don't appear, appear twice, lose their styles, ignore Tailwind classes, sit behind a modal, or don't follow dark mode.",
   },
@@ -1310,7 +1310,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/Jane-xiaoer/claude-skill-web-clone/main/SKILL.md',
     githubUrl: 'https://github.com/Jane-xiaoer/claude-skill-web-clone/blob/main/SKILL.md',
     name: 'web-clone',
-    topics: ['architecture', 'tooling'],
+    topics: ['visual', '3d'],
     description:
       '网站复刻 / 克隆方法论。Use when the user says to clone, reproduce, or recreate a website or WebGL/Canvas/Three.js effect. Covers source-first reconstruction, repo scaffolding, reverse engineering, implementation paths, and verification for static sites, content sites, and heavy front-end experiences.',
   },
@@ -1783,7 +1783,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/saadeghi/daisyui/master/skills/daisyui/SKILL.md',
     githubUrl: 'https://github.com/saadeghi/daisyui/blob/master/skills/daisyui/SKILL.md',
     name: 'daisyui',
-    topics: ['visual', 'tooling'],
+    topics: ['systems', 'visual'],
     description:
       'Official daisyUI component library skill, providing docs, class names, examples and code examples to generate better daisyUI code.',
   },
@@ -1895,7 +1895,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md',
     files: ['PHASE-BOUNDARIES.md'],
     name: 'ask-matt',
-    topics: ['tooling', 'architecture'],
+    topics: ['tooling'],
     description: 'Router that picks the right Matt Pocock engineering flow for the current task.',
   },
   {
@@ -1907,7 +1907,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md',
     name: 'grill-with-docs',
-    topics: ['architecture', 'systems', 'tooling'],
+    topics: ['architecture'],
     description:
       'Sharpens the domain model and updates supporting docs while grilling through design choices.',
   },
@@ -1953,7 +1953,7 @@ const registrySource: RegistrySourceSkill[] = [
       'triage-labels.md',
     ],
     name: 'setup-matt-pocock-skills',
-    topics: ['tooling', 'architecture'],
+    topics: ['tooling'],
     description: 'One-time repo setup for the engineering skill workflow and related conventions.',
   },
   {
@@ -1976,7 +1976,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/to-spec/SKILL.md',
     githubUrl: 'https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md',
     name: 'to-prd',
-    topics: ['architecture', 'tooling'],
+    topics: ['tooling'],
     description: 'Turns a conversation into a PRD and publishes it to the issue tracker.',
   },
   {
@@ -2171,7 +2171,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-utils/SKILL.md',
     githubUrl: 'https://github.com/greensock/gsap-skills/blob/main/skills/gsap-utils/SKILL.md',
     name: 'gsap-utils',
-    topics: ['motion', 'tooling'],
+    topics: ['motion'],
     description:
       'Official gsap.utils guidance for clamp, mapRange, snap, distribute, selector scoping, and other animation math helpers.',
   },
@@ -2261,7 +2261,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/iart-ai/web-animation-skills/blob/main/skills/lottie-animation/SKILL.md',
     name: 'lottie-animation',
-    topics: ['motion', 'tooling'],
+    topics: ['motion'],
     description:
       'Lottie and dotLottie integration guidance for playback control, interactivity, runtime theming, and cross-platform export workflows.',
   },
@@ -2304,7 +2304,7 @@ const registrySource: RegistrySourceSkill[] = [
       'RESPONSE.md',
     ],
     name: 'linear-methodology',
-    topics: ['tooling', 'architecture'],
+    topics: ['tooling'],
     description:
       'Route Linear tracking work through a methodology for setting up, syncing, monitoring, and maintaining honest project data.',
   },
@@ -2323,7 +2323,7 @@ const registrySource: RegistrySourceSkill[] = [
       'RESPONSE.md',
     ],
     name: 'linear-setup',
-    topics: ['tooling', 'architecture', 'systems'],
+    topics: ['tooling'],
     description:
       'Bootstrap or extend Linear project tracking with evidence-based backfill, milestones, dependencies, and repository discipline.',
   },
@@ -2342,7 +2342,7 @@ const registrySource: RegistrySourceSkill[] = [
       'RESPONSE.md',
     ],
     name: 'linear-sync',
-    topics: ['tooling', 'architecture', 'debugging'],
+    topics: ['tooling'],
     description:
       'Audit and rescue an existing Linear project by reconciling its issues, milestones, dependencies, and tracking protocol with repository reality.',
   },
@@ -2381,7 +2381,7 @@ const registrySource: RegistrySourceSkill[] = [
       'RESPONSE.md',
     ],
     name: 'linear-discipline',
-    topics: ['tooling', 'code-quality'],
+    topics: ['tooling'],
     description:
       'Keep Linear tracking honest during development with search-before-create, lifecycle updates, and close-the-loop discipline.',
   },
@@ -2394,7 +2394,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/tjcages/linear/blob/main/skills/linear-finish-install/SKILL.md',
     files: ['ALWAYS_ON.md', 'AUTH.md', 'AUTOMATION.md', 'RESPONSE.md'],
     name: 'linear-finish-install',
-    topics: ['tooling', 'architecture'],
+    topics: ['tooling'],
     description:
       'Complete Linear tracking installation by writing always-on rules and verifying Linear MCP authentication.',
   },
@@ -2432,7 +2432,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/emilkowalski/skills/main/skills/pick-ui-library/SKILL.md',
     githubUrl: 'https://github.com/emilkowalski/skills/blob/main/skills/pick-ui-library/SKILL.md',
     name: 'pick-ui-library',
-    topics: ['tooling', 'architecture'],
+    topics: ['tooling', 'systems'],
     description:
       'Choose an opinionated, trusted library for common frontend tasks including components, motion, charts, interaction, state, and styling.',
   },
@@ -2553,7 +2553,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/github/gh-stack/main/skills/gh-stack/SKILL.md',
     githubUrl: 'https://github.com/github/gh-stack/blob/main/skills/gh-stack/SKILL.md',
     name: 'gh-stack',
-    topics: ['tooling', 'architecture', 'code-quality'],
+    topics: ['tooling'],
     description:
       'Manage stacked branches and dependent pull requests with the gh stack GitHub CLI extension.',
   },
@@ -2565,7 +2565,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/AminBlg/SimpleEnglish/main/skills/simple-english/SKILL.md',
     githubUrl: 'https://github.com/AminBlg/SimpleEnglish/blob/main/skills/simple-english/SKILL.md',
     name: 'simple-english',
-    topics: ['tooling', 'code-quality', 'craft'],
+    topics: ['craft'],
     description:
       'Write or rewrite technical text with ASD-STE100 Simplified Technical English for clear, unambiguous, translation-friendly documentation and interface copy.',
   },
@@ -2726,7 +2726,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/petergyang/human-review/main/src/SKILL.md',
     githubUrl: 'https://github.com/petergyang/human-review/blob/main/src/SKILL.md',
     name: 'human-review',
-    topics: ['tooling', 'craft'],
+    topics: ['tooling'],
     description:
       'Open HTML, Markdown, or localhost pages in the browser so the user can edit text directly, leave anchored comments, and send all feedback back in one batch.',
   },
@@ -2737,7 +2737,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/hardikpandya/stop-slop/main/SKILL.md',
     githubUrl: 'https://github.com/hardikpandya/stop-slop/blob/main/SKILL.md',
     name: 'stop-slop',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Remove AI writing patterns from prose when drafting, editing, or reviewing text to eliminate predictable AI tells.',
   },
@@ -2750,7 +2750,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/petergyang/no-ai-slop/blob/main/skills/no-ai-slop/SKILL.md',
     files: ['eval.md'],
     name: 'no-ai-slop',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Edit drafts into sharper, more human writing while preserving personal voice, or detect AI-slop patterns without rewriting.',
   },
@@ -2761,7 +2761,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/blader/humanizer/main/SKILL.md',
     githubUrl: 'https://github.com/blader/humanizer/blob/main/SKILL.md',
     name: 'humanizer',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       "Rewrite AI-sounding text so it reads naturally without changing meaning, based on Wikipedia's signs of AI writing.",
   },
@@ -2772,7 +2772,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/cursor/plugins/main/pstack/skills/unslop/SKILL.md',
     githubUrl: 'https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md',
     name: 'unslop',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Cut AI tells from any writing by editing text to remove machine patterns and restore a more human voice.',
   },
@@ -2786,7 +2786,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/ehmo/slopkit/blob/main/plugins/slopbeth/skills/slopbeth/SKILL.md',
     files: ['BENCHMARKS.md'],
     name: 'slopbeth',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Remove AI-writing tells from prose while preserving meaning, voice, and density during drafting, editing, or review.',
   },
@@ -2798,7 +2798,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/Aboudjem/humanizer-skill/main/skills/humanizer/SKILL.md',
     githubUrl: 'https://github.com/Aboudjem/humanizer-skill/blob/main/skills/humanizer/SKILL.md',
     name: 'humanizer',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Detect 53 AI writing patterns and rewrite text in five voice profiles, with optional scoring and in-place Markdown editing.',
   },
@@ -2809,7 +2809,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/stephenturner/skills/main/deslop/SKILL.md',
     githubUrl: 'https://github.com/stephenturner/skills/blob/main/deslop/SKILL.md',
     name: 'deslop',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Remove AI writing patterns from prose so drafts, edits, and reviews sound like a specific human wrote them.',
   },
@@ -2821,7 +2821,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/elithrar/dotfiles/main/.agents/skills/anti-slop/SKILL.md',
     githubUrl: 'https://github.com/elithrar/dotfiles/blob/main/.agents/skills/anti-slop/SKILL.md',
     name: 'anti-slop',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       "Detect and remove AI writing tells from prose while preserving the author's voice in blogs, docs, emails, and reports.",
   },
@@ -2832,7 +2832,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/aashaexo/soundshuman/main/SKILL.md',
     githubUrl: 'https://github.com/aashaexo/soundshuman/blob/main/SKILL.md',
     name: 'humanize',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Remove signs of AI-generated writing from prose and audit docs folders for slop across content, language, style, and rhetoric.',
   },
@@ -2845,7 +2845,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/jalaalrd/anti-ai-slop-writing/blob/main/skills/anti-ai-slop-writing/SKILL.md',
     name: 'anti-ai-slop-writing',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['craft'],
     description:
       'Produce human-sounding text that avoids detectable AI patterns with banned vocabulary, structural variety, and voice calibration.',
   },
@@ -2856,7 +2856,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/Leonxlnx/unlazy/main/SKILL.md',
     githubUrl: 'https://github.com/Leonxlnx/unlazy/blob/main/SKILL.md',
     name: 'unlazy',
-    topics: ['tooling', 'code-quality', 'craft'],
+    topics: ['tooling', 'code-quality'],
     description:
       'Anti-laziness execution discipline that finishes substantial tasks through gate files and runnable checks instead of premature done reports.',
   },
@@ -2867,7 +2867,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/luchasarie/bro-skill/main/SKILL.md',
     githubUrl: 'https://github.com/luchasarie/bro-skill/blob/main/SKILL.md',
     name: 'bro',
-    topics: ['craft', 'interaction', 'tooling'],
+    topics: ['tooling'],
     description:
       'Re-explain the previous assistant message in a much simpler, plain-language version when the last answer was too dense.',
   },
@@ -2917,7 +2917,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/openai/skills/main/skills/.curated/define-goal/SKILL.md',
     githubUrl: 'https://github.com/openai/skills/blob/main/skills/.curated/define-goal/SKILL.md',
     name: 'define-goal',
-    topics: ['tooling', 'architecture'],
+    topics: ['tooling'],
     description:
       'Help the user define a concrete, measurable goal before starting work, especially when they ask to use the goal tool, create a goal, set an objective, clarify success criteria, or turn a fuzzy intention into a quantitative outcome. Use this skill for goal creation and goal refinement only; it does not manage durable snapshots, decision logs, or long-running execution artifacts.',
   },
@@ -2956,7 +2956,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/iannuttall/seo/main/skills/seo/SKILL.md',
     githubUrl: 'https://github.com/iannuttall/seo/blob/main/skills/seo/SKILL.md',
     name: 'seo',
-    topics: ['tooling', 'performance'],
+    topics: ['tooling'],
     description:
       'Use for SEO audits, rankings, keyword research, indexing, metadata, Search Console, GA4, and AI search visibility. Routes to evidence-backed reports through the local SEO CLI and MCP server.',
   },
@@ -3613,7 +3613,7 @@ const registrySource: RegistrySourceSkill[] = [
       'wrapper-shapes.md',
     ],
     name: 'migrate-radix-to-base',
-    topics: ['react', 'systems', 'tooling', 'shadcn-ui-development'],
+    topics: ['react', 'systems', 'shadcn-ui-development'],
     description:
       'Migrate React projects and shadcn components from Radix UI to Base UI, handling route objects, consumer props, and progressive wrapper migration.',
   },
@@ -3635,7 +3635,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/coldteadotai/pr-lens/main/skills/pr-lens/SKILL.md',
     githubUrl: 'https://github.com/coldteadotai/pr-lens/blob/main/skills/pr-lens/SKILL.md',
     name: 'pr-lens',
-    topics: ['visual', 'systems', 'tooling'],
+    topics: ['tooling'],
     description:
       'Draw a code change or system as an animated architecture or data-flow diagram for comprehension, pull requests, or standalone explanation.',
   },
@@ -3681,7 +3681,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/SidKH/term-radar/main/term-radar/SKILL.md',
     githubUrl: 'https://github.com/SidKH/term-radar/blob/main/term-radar/SKILL.md',
     name: 'term-radar',
-    topics: ['tooling', 'craft'],
+    topics: ['tooling'],
     description:
       'When a user describes a concept that matches an established term of art, append a concise Term radar link with a Google Images reference for that term.',
   },
@@ -3694,7 +3694,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/humanlayer/skills/blob/main/plugins/build-iterated-agentic-loop/skills/build-iterated-agentic-loop/SKILL.md',
     name: 'build-iterated-agentic-loop',
-    topics: ['systems', 'tooling', 'architecture'],
+    topics: ['tooling'],
     description:
       'Build a repo-local skill and install a matching iterated coding-agent GitHub Actions workflow, prompt, memory file, and reference templates.',
   },
@@ -3707,7 +3707,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/humanlayer/skills/blob/main/plugins/design-control-loop/skills/design-control-loop/SKILL.md',
     name: 'design-control-loop',
-    topics: ['systems', 'architecture', 'tooling'],
+    topics: ['tooling'],
     description:
       'Interview the user to design an agentic control loop tailored to their codebase, then build locally runnable components plus a scheduled coding-agent workflow.',
   },
@@ -3720,7 +3720,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/humanlayer/skills/blob/main/plugins/improve-claude-md/skills/improve-claude-md/SKILL.md',
     name: 'improve-claude-md',
-    topics: ['craft', 'tooling', 'systems'],
+    topics: ['tooling'],
     description:
       'Improve a CLAUDE.md file using `<important if>` blocks to improve instruction adherence and reduce ignored context.',
   },
@@ -3746,7 +3746,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/coldteadotai/pr-lens/blob/main/packages/agent-skill/SKILL.md',
     files: ['manual.md'],
     name: 'agent-skill',
-    topics: ['visual', 'systems', 'tooling'],
+    topics: ['tooling'],
     description:
       'Package-distributed PR Lens skill for drawing code changes or systems as animated architecture and data-flow diagrams.',
   },
@@ -3770,7 +3770,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/ehmo/slopkit/blob/main/plugins/slopgent/skills/slopgent/SKILL.md',
     name: 'slopgent',
-    topics: ['craft', 'taste', 'tooling'],
+    topics: ['tooling'],
     description:
       "Shape the agent's own replies to be honest, action-first, and plain-language without dropping load-bearing precision or real uncertainty.",
   },
@@ -3818,7 +3818,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-api-dev/SKILL.md',
     name: 'gemini-api-dev',
-    topics: ['tooling', 'systems'],
+    topics: ['tooling'],
     description:
       'Write code that calls the Gemini API for text generation, chat, multimodal understanding, image and video generation, streaming, function calling, structured output, and agent workflows in Python and TypeScript.',
   },
@@ -3831,7 +3831,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-live-api-dev/SKILL.md',
     name: 'gemini-live-api-dev',
-    topics: ['tooling', 'systems'],
+    topics: ['tooling'],
     description:
       'Build real-time, bidirectional streaming applications with the Gemini Live API, including WebSocket audio, video, and text, VAD, session management, and ephemeral client auth tokens.',
   },
@@ -3844,7 +3844,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-omni-flash-api/SKILL.md',
     name: 'gemini-omni-flash-api',
-    topics: ['video', 'tooling'],
+    topics: ['video'],
     description:
       'Generative video editing, text-to-video, image-referenced video, frame transitions, and extensions using Gemini Omni 1.1 Flash via the official google-genai SDK.',
   },
@@ -3894,7 +3894,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/humanlayer/skills/blob/main/plugins/visual-pr/skills/visual-pr/SKILL.md',
     name: 'visual-pr',
-    topics: ['visual', 'craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Create or update a pull request description that helps reviewers understand why the change exists and the shape of the implementation.',
   },
@@ -3906,7 +3906,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/joe-bell/skills/main/skills/letterboxd-diary/SKILL.md',
     githubUrl: 'https://github.com/joe-bell/skills/blob/main/skills/letterboxd-diary/SKILL.md',
     name: 'letterboxd-diary',
-    topics: ['tooling', 'craft'],
+    topics: ['tooling'],
     description:
       'Fetch recently watched films from a Letterboxd member diary RSS feed and render them as a compact markdown list.',
   },
@@ -4032,7 +4032,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://www.danny.md/skills/screenshot/raw',
     githubUrl: 'https://www.danny.md/skills/screenshot',
     name: 'screenshot',
-    topics: ['tooling', 'visual'],
+    topics: ['tooling'],
     description:
       'Capture a screenshot of any rendered web page in headless Chrome — full page, viewport, section, or element — for review and motion pipelines.',
   },
@@ -4107,7 +4107,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/heygen-com/hyperframes/blob/main/skills/remotion-to-hyperframes/SKILL.md',
     name: 'remotion-to-hyperframes',
-    topics: ['video', 'remotion', 'tooling'],
+    topics: ['video', 'remotion'],
     description:
       'Port an existing Remotion React composition source to HyperFrames HTML when explicitly asked to migrate.',
   },
@@ -4204,7 +4204,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/memex-lab/product-launch-video-skill/blob/main/skills/gemini-tts/SKILL.md',
     name: 'gemini-tts',
-    topics: ['video', 'tooling'],
+    topics: ['video'],
     description:
       'Generate speech and voiceovers with Google Gemini TTS for narration, podcasts, and product video voice tracks.',
   },
@@ -4300,7 +4300,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/remotion-dev/skills/blob/main/skills/remotion-multimedia/SKILL.md',
     files: ['get-audio-duration.md', 'get-video-dimensions.md', 'get-video-duration.md'],
     name: 'remotion-multimedia',
-    topics: ['video', 'remotion', 'tooling'],
+    topics: ['video', 'remotion'],
     description: 'Work with audio, video, and mixed media assets in Remotion compositions.',
   },
   {
@@ -4370,7 +4370,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/humanlayer/skills/main/plugins/rpi/skills/rpi/SKILL.md',
     githubUrl: 'https://github.com/humanlayer/skills/blob/main/plugins/rpi/skills/rpi/SKILL.md',
     name: 'rpi',
-    topics: ['craft', 'architecture', 'tooling'],
+    topics: ['tooling'],
     description:
       'Research, design, and implement workflow: phased documents for exploring a change, choosing PRD or TDD paths, then implementing.',
   },
@@ -4829,7 +4829,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand/SKILL.md',
     name: 'understand',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Analyze a codebase to produce an interactive knowledge graph for understanding architecture, components, and relationships',
   },
@@ -4842,7 +4842,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-chat/SKILL.md',
     name: 'understand-chat',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Use when you need to ask questions about a codebase or understand code using a knowledge graph',
   },
@@ -4855,7 +4855,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-dashboard/SKILL.md',
     name: 'understand-dashboard',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description: "Launch the interactive web dashboard to visualize a codebase's knowledge graph",
   },
   {
@@ -4867,7 +4867,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-diff/SKILL.md',
     name: 'understand-diff',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Use when you need to analyze git diffs or pull requests to understand what changed, affected components, and risks',
   },
@@ -4880,7 +4880,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-domain/SKILL.md',
     name: 'understand-domain',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Extract business domain knowledge from a codebase and generate an interactive domain flow graph. Works standalone (lightweight scan) or derives from an existing /understand knowledge graph.',
   },
@@ -4893,7 +4893,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-explain/SKILL.md',
     name: 'understand-explain',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Use when you need a deep-dive explanation of a specific file, function, or module in the codebase',
   },
@@ -4919,7 +4919,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-knowledge/SKILL.md',
     name: 'understand-knowledge',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Analyze a Karpathy-pattern LLM wiki knowledge base and generate an interactive knowledge graph with entity extraction, implicit relationships, and topic clustering.',
   },
@@ -4932,7 +4932,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-onboard/SKILL.md',
     name: 'understand-onboard',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Use when you need to generate an onboarding guide for new team members joining a project',
   },
@@ -7914,7 +7914,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/superdesigndev/treg/main/skills/rea-growth/SKILL.md',
     githubUrl: 'https://github.com/superdesigndev/treg/blob/main/skills/rea-growth/SKILL.md',
     name: 'rea-growth',
-    topics: ['craft', 'tooling'],
+    topics: ['tooling'],
     description:
       'Use when the user wants to know how a company gets its users, reverse engineer a competitor\'s growth or distribution, copy what a winning company does on each channel, or study a brand\'s content strategy (titles, thumbnails, covers, captions, graphics) on YouTube, TikTok, Instagram, X, LinkedIn or Reddit. Also for "how did X grow", "teardown of X\'s marketing", "what content works for X".',
   },
@@ -7982,7 +7982,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/elayadesign/ai-design-skills/blob/main/skills/figma-designer/SKILL.md',
     name: 'figma-designer',
-    topics: ['visual', 'systems', 'tooling'],
+    topics: ['visual', 'systems'],
     description:
       "Design inside Figma the way this designer does: real variables, text styles, auto layout and components, on a fixed visual system (Tailwind type and radius scale, spacing tokens, two-layer color tokens, button and state rules). Use this skill whenever you create, edit or review anything in a Figma file through the Figma MCP: screens, landing pages, components, mockups, design systems, tokens, or any UI. Use it even when the user doesn't name the skill and only says things like 'design a page in Figma', 'make a button component', 'mock this up' or shares a figma.com link. Load it before writing any use_figma code.",
   },
@@ -8110,7 +8110,7 @@ const registrySource: RegistrySourceSkill[] = [
       'references/research-methods.md',
     ],
     name: 'appllama-usage',
-    topics: ['tooling', 'visual', 'react-native'],
+    topics: ['tooling', 'visual'],
     description:
       'Use the Appllama MCP well: research real top-grossing mobile apps, their screens, flows, and UI elements, then build from what you learn. Load when the Appllama MCP is connected and the task involves building a mobile app or screen, researching app design patterns, studying onboarding, paywall, or feature flows, or improving an existing screen.',
   },
