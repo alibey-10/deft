@@ -1467,18 +1467,6 @@ const registrySource: RegistrySourceSkill[] = [
       'Editorial minimal interfaces with monochrome palettes, typographic contrast, and restrained visuals.',
   },
   {
-    slug: 'output-skill',
-    user: 'Leonxlnx',
-    repo: 'taste-skill',
-    rawUrl:
-      'https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/output-skill/SKILL.md',
-    githubUrl: 'https://github.com/Leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md',
-    name: 'full-output-enforcement',
-    topics: ['tooling', 'testing'],
-    description:
-      'Enforces complete, non-truncated code output and blocks placeholder or half-finished responses.',
-  },
-  {
     slug: 'redesign-skill',
     user: 'Leonxlnx',
     repo: 'taste-skill',
@@ -1505,10 +1493,11 @@ const registrySource: RegistrySourceSkill[] = [
   {
     slug: 'stitch-skill',
     user: 'Leonxlnx',
-    repo: 'taste-skill',
+    repo: 'taste-skill-classics',
     rawUrl:
-      'https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/stitch-skill/SKILL.md',
-    githubUrl: 'https://github.com/Leonxlnx/taste-skill/blob/main/skills/stitch-skill/SKILL.md',
+      'https://raw.githubusercontent.com/Leonxlnx/taste-skill-classics/main/skills/stitch-skill/SKILL.md',
+    githubUrl:
+      'https://github.com/Leonxlnx/taste-skill-classics/blob/main/skills/stitch-skill/SKILL.md',
     files: ['DESIGN.md'],
     name: 'stitch-design-taste',
     topics: ['systems', 'tooling', 'taste'],
@@ -4413,9 +4402,10 @@ const registrySource: RegistrySourceSkill[] = [
     user: 'kemiljk',
     repo: 'skills',
     rawUrl:
-      'https://raw.githubusercontent.com/kemiljk/skills/main/skills/ai-output-judgement/SKILL.md',
-    githubUrl: 'https://github.com/kemiljk/skills/blob/main/skills/ai-output-judgement/SKILL.md',
-    name: 'ai-output-judgement',
+      'https://raw.githubusercontent.com/kemiljk/skills/main/skills/dxe-ai-output-judgement/SKILL.md',
+    githubUrl:
+      'https://github.com/kemiljk/skills/blob/main/skills/dxe-ai-output-judgement/SKILL.md',
+    name: 'dxe-ai-output-judgement',
     topics: ['craft', 'tooling'],
     description:
       'Critique generated UI, copy, or code when the user requests a quality review of AI output.',
@@ -4507,9 +4497,18 @@ const registrySource: RegistrySourceSkill[] = [
     user: 'kemiljk',
     repo: 'skills',
     rawUrl:
-      'https://raw.githubusercontent.com/kemiljk/skills/main/skills/hiring-manager-bar/SKILL.md',
-    githubUrl: 'https://github.com/kemiljk/skills/blob/main/skills/hiring-manager-bar/SKILL.md',
-    name: 'hiring-manager-bar',
+      'https://raw.githubusercontent.com/kemiljk/skills/main/skills/dxe-hiring-manager-bar/SKILL.md',
+    githubUrl: 'https://github.com/kemiljk/skills/blob/main/skills/dxe-hiring-manager-bar/SKILL.md',
+    files: [
+      'references/browser-review.md',
+      'references/danny-martinez.md',
+      'references/design-discipline-examples.md',
+      'references/dive-club-examples.md',
+      'references/dive-club-research.md',
+      'references/hiring-humans-examples.md',
+      'references/video-portfolio-advice.md',
+    ],
+    name: 'dxe-hiring-manager-bar',
     topics: ['craft', 'tooling'],
     description:
       "Review a job-seeking portfolio against Karl Koch's hiring manager bar and recommend prioritized changes to site code and content. Use for portfolio readiness, hiring clarity, or a portfolio review with actionable implementation guidance.",
