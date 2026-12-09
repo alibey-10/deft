@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 border-b bg-background">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-14 max-w-[94rem] items-center justify-between gap-4 px-4">
         <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
           <DeftLogo />
         </Link>
@@ -70,7 +70,7 @@ export function SiteHeader() {
         </div>
       </div>
       {/* Below `lg` the sidebar is hidden, so the sections get a row of their own. */}
-      <nav className="mx-auto flex h-10 max-w-7xl items-center gap-1 border-t px-2 text-sm lg:hidden">
+      <nav className="mx-auto flex h-10 max-w-[94rem] items-center gap-1 border-t px-2 text-sm lg:hidden">
         {nav.map((item) => (
           <Link
             key={item.to}
