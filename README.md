@@ -1,99 +1,50 @@
-# Deft
+<p align="center">
+  <a href="https://usedeft.dev">
+    <img src="public/og.png" alt="Deft: UI Skills Directory with a built-in AI assistant" width="720">
+  </a>
+</p>
 
-**[usedeft.dev](https://usedeft.dev)**
+<p align="center">
+  <strong>End AI slop with skills that teach your agent interface craft.</strong>
+</p>
 
-A directory of agent skills (`SKILL.md` files) for UI work: design, accessibility, motion,
-components and framework-specific practice. Built with TanStack Start, Tailwind CSS and shadcn/ui
-on Cloudflare Workers, with [Convex](https://convex.dev) as the backend.
+<p align="center">
+  <a href="https://usedeft.dev">Browse skills</a> ·
+  <a href="https://usedeft.dev/ask">Ask the assistant</a> ·
+  <a href="https://usedeft.dev/docs/mcp">Connect your agent</a>
+</p>
 
-## Getting started
+---
 
-The project uses [Vite+](https://viteplus.dev) (`vp`) on top of bun.
+Coding agents can build a working interface in minutes. Making it feel good is harder: the spacing,
+the type, the motion, the details that separate a crafted product from a generated one. **Agent
+skills** (`SKILL.md` files) teach that craft, but they're scattered across GitHub.
 
-```bash
-bun install        # also links .env.local from the main checkout into git worktrees
-npx convex dev     # run in its own terminal: syncs convex/ to your dev deployment
-bun run dev        # http://localhost:3000
-```
+**Deft collects them in one place**, from accessibility, motion, typography and design systems to
+practice for React, Next.js, Vue, SwiftUI, shadcn/ui and more. The directory keeps itself current,
+rescanning author repos and pulling in new UI skills as they appear.
 
-`.env` holds the public dev Convex URLs, so the site runs against the shared dev deployment out of
-the box. Secrets and per-machine settings (`CONVEX_DEPLOYMENT`, `OPENROUTER_API_KEY`) go in
-`.env.local`, which is git-ignored.
+## Find the right skill
 
-Before you push, run:
+- **Browse** by [topic](https://usedeft.dev/topics) or [author](https://usedeft.dev/authors). Each
+  skill page shows the full `SKILL.md`, its reference files and its install command.
+- **Ask** the [assistant](https://usedeft.dev/ask) what you're building, and it recommends the
+  skills that fit.
+- **Let your agent find it.** Deft's free, public [MCP server](https://usedeft.dev/docs/mcp) lets
+  Claude Code, Cursor, VS Code or any MCP client search and read skills mid-task. No account or API
+  key.
 
-```bash
-vp check           # format, lint and type check
-vp test
-```
-
-Add a shadcn component:
-
-```bash
-bunx shadcn@latest add button
-```
-
-## Environment
-
-| Variable                                  | Where                      | Used for                                       |
-| ----------------------------------------- | -------------------------- | ---------------------------------------------- |
-| `VITE_CONVEX_URL`, `VITE_CONVEX_SITE_URL` | `.env` / `.env.production` | Public Convex endpoints, inlined at build time |
-| `OPENROUTER_API_KEY`                      | Worker + Convex            | `/ask` assistant and the skill classifier      |
-| `ADMIN_TOKEN`                             | Worker + Convex            | `/admin` login and submission review           |
-| `SUBMIT_TOKEN`                            | Worker + Convex (optional) | Skill submissions; falls back to `ADMIN_TOKEN` |
-| `GITHUB_TOKEN`                            | Convex                     | Author repo scans and skill discovery crons    |
-| `FIRECRAWL_API_KEY`                       | Convex                     | skills.sh discovery cron                       |
-
-Set Convex variables with `npx convex env set <NAME> <value>` (add `--prod` for production).
-
-## Data
-
-The static registry lives in `src/data/registry.ts`. These scripts write to the dev deployment from
-`.env.local`; pass `-- --prod` to target production.
+## Install a skill
 
 ```bash
-vp run seed-convex              # upsert the registry and author profiles into Convex
-vp run update-repo-stars        # refresh GitHub stars and descriptions in Convex
-vp run update-author-profiles   # rewrite src/data/author-profiles.json from GitHub
+npx skills add https://github.com/<user>/<repo> --skill <name>
 ```
 
-The GitHub scripts use `$GITHUB_TOKEN`, falling back to `gh auth token`. Convex crons in
-`convex/crons.ts` rescan author repos every 72 hours and pull new UI skills from skills.sh every 48.
+Copy the exact command from any skill page.
 
-## Deploy
+## Share yours
 
-```bash
-bun run deploy     # vp build + wrangler deploy
-npx convex deploy  # push convex/ to production
-```
+Wrote a skill that makes agents better at interfaces? Hit **Submit a skill** on
+[usedeft.dev](https://usedeft.dev). Its topics are picked for you.
 
-`vp build` loads `.env.production` on top of `.env`, so builds ship against the production Convex
-deployment.
-
-## MCP server
-
-The site serves a public, read-only MCP server at `/mcp` (Streamable HTTP, no auth), so any agent
-or editor can search and read Deft's skills. Tools: `search_skills`, `get_skill`, `list_topics`,
-`browse_topic`. Code lives in `src/lib/mcp/`.
-
-```bash
-# Claude Code
-claude mcp add --transport http deft https://usedeft.dev/mcp
-```
-
-Cursor / VS Code / Windsurf (`mcp.json`):
-
-```json
-{ "mcpServers": { "deft": { "url": "https://usedeft.dev/mcp" } } }
-```
-
-Locally, use `http://localhost:3000/mcp` while `bun run dev` is running. Inspect it with
-`npx @modelcontextprotocol/inspector`.
-
-### WebMCP
-
-Every page also registers the same tools in the browser through [WebMCP](https://webmachinelearning.github.io/webmcp/)
-(`document.modelContext`, falling back to `navigator.modelContext`), plus `get_current_page`,
-`open_skill` and `open_topic` to drive the open tab. The schemas come from `/mcp`'s `tools/list`
-and calls are forwarded to `tools/call`, so both surfaces stay in sync. Code lives in
-`src/lib/webmcp.ts` and `src/components/webmcp-tools.tsx`; it does nothing when the API is missing.
+<p align="center"><sub><a href="CONTRIBUTING.md">Run Deft locally</a></sub></p>
