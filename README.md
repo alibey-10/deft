@@ -1,99 +1,94 @@
-# Deft
+<p align="center">
+  <a href="https://usedeft.dev"><img src="public/logo.svg" alt="Deft" width="64" height="64"></a>
+</p>
 
-**[usedeft.dev](https://usedeft.dev)**
+<h1 align="center">Deft</h1>
 
-A directory of agent skills (`SKILL.md` files) for UI work: design, accessibility, motion,
-components and framework-specific practice. Built with TanStack Start, Tailwind CSS and shadcn/ui
-on Cloudflare Workers, with [Convex](https://convex.dev) as the backend.
+<p align="center">
+  <strong>Agent skills for tasteful UI.</strong><br>
+  End AI slop with skills that teach your agent interface craft.
+</p>
 
-## Getting started
+<p align="center">
+  <a href="https://usedeft.dev"><strong>Browse skills</strong></a> ·
+  <a href="https://usedeft.dev/ask">Ask the assistant</a> ·
+  <a href="https://usedeft.dev/docs/mcp">Connect over MCP</a>
+</p>
 
-The project uses [Vite+](https://viteplus.dev) (`vp`) on top of bun.
+<p align="center">
+  <a href="https://usedeft.dev"><img src="public/og.png" alt="Deft, a directory of UI skills for coding agents" width="720"></a>
+</p>
+
+---
+
+Coding agents can build an interface in seconds. Making it feel considered is another matter: the
+spacing, the type, the motion, the focus states, the things a good designer notices and a model
+skips. That knowledge already exists, written down as `SKILL.md` files by designers and engineers
+who care about it. It's just scattered across hundreds of GitHub repos.
+
+**Deft collects it in one place.** Hundreds of skills from more than a hundred authors, sorted by
+what they teach, searchable, and one command away from your agent.
+
+## What's inside
+
+- **Design craft.** Visual hierarchy, typography, color, spacing, taste and polish.
+- **Motion and interaction.** Animation timing, transitions, microinteractions and feedback.
+- **Accessibility.** WCAG audits, inclusive patterns and remediation workflows.
+- **Systems.** Design systems, component architecture, shadcn/ui and component libraries.
+- **Your stack.** React, Next.js, Vue, Nuxt, React Native, Expo, SwiftUI, Three.js, Remotion and more.
+- **Engineering quality.** Performance, testing, debugging and code quality for UI code.
+
+Every skill links back to its author and source repo, with GitHub stars to show what people
+actually use. Deft rescans authors' repos and picks up new UI skills on its own, so the directory
+keeps up without anyone curating it by hand.
+
+## Three ways to use it
+
+### 1. Browse and install
+
+Find a skill on [usedeft.dev](https://usedeft.dev) by topic, by author or by search, read it in
+full, then copy its install command:
 
 ```bash
-bun install        # also links .env.local from the main checkout into git worktrees
-npx convex dev     # run in its own terminal: syncs convex/ to your dev deployment
-bun run dev        # http://localhost:3000
+npx skills add https://github.com/<author>/<repo> --skill <skill-name>
 ```
 
-`.env` holds the public dev Convex URLs, so the site runs against the shared dev deployment out of
-the box. Secrets and per-machine settings (`CONVEX_DEPLOYMENT`, `OPENROUTER_API_KEY`) go in
-`.env.local`, which is git-ignored.
+### 2. Ask
 
-Before you push, run:
+Not sure what you need? Describe the task on [usedeft.dev/ask](https://usedeft.dev/ask) and the
+assistant will point you at the skills that fit.
 
-```bash
-vp check           # format, lint and type check
-vp test
-```
+### 3. Let your agent find them
 
-Add a shadcn component:
+Deft runs a free, read-only [MCP](https://modelcontextprotocol.io) server. No account, no API key.
+Connect it once and your agent can search, read and compare every skill in the directory on its own.
 
 ```bash
-bunx shadcn@latest add button
-```
-
-## Environment
-
-| Variable                                  | Where                      | Used for                                       |
-| ----------------------------------------- | -------------------------- | ---------------------------------------------- |
-| `VITE_CONVEX_URL`, `VITE_CONVEX_SITE_URL` | `.env` / `.env.production` | Public Convex endpoints, inlined at build time |
-| `OPENROUTER_API_KEY`                      | Worker + Convex            | `/ask` assistant and the skill classifier      |
-| `ADMIN_TOKEN`                             | Worker + Convex            | `/admin` login and submission review           |
-| `SUBMIT_TOKEN`                            | Worker + Convex (optional) | Skill submissions; falls back to `ADMIN_TOKEN` |
-| `GITHUB_TOKEN`                            | Convex                     | Author repo scans and skill discovery crons    |
-| `FIRECRAWL_API_KEY`                       | Convex                     | skills.sh discovery cron                       |
-
-Set Convex variables with `npx convex env set <NAME> <value>` (add `--prod` for production).
-
-## Data
-
-The static registry lives in `src/data/registry.ts`. These scripts write to the dev deployment from
-`.env.local`; pass `-- --prod` to target production.
-
-```bash
-vp run seed-convex              # upsert the registry and author profiles into Convex
-vp run update-repo-stars        # refresh GitHub stars and descriptions in Convex
-vp run update-author-profiles   # rewrite src/data/author-profiles.json from GitHub
-```
-
-The GitHub scripts use `$GITHUB_TOKEN`, falling back to `gh auth token`. Convex crons in
-`convex/crons.ts` rescan author repos every 72 hours and pull new UI skills from skills.sh every 48.
-
-## Deploy
-
-```bash
-bun run deploy     # vp build + wrangler deploy
-npx convex deploy  # push convex/ to production
-```
-
-`vp build` loads `.env.production` on top of `.env`, so builds ship against the production Convex
-deployment.
-
-## MCP server
-
-The site serves a public, read-only MCP server at `/mcp` (Streamable HTTP, no auth), so any agent
-or editor can search and read Deft's skills. Tools: `search_skills`, `get_skill`, `list_topics`,
-`browse_topic`. Code lives in `src/lib/mcp/`.
-
-```bash
-# Claude Code
 claude mcp add --transport http deft https://usedeft.dev/mcp
 ```
 
-Cursor / VS Code / Windsurf (`mcp.json`):
+Cursor, VS Code and Windsurf (`mcp.json`):
 
 ```json
 { "mcpServers": { "deft": { "url": "https://usedeft.dev/mcp" } } }
 ```
 
-Locally, use `http://localhost:3000/mcp` while `bun run dev` is running. Inspect it with
-`npx @modelcontextprotocol/inspector`.
+Then just ask:
 
-### WebMCP
+> Which Deft skills cover React animation? Compare the top three.
 
-Every page also registers the same tools in the browser through [WebMCP](https://webmachinelearning.github.io/webmcp/)
-(`document.modelContext`, falling back to `navigator.modelContext`), plus `get_current_page`,
-`open_skill` and `open_topic` to drive the open tab. The schemas come from `/mcp`'s `tools/list`
-and calls are forwarded to `tools/call`, so both surfaces stay in sync. Code lives in
-`src/lib/webmcp.ts` and `src/components/webmcp-tools.tsx`; it does nothing when the API is missing.
+> Read the Deft skill for web design guidelines and review this page against it.
+
+Browser agents get the same tools on every page through [WebMCP](https://webmachinelearning.github.io/webmcp/).
+More on the [MCP page](https://usedeft.dev/docs/mcp).
+
+## Share a skill
+
+Written a skill that makes agents better at UI? Submit it from [usedeft.dev](https://usedeft.dev)
+with **Submit a skill**.
+
+---
+
+<p align="center">
+  <sub>Want to run Deft yourself or help build it? See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>.</sub>
+</p>
