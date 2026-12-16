@@ -5,6 +5,7 @@ import { cn } from 'cn'
 
 import { InstallCommand } from '#/components/install-command.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
+import { SkillFileSwitcher } from '#/components/skill-file-switcher.tsx'
 import { SkillMarkdown } from '#/components/skill-markdown.tsx'
 import { TableOfContents } from '#/components/table-of-contents.tsx'
 import { Badge } from '#/components/ui/badge.tsx'
@@ -15,6 +16,8 @@ import { buildInstallCommand } from '#/lib/install-command.ts'
 import { parseSkill } from '#/lib/skill-content.ts'
 
 const HIDDEN_FRONTMATTER = new Set(['name', 'description'])
+/** Up to this many files (SKILL.md included) show as plain tabs; more get the file switcher. */
+const MAX_FILE_TABS = 3
 
 export const Route = createFileRoute('/skills/$')({
   validateSearch: (search: Record<string, unknown>): { file?: string } =>
@@ -142,6 +145,8 @@ function ViewSourceButton({ href, className }: { href: string; className?: strin
 
 function FileTabs({ skill, active }: { skill: RegistrySkill; active?: string }) {
   const files = ['SKILL.md', ...(skill.files ?? [])]
+  if (files.length > MAX_FILE_TABS)
+    return <SkillFileSwitcher pathSlug={skill.pathSlug} files={files} active={active} />
   return (
     <nav aria-label="Skill files" className="mb-8 flex flex-wrap gap-1 border-b pb-3">
       {files.map((name) => {
