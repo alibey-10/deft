@@ -166,7 +166,7 @@ function Step({
 }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-3 text-[1.3125rem] font-semibold tracking-[-0.015em] [font-stretch:92%]">
+      <h2 className="flex items-center gap-3 text-[1.3125rem] font-semibold tracking-[-0.015em]">
         <span
           aria-hidden
           className="grid size-7 shrink-0 place-items-center rounded-full border border-redline/40 font-mono text-sm text-redline"
@@ -186,9 +186,7 @@ function Step({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em] [font-stretch:92%]">
-        {title}
-      </h2>
+      <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{title}</h2>
       {children}
     </section>
   )
