@@ -56,7 +56,9 @@ function SkillPage() {
 
   return (
     <div className="flex gap-10">
-      <article className="min-w-0 flex-1">
+      {/* A 42rem reading column; the auto margins share the spare width between the directory
+          sidebar and the table of contents. */}
+      <article className="mx-auto w-full max-w-2xl min-w-0">
         <SkillHeader skill={skill} />
 
         <section aria-labelledby="install-heading" className="mb-10 flex flex-col gap-2.5">
@@ -79,7 +81,7 @@ function SkillPage() {
 
         {skill.files && skill.files.length > 0 && <FileTabs skill={skill} active={file} />}
 
-        <div className="min-w-0">
+        <div data-slot="skill-body" className="min-w-0">
           <SkillMarkdown skill={skill} markdown={body} sourceUrl={url} />
         </div>
       </article>
@@ -95,6 +97,7 @@ function SkillPage() {
 function SkillHeader({ skill }: { skill: RegistrySkill }) {
   return (
     <PageIntro
+      reading
       eyebrow={
         <span>
           <Link

@@ -46,7 +46,7 @@ export function SkillCard({
 
   return (
     <article className="group/entry relative flex h-full flex-col gap-2 border-t pt-4 pb-6 text-sm transition-colors duration-150 ease-out before:absolute before:inset-x-0 before:-top-px before:h-px before:origin-left before:scale-x-0 before:bg-redline before:transition-transform before:duration-300 before:ease-out hover:before:scale-x-100 has-[a:focus-visible]:before:scale-x-100 motion-reduce:before:transition-none">
-      <h3 className="min-w-0 text-base leading-snug font-semibold tracking-[-0.01em]">
+      <h3 className="min-w-0 text-[1.0625rem] leading-snug font-medium tracking-[-0.01em]">
         <Link
           to="/skills/$"
           params={{ _splat: skill.pathSlug }}
@@ -55,7 +55,7 @@ export function SkillCard({
           {skill.name}
         </Link>
       </h3>
-      <p className="line-clamp-2 max-w-[72ch] leading-relaxed text-muted-foreground">
+      <p className="line-clamp-2 max-w-[72ch] text-[0.9375rem] leading-[1.6] text-reading">
         <HighlightedText text={skill.description} query={query} />
       </p>
       <div className="mt-auto flex min-w-0 items-center gap-3 pt-1 text-xs text-muted-foreground">

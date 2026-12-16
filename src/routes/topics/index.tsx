@@ -24,9 +24,7 @@ function TopicsPage() {
       <div className="flex flex-col gap-14">
         {groups.map((group) => (
           <section key={group.title} className="flex flex-col gap-4">
-            <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em] [font-stretch:92%]">
-              {group.title}
-            </h2>
+            <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{group.title}</h2>
             <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((topic) => (
                 <li key={topic.slug}>

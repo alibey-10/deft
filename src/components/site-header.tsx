@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { GithubIcon, NewTwitterIcon, SparklesIcon } from '@hugeicons/core-free-icons'
@@ -121,20 +122,44 @@ export function PageIntro({
   title,
   description,
   children,
+  reading = false,
 }: {
   eyebrow?: React.ReactNode
   title: React.ReactNode
   description?: React.ReactNode
   children?: React.ReactNode
+  /** Set the intro in the skill body's reading style: mono eyebrow, lighter title, larger text. */
+  reading?: boolean
 }) {
   return (
     <div className="flex flex-col gap-3 pb-10">
-      {eyebrow && <div className="text-sm text-muted-foreground">{eyebrow}</div>}
-      <h1 className="text-[2.25rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance [font-stretch:90%] sm:text-[2.625rem]">
+      {eyebrow && (
+        <div
+          className={cn(
+            'text-sm text-muted-foreground',
+            reading && 'font-mono text-[0.8125rem] tracking-[0.04em]',
+          )}
+        >
+          {eyebrow}
+        </div>
+      )}
+      <h1
+        className={cn(
+          'text-[2.25rem] leading-[1.08] tracking-[-0.025em] text-balance sm:text-[2.625rem]',
+          reading ? 'font-medium' : 'font-semibold',
+        )}
+      >
         {title}
       </h1>
       {description && (
-        <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-pretty text-muted-foreground">
+        <p
+          className={cn(
+            'text-pretty',
+            reading
+              ? 'text-[1.1875rem] leading-[1.6] text-reading'
+              : 'max-w-[62ch] text-[1.0625rem] leading-relaxed text-muted-foreground',
+          )}
+        >
           {description}
         </p>
       )}
