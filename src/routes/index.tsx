@@ -36,6 +36,7 @@ export const Route = createFileRoute('/')({
 function Home() {
   const { q = '' } = Route.useSearch()
   const navigate = Route.useNavigate()
+  const { allSkills } = useDirectory()
   const { results, status, loadMore } = usePaginatedQuery(
     api.directory.list,
     { q: q || undefined },
@@ -62,13 +63,13 @@ function Home() {
   }, [status, loadMore])
 
   return (
-    <>
+    <div className="mx-auto w-full max-w-[52rem]">
       <Intro />
 
       <section aria-label="All skills" className="flex flex-col gap-6">
         <SkillSearch
           value={q}
-          className="max-w-sm"
+          hint={`${count.format(allSkills.length)} skills`}
           onChange={(value) =>
             navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
           }
@@ -81,7 +82,7 @@ function Home() {
           )}
         </div>
       </section>
-    </>
+    </div>
   )
 }
 

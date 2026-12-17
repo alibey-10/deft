@@ -1,19 +1,14 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { cn } from 'cn'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Cancel01Icon, Search01Icon } from '@hugeicons/core-free-icons'
-
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from '#/components/ui/input-group.tsx'
 
 export function SkillSearch({
   value,
   onChange,
   placeholder = 'Search skills…',
+  size = 'default',
+  hint,
   className,
   id,
 }: {
@@ -21,16 +16,34 @@ export function SkillSearch({
   value: string
   onChange: (value: string) => void
   placeholder?: string
+  size?: 'default' | 'sm'
+  hint?: ReactNode
   className?: string
 }) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   return (
-    <InputGroup className={cn('max-w-md', className)}>
-      <InputGroupAddon>
-        <HugeiconsIcon icon={Search01Icon} aria-hidden />
-      </InputGroupAddon>
-      <InputGroupInput
+    <div
+      role="search"
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest('button')) return
+        inputRef.current?.focus()
+      }}
+      className={cn(
+        'group/search flex w-full min-w-0 cursor-text items-center rounded-lg border border-border bg-card/80 shadow-xs transition-colors duration-150 hover:border-foreground/20 hover:bg-card focus-within:border-redline/80 focus-within:bg-card focus-within:ring-1 focus-within:ring-redline/30 dark:shadow-none',
+        size === 'sm' ? 'h-8 gap-2 px-2.5 text-sm' : 'h-10 gap-2.5 px-3 text-sm',
+        className,
+      )}
+    >
+      <HugeiconsIcon
+        icon={Search01Icon}
+        aria-hidden
+        className={cn(
+          'shrink-0 text-muted-foreground/75 transition-colors group-focus-within/search:text-foreground',
+          size === 'sm' ? 'size-3.5' : 'size-4',
+        )}
+      />
+      <input
         ref={inputRef}
         id={id}
         type="search"
@@ -42,23 +55,28 @@ export function SkillSearch({
         onKeyDown={(event) => {
           if (event.key === 'Escape') event.currentTarget.blur()
         }}
-        className="[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
+        className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground/75 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
       />
-      {value && (
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            size="icon-xs"
-            aria-label="Clear search"
-            onClick={() => {
-              onChange('')
-              inputRef.current?.focus()
-            }}
-          >
-            <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-          </InputGroupButton>
-        </InputGroupAddon>
+      {value ? (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => {
+            onChange('')
+            inputRef.current?.focus()
+          }}
+          className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-1 focus-visible:ring-redline/70 focus-visible:outline-none"
+        >
+          <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3.5" strokeWidth={2} />
+        </button>
+      ) : (
+        hint && (
+          <span className="shrink-0 font-mono text-xs text-muted-foreground/70 tabular-nums select-none">
+            {hint}
+          </span>
+        )
       )}
-    </InputGroup>
+    </div>
   )
 }
 

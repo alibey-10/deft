@@ -1,6 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
-import { PageWithAside } from '#/components/page-with-aside.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { SkillSortTabs, sortSkills, validateSortSearch } from '#/components/skill-sort.tsx'
@@ -32,7 +31,7 @@ function TopicPage() {
   const skills = sortSkills(skillsByTopic.get(topic.slug) ?? [], sort)
 
   return (
-    <PageWithAside>
+    <div className="mx-auto w-full max-w-[52rem]">
       <PageIntro title={topic.label} description={topic.description} />
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-end gap-2">
@@ -47,8 +46,8 @@ function TopicPage() {
             }
           />
         </div>
-        <SkillGrid skills={skills} columns={1} />
+        <SkillGrid skills={skills} />
       </section>
-    </PageWithAside>
+    </div>
   )
 }
