@@ -433,3 +433,30 @@ body {
     text-decoration-color: currentColor;
   }
 }
+
+/*
+ * Precision ledger rows on index, topic, and author pages: inset hairline rules between items
+ * that fade out above and below the hovered or focused row so the active surface reads cleanly.
+ */
+[data-slot='skill-ledger-item'] + [data-slot='skill-ledger-item']::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0.5rem;
+  top: 0;
+  height: 1px;
+  background: color-mix(in oklab, var(--border) 65%, transparent);
+  pointer-events: none;
+  transition: opacity 140ms ease-out;
+}
+
+@media (min-width: 768px) {
+  [data-slot='skill-ledger-item'] + [data-slot='skill-ledger-item']::before {
+    inset-inline: 0.75rem;
+  }
+}
+
+[data-slot='skill-ledger-item']:is(:hover, :focus-within)::before,
+[data-slot='skill-ledger-item']:is(:hover, :focus-within)
+  + [data-slot='skill-ledger-item']::before {
+  opacity: 0;
+}

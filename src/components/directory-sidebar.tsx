@@ -71,6 +71,7 @@ export function DirectorySidebar() {
           id={SIDEBAR_FILTER_ID}
           value={query}
           onChange={setQuery}
+          size="sm"
           placeholder={tab === 'topics' ? 'Filter topics…' : 'Filter authors…'}
         />
 

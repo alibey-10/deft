@@ -27,7 +27,12 @@ function AuthorsPage() {
         title="Authors"
         description={`${authors.length} people and teams publishing UI skills for coding agents.`}
       >
-        <SkillSearch value={query} onChange={setQuery} placeholder="Search authors or repos…" />
+        <SkillSearch
+          value={query}
+          onChange={setQuery}
+          placeholder="Search authors or repos…"
+          className="max-w-md"
+        />
       </PageIntro>
       {results.length === 0 ? (
         <p className="py-12 text-center text-muted-foreground">No authors match your search.</p>
