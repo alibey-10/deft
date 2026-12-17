@@ -31,7 +31,7 @@ function TopicPage() {
   const skills = sortSkills(skillsByTopic.get(topic.slug) ?? [], sort)
 
   return (
-    <div className="mx-auto w-full max-w-[52rem]">
+    <div className="mx-auto w-full max-w-5xl">
       <PageIntro title={topic.label} description={topic.description} />
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-end gap-2">

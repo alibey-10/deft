@@ -32,8 +32,8 @@ export type SkillCardMeta = 'source' | 'topics'
 
 const columnTracks: Record<SkillCardMeta, string> = {
   source:
-    'md:grid-cols-[16rem_minmax(0,1fr)_5.5rem_4.5rem] lg:grid-cols-[17.5rem_minmax(0,1fr)_5.5rem_4.5rem]',
-  topics: 'md:grid-cols-[13.5rem_minmax(0,1fr)_10.5rem] lg:grid-cols-[14.5rem_minmax(0,1fr)_12rem]',
+    'md:grid-cols-[16rem_minmax(0,1fr)_5.5rem_4.5rem] lg:grid-cols-[18.5rem_minmax(0,1fr)_5.5rem_4.5rem]',
+  topics: 'md:grid-cols-[13.5rem_minmax(0,1fr)_12.5rem] lg:grid-cols-[14.5rem_minmax(0,1fr)_15rem]',
 }
 
 /**
@@ -106,20 +106,22 @@ export function SkillCard({
       </p>
 
       {meta === 'topics' ? (
-        <div className="order-2 flex min-w-0 items-center justify-end gap-1.5 font-mono text-[0.6875rem] text-muted-foreground md:order-none">
-          {visibleTopics.map((topic, index) => (
-            <span key={topic} className="inline-flex min-w-0 items-center gap-1.5">
-              {index > 0 && <span aria-hidden>·</span>}
-              <Link
-                to="/topics/$topic"
-                params={{ topic }}
-                className="relative z-10 truncate transition-colors hover:text-foreground"
-              >
-                {topicLabel(topic)}
-              </Link>
-            </span>
+        <div className="order-2 flex min-w-0 items-center justify-end gap-1.5 text-xs text-muted-foreground md:order-none">
+          {visibleTopics.map((topic) => (
+            <Link
+              key={topic}
+              to="/topics/$topic"
+              params={{ topic }}
+              className="relative z-10 min-w-0 truncate rounded-md bg-muted/70 px-2 py-0.5 transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {topicLabel(topic)}
+            </Link>
           ))}
-          {extraTopics > 0 && <span className="shrink-0 tabular-nums">+{extraTopics}</span>}
+          {extraTopics > 0 && (
+            <span className="shrink-0 pl-0.5 text-muted-foreground/80 tabular-nums">
+              +{extraTopics}
+            </span>
+          )}
         </div>
       ) : (
         <>

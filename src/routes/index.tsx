@@ -63,7 +63,7 @@ function Home() {
   }, [status, loadMore])
 
   return (
-    <div className="mx-auto w-full max-w-[52rem]">
+    <div className="mx-auto w-full max-w-5xl">
       <Intro />
 
       <section aria-label="All skills" className="flex flex-col gap-6">

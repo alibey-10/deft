@@ -45,7 +45,7 @@ function AuthorPage() {
   })
 
   return (
-    <div className="mx-auto w-full max-w-[52rem]">
+    <div className="mx-auto w-full max-w-5xl">
       <PageIntro
         title={
           <span className="flex items-center gap-3">
