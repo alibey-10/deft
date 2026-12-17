@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { GithubIcon } from '@hugeicons/core-free-icons'
-import { cn } from 'cn'
+import { ArrowUpRight01Icon, GithubIcon } from '@hugeicons/core-free-icons'
 
 import { InstallCommand } from '#/components/install-command.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
@@ -9,7 +8,6 @@ import { SkillFileSwitcher } from '#/components/skill-file-switcher.tsx'
 import { SkillMarkdown } from '#/components/skill-markdown.tsx'
 import { TableOfContents } from '#/components/table-of-contents.tsx'
 import { Badge } from '#/components/ui/badge.tsx'
-import { buttonVariants } from '#/components/ui/button.tsx'
 import { loadDirectory, topicLabel, useDirectory, type RegistrySkill } from '#/lib/directory.ts'
 import { fetchSkillMarkdown } from '#/lib/fetch-skill.ts'
 import { buildInstallCommand } from '#/lib/install-command.ts'
@@ -89,9 +87,9 @@ function SkillPage() {
         </div>
       </article>
 
-      <aside className="sticky top-14 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-y-auto py-2 xl:flex xl:flex-col xl:gap-6">
+      <aside className="sticky top-14 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-visible py-2 xl:flex xl:flex-col xl:gap-6">
         {toc.length > 1 && <TableOfContents entries={toc} />}
-        <ViewSourceButton href={skill.githubUrl} className="self-start" />
+        <ViewSourceLink href={skill.githubUrl} />
       </aside>
     </div>
   )
@@ -117,7 +115,14 @@ function SkillHeader({ skill }: { skill: RegistrySkill }) {
       description={skill.description}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <ViewSourceButton href={skill.githubUrl} className="xl:hidden" />
+        <Badge
+          variant="outline"
+          className="xl:hidden"
+          render={<a href={skill.githubUrl} target="_blank" rel="noreferrer" />}
+        >
+          <HugeiconsIcon icon={GithubIcon} data-icon="inline-start" aria-hidden />
+          View source
+        </Badge>
         {skill.topics.map((topic) => (
           <Badge
             key={topic}
@@ -132,16 +137,23 @@ function SkillHeader({ skill }: { skill: RegistrySkill }) {
   )
 }
 
-function ViewSourceButton({ href, className }: { href: string; className?: string }) {
+/** Sits under the table of contents, so it reads as one more quiet link rather than a button. */
+function ViewSourceLink({ href }: { href: string }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), className)}
+      className="group/source flex items-center gap-1.5 self-start text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground"
     >
-      <HugeiconsIcon icon={GithubIcon} data-icon="inline-start" aria-hidden />
+      <HugeiconsIcon icon={GithubIcon} className="size-3.5 shrink-0" aria-hidden />
       View source
+      <HugeiconsIcon
+        icon={ArrowUpRight01Icon}
+        className="size-3 shrink-0 opacity-60 transition-transform group-hover/source:translate-x-px group-hover/source:-translate-y-px"
+        aria-hidden
+      />
+      <span className="sr-only">(opens in a new tab)</span>
     </a>
   )
 }
