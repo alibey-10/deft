@@ -8,6 +8,7 @@ export function SkillSearch({
   onChange,
   placeholder = 'Search skills…',
   size = 'default',
+  variant = 'outline',
   hint,
   className,
   id,
@@ -17,6 +18,8 @@ export function SkillSearch({
   onChange: (value: string) => void
   placeholder?: string
   size?: 'default' | 'sm'
+  /** `outline` is a boxed field; `underline` is a single rule, for fields that sit in a column. */
+  variant?: 'outline' | 'underline'
   hint?: ReactNode
   className?: string
 }) {
@@ -30,7 +33,11 @@ export function SkillSearch({
         inputRef.current?.focus()
       }}
       className={cn(
-        'group/search flex w-full min-w-0 cursor-text items-center rounded-lg border border-border bg-card/80 shadow-xs transition-colors duration-150 hover:border-foreground/20 hover:bg-card focus-within:border-redline/80 focus-within:bg-card focus-within:ring-1 focus-within:ring-redline/30 dark:shadow-none',
+        'group/search flex w-full min-w-0 cursor-text items-center transition-[border-color,box-shadow,background-color] duration-150',
+        variant === 'outline'
+          ? 'rounded-lg border border-border bg-card/80 shadow-xs hover:border-foreground/20 hover:bg-card focus-within:border-redline/80 focus-within:bg-card focus-within:ring-1 focus-within:ring-redline/30 dark:shadow-none'
+          : // The rule thickens to 2px in redline on focus, drawn as a shadow so the text doesn't shift.
+            'border-b border-border hover:border-foreground/25 focus-within:border-redline focus-within:shadow-[0_1px_0_0_var(--redline)]',
         size === 'sm' ? 'h-8 gap-2 px-2.5 text-sm' : 'h-10 gap-2.5 px-3 text-sm',
         className,
       )}
@@ -51,7 +58,7 @@ export function SkillSearch({
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        // Escape leaves the field, so single-key hotkeys (T, A, D) work again.
+        // Escape leaves the field, so single-key hotkeys (/, D) work again.
         onKeyDown={(event) => {
           if (event.key === 'Escape') event.currentTarget.blur()
         }}
