@@ -21,7 +21,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
 })
 
 const authorLinkClass =
-  'relative z-10 inline-flex max-w-[7rem] shrink-0 items-baseline font-normal text-muted-foreground transition-colors hover:text-foreground'
+  'relative z-10 inline-flex max-w-[8rem] shrink-0 items-baseline font-normal text-muted-foreground transition-colors hover:text-foreground'
 
 /**
  * What the card shows besides name and description. `source` (author + publish date + GitHub
@@ -32,8 +32,8 @@ export type SkillCardMeta = 'source' | 'topics'
 
 const columnTracks: Record<SkillCardMeta, string> = {
   source:
-    'md:grid-cols-[16rem_minmax(0,1fr)_5.5rem_4.5rem] lg:grid-cols-[18.5rem_minmax(0,1fr)_5.5rem_4.5rem]',
-  topics: 'md:grid-cols-[13.5rem_minmax(0,1fr)_12.5rem] lg:grid-cols-[14.5rem_minmax(0,1fr)_15rem]',
+    'md:grid-cols-[17.5rem_minmax(0,1fr)_6.5rem_4.5rem] lg:grid-cols-[21rem_minmax(0,1fr)_6.5rem_4.5rem]',
+  topics: 'md:grid-cols-[15rem_minmax(0,1fr)_13.5rem] lg:grid-cols-[16.5rem_minmax(0,1fr)_16rem]',
 }
 
 /**
@@ -58,13 +58,13 @@ export function SkillCard({
   return (
     <article
       className={cn(
-        'relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-2.5 text-sm transition-colors duration-150 ease-out before:pointer-events-none before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-redline before:opacity-0 before:transition-opacity before:duration-150 hover:bg-card hover:ring-1 hover:ring-border hover:ring-inset focus-within:bg-card focus-within:ring-1 focus-within:ring-border focus-within:ring-inset hover:before:opacity-100 focus-within:before:opacity-100 motion-reduce:before:transition-none md:h-12 md:gap-4 md:px-3 md:py-0',
+        'relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-3 text-[0.9375rem] transition-colors duration-150 ease-out before:pointer-events-none before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-redline before:opacity-0 before:transition-opacity before:duration-150 hover:bg-card hover:ring-1 hover:ring-border hover:ring-inset focus-within:bg-card focus-within:ring-1 focus-within:ring-border focus-within:ring-inset hover:before:opacity-100 focus-within:before:opacity-100 motion-reduce:before:transition-none md:h-14 md:gap-5 md:px-3 md:py-0',
         columnTracks[meta],
       )}
     >
-      <div className="flex min-w-0 items-center gap-2.5">
-        {meta === 'source' && author && <AuthorAvatar author={author} size="sm" />}
-        <div className="flex min-w-0 items-baseline gap-1 text-[0.875rem] tracking-[-0.014em]">
+      <div className="flex min-w-0 items-center gap-3">
+        {meta === 'source' && author && <AuthorAvatar author={author} size="base" />}
+        <div className="flex min-w-0 items-baseline gap-1 text-[0.9375rem] tracking-[-0.011em] md:text-base">
           {meta === 'source' && (
             <>
               {author ? (
@@ -97,7 +97,7 @@ export function SkillCard({
         </div>
       </div>
 
-      <p className="order-3 col-span-2 min-w-0 truncate text-[0.8125rem] leading-snug text-reading md:order-none md:col-span-1 md:text-[0.84375rem]">
+      <p className="order-3 col-span-2 min-w-0 truncate text-[0.875rem] leading-snug text-reading md:order-none md:col-span-1 md:text-[0.9375rem]">
         {hasQuery ? (
           <HighlightedText text={skill.description} query={query} windowAfter={44} leadChars={18} />
         ) : (
@@ -106,7 +106,7 @@ export function SkillCard({
       </p>
 
       {meta === 'topics' ? (
-        <div className="order-2 flex min-w-0 items-center justify-end gap-1.5 text-xs text-muted-foreground md:order-none">
+        <div className="order-2 flex min-w-0 items-center justify-end gap-1.5 text-[0.8125rem] text-muted-foreground md:order-none">
           {visibleTopics.map((topic) => (
             <Link
               key={topic}
@@ -129,12 +129,12 @@ export function SkillCard({
             <time
               dateTime={new Date(skill.addedAt).toISOString()}
               title="First seen in the directory"
-              className="truncate text-xs text-muted-foreground tabular-nums"
+              className="truncate text-[0.8125rem] text-muted-foreground tabular-nums"
             >
               {dateFormat.format(skill.addedAt)}
             </time>
           </div>
-          <div className="order-2 flex items-center justify-end text-xs text-muted-foreground md:order-none">
+          <div className="order-2 flex items-center justify-end text-[0.8125rem] text-muted-foreground md:order-none">
             {skill.stars !== undefined && (
               <a
                 href={`https://github.com/${skill.user}/${skill.repo}`}
@@ -142,9 +142,9 @@ export function SkillCard({
                 rel="noreferrer"
                 title={`${full.format(skill.stars)} stars on ${skill.user}/${skill.repo}`}
                 aria-label={`${full.format(skill.stars)} GitHub stars`}
-                className="relative z-10 inline-flex shrink-0 items-center gap-1 font-mono text-[0.75rem] tabular-nums transition-colors hover:text-foreground"
+                className="relative z-10 inline-flex shrink-0 items-center gap-1 font-mono text-[0.8125rem] tabular-nums transition-colors hover:text-foreground"
               >
-                <HugeiconsIcon icon={StarIcon} aria-hidden className="size-3" />
+                <HugeiconsIcon icon={StarIcon} aria-hidden className="size-3.5" />
                 {compact.format(skill.stars)}
               </a>
             )}
@@ -191,7 +191,7 @@ export function SkillGrid({
       <div
         aria-hidden="true"
         className={cn(
-          'hidden border-b border-border pb-2.5 text-xs font-medium text-muted-foreground md:grid md:items-center md:gap-4',
+          'hidden border-b border-border pb-3 text-[0.8125rem] font-medium text-muted-foreground md:grid md:items-center md:gap-4',
           columnTracks[meta],
         )}
       >
