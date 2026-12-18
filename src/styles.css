@@ -460,3 +460,36 @@ body {
   + [data-slot='skill-ledger-item']::before {
   opacity: 0;
 }
+
+/*
+ * The directory sidebar's lists. The fades grow with how much is hidden past each edge, so the
+ * top one only appears once you've scrolled, and the scrollbar only shows while it's in use.
+ */
+.directory-scroll [data-slot='scroll-area'] > [data-slot='scroll-area-viewport'] {
+  --fade-start: min(16px, var(--scroll-area-overflow-y-start, 0px));
+  --fade-end: min(48px, var(--scroll-area-overflow-y-end, 0px));
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent 100%
+  );
+}
+
+.directory-scroll [data-slot='scroll-area'] > [data-slot='scroll-area-scrollbar'] {
+  width: 0.375rem;
+  padding: 0;
+  border: 0;
+  /* Out into the gutter, clear of the counts and the selection frame's handles. */
+  translate: 0.625rem 0;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.directory-scroll
+  [data-slot='scroll-area']
+  > [data-slot='scroll-area-scrollbar']:is([data-hovering], [data-scrolling]) {
+  opacity: 1;
+  transition-duration: 100ms;
+}
