@@ -153,15 +153,15 @@ export function CommandPalette() {
   return (
     <>
       <Button
-        variant="outline"
+        variant="field"
         size="sm"
         onClick={() => setOpen(true)}
         aria-label="Search skills, authors and topics"
         className="justify-start sm:w-56"
       >
         <HugeiconsIcon icon={Search01Icon} data-icon="inline-start" aria-hidden />
-        <span className="hidden text-muted-foreground sm:inline">Search…</span>
-        <kbd className="ml-auto hidden rounded border px-1 font-sans text-xs text-muted-foreground sm:inline">
+        <span className="hidden sm:inline">Search…</span>
+        <kbd className="ml-auto hidden rounded border border-border px-1 font-sans text-xs text-muted-foreground sm:inline">
           ⌘K
         </kbd>
       </Button>

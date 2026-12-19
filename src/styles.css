@@ -600,3 +600,91 @@ body {
 .scroll-fade[data-scrolled='true']::after {
   opacity: 1;
 }
+
+/*
+ * The intro's featured authors (routes/index.tsx): a marquee that drifts left at a steady pace,
+ * fading out at both edges. It holds still while the pointer or focus is on it, so an avatar's
+ * hover card can open, and stays put entirely for reduced motion.
+ */
+[data-slot='featured-authors'] {
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+}
+
+[data-slot='featured-authors-track'] {
+  /* About 3s per avatar keeps the speed the same however many there are. */
+  animation: featured-authors-marquee calc(var(--count, 8) * 3s) linear infinite;
+}
+
+[data-slot='featured-authors']:is(:hover, :focus-within) [data-slot='featured-authors-track'] {
+  animation-play-state: paused;
+}
+
+[data-slot='featured-authors-track'] a {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-slot='featured-authors-track'] a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+[data-slot='featured-authors-track'] a:focus-visible {
+  transform: translateY(-2px);
+}
+
+@keyframes featured-authors-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='featured-authors-track'] {
+    animation: none;
+  }
+
+  [data-slot='featured-authors-track'] a {
+    transition: none;
+  }
+
+  [data-slot='featured-authors-track'] a:is(:hover, :focus-visible) {
+    transform: none;
+  }
+}
+
+/*
+ * The home headline's topic (routes/index.tsx), a short reel: the old word rolls up out of a
+ * window as the next rolls up into it, both on one curve and one duration so they move as a
+ * single strip. The window's top and bottom edges fade, so words leave and arrive softly instead
+ * of being cut off. The padding (cancelled by the margin) keeps descenders clear of the fade.
+ * Reduced motion keeps the handover as a plain crossfade.
+ */
+[data-slot='headline-topics'] {
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+
+[data-slot='headline-topics'] > a {
+  transition:
+    transform 760ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 760ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-slot='headline-topics'] > a[data-state='idle'] {
+  opacity: 0;
+  transform: translateY(0.75em);
+}
+
+[data-slot='headline-topics'] > a[data-state='exiting'] {
+  opacity: 0;
+  transform: translateY(-0.75em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='headline-topics'] > a[data-state] {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+}

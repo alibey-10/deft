@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { GithubIcon, NewTwitterIcon, SparklesIcon } from '@hugeicons/core-free-icons'
+import { GithubIcon, NewTwitterIcon } from '@hugeicons/core-free-icons'
 
 import { CommandPalette } from '#/components/command-palette.tsx'
 import { SubmitSkillDialog } from '#/components/submit-skill-dialog.tsx'
@@ -25,7 +25,10 @@ export function SiteHeader() {
         <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
           <DeftLogo />
         </Link>
+        {/* Three groups: find, contribute, then the quiet utilities. */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <CommandPalette />
+          <Divider />
           <Link
             to="/docs/mcp"
             className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'max-sm:hidden' })}
@@ -33,15 +36,10 @@ export function SiteHeader() {
             MCP
           </Link>
           <SubmitSkillDialog />
-          <Link
-            to="/ask"
-            aria-label="Ask AI"
-            className={buttonVariants({ variant: 'outline', size: 'sm' })}
-          >
-            <HugeiconsIcon icon={SparklesIcon} data-icon="inline-start" aria-hidden />
-            <span className="max-sm:hidden">Ask AI</span>
+          <Link to="/ask" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+            Ask AI
           </Link>
-          <CommandPalette />
+          <Divider />
           <a
             href="https://github.com/alibey-10/deft"
             target="_blank"
@@ -87,6 +85,10 @@ export function SiteHeader() {
   )
 }
 
+function Divider() {
+  return <span aria-hidden className="mx-1 h-4 w-px bg-border max-sm:hidden" />
+}
+
 /**
  * The wordmark, drawn rather than typeset: one stroke weight, and a single crossbar shared by
  * the f and the t. `public/logo.svg` is the same drawing as a standalone file.
@@ -113,6 +115,7 @@ export function PageIntro({
   description,
   children,
   reading = false,
+  hero = false,
 }: {
   eyebrow?: React.ReactNode
   title: React.ReactNode
@@ -120,9 +123,11 @@ export function PageIntro({
   children?: React.ReactNode
   /** Set the intro in the skill body's reading style: mono eyebrow, lighter title, larger text. */
   reading?: boolean
+  /** The home page's intro: a display-size title at weight 500, more air, and a long break before the list. */
+  hero?: boolean
 }) {
   return (
-    <div className="flex flex-col gap-3 pb-10">
+    <div className={cn('flex flex-col', hero ? 'gap-4 pt-2 pb-18' : 'gap-3 pb-10')}>
       {eyebrow && (
         <div
           className={cn(
@@ -135,8 +140,13 @@ export function PageIntro({
       )}
       <h1
         className={cn(
-          'text-[2.25rem] leading-[1.08] tracking-[-0.025em] text-balance sm:text-[2.625rem]',
-          reading ? 'font-medium' : 'font-semibold',
+          'text-balance',
+          hero
+            ? 'text-[2.75rem] leading-[1.04] font-medium tracking-[-0.035em] sm:text-[3.75rem]'
+            : cn(
+                'text-[2.25rem] leading-[1.08] tracking-[-0.025em] sm:text-[2.625rem]',
+                reading ? 'font-medium' : 'font-semibold',
+              ),
         )}
       >
         {title}

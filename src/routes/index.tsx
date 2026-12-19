@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { convexQuery } from '@convex-dev/react-query'
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
@@ -10,7 +10,7 @@ import { AuthorHoverLink } from '#/components/author-hover-card.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
-import { useDirectory, type Author, type RegistrySkill } from '#/lib/directory.ts'
+import { useDirectory, type Author, type RegistrySkill, type TopicSlug } from '#/lib/directory.ts'
 
 const PAGE_SIZE = 20
 const count = new Intl.NumberFormat('en')
@@ -86,7 +86,7 @@ function Home() {
   )
 }
 
-const FEATURED_AUTHORS = 8
+const FEATURED_AUTHORS = 20
 /** Always shown in the intro's author row, after the most-starred authors. */
 const PINNED_AUTHORS = ['emilkowalski']
 /** Never shown in the intro's author row, whatever their stars. */
@@ -108,28 +108,131 @@ function Intro() {
 
   return (
     <PageIntro
-      title="Agent skills for tasteful UI"
+      hero
+      title={
+        <>
+          Agent skills for <HeadlineTopics />
+        </>
+      }
       description="End AI slop with skills that teach your agent interface craft."
     >
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">
-        <ul aria-label="Featured authors" className="flex items-center gap-1.5">
-          {featured.map((author) => (
-            <li key={author.key}>
-              <AuthorHoverLink author={author} className="block rounded-full">
-                <AuthorAvatar author={author} size="md" />
-                <span className="sr-only">{author.name}</span>
-              </AuthorHoverLink>
-            </li>
-          ))}
-        </ul>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4">
+        <div
+          data-slot="featured-authors"
+          className="w-72 max-w-full overflow-hidden py-1"
+          style={{ '--count': featured.length } as CSSProperties}
+        >
+          {/* Two identical lists side by side; the track slides by one list's width and loops. */}
+          <div data-slot="featured-authors-track" className="flex w-max">
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                aria-label={copy === 0 ? 'Featured authors' : undefined}
+                aria-hidden={copy === 1 || undefined}
+                inert={copy === 1}
+                className="flex shrink-0 items-center gap-4.5 pr-4.5"
+              >
+                {featured.map((author) => (
+                  <li key={author.key}>
+                    <AuthorHoverLink author={author} className="block rounded-full">
+                      <AuthorAvatar author={author} size="md" />
+                      <span className="sr-only">{author.name}</span>
+                    </AuthorHoverLink>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
         <Link
           to="/authors"
-          className="text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
+          className="text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
         >
-          All {count.format(authors.length)} authors
+          {count.format(authors.length - featured.length)} more
         </Link>
       </div>
     </PageIntro>
+  )
+}
+
+/**
+ * The headline's last word, in the order it cycles: craft first, then platforms. Worded to finish
+ * "Agent skills for …"; a topic only shows while it has skills.
+ */
+const HEADLINE_TOPICS: Array<[TopicSlug, string]> = [
+  ['motion', 'motion'],
+  ['taste', 'taste'],
+  ['typography', 'typography'],
+  ['accessibility', 'accessibility'],
+  ['color', 'color'],
+  ['interaction', 'interaction'],
+  ['systems', 'design systems'],
+  ['performance', 'performance'],
+  ['3d', '3D'],
+]
+const HEADLINE_TOPIC_MS = 2800
+
+/**
+ * Finishes the headline with one real topic at a time, each a link to its skills. Every word
+ * sits in the same grid cell, so the line keeps the widest word's width and nothing shifts as
+ * they change. Holds still under the pointer or keyboard focus, and while the tab is hidden.
+ */
+function HeadlineTopics() {
+  const { topicsWithSkills } = useDirectory()
+  const counts = new Map(topicsWithSkills.map((topic) => [topic.slug, topic.count]))
+  const items = HEADLINE_TOPICS.filter(([slug]) => counts.get(slug)).map(([slug, word]) => ({
+    slug,
+    word,
+  }))
+  const [active, setActive] = useState(0)
+  const paused = useRef(false)
+
+  useEffect(() => {
+    if (items.length < 2) return
+    const timer = setInterval(() => {
+      if (paused.current || document.hidden) return
+      setActive((index) => (index + 1) % items.length)
+    }, HEADLINE_TOPIC_MS)
+    return () => clearInterval(timer)
+  }, [items.length])
+
+  const hold = (value: boolean) => () => {
+    paused.current = value
+  }
+
+  return (
+    <span
+      data-slot="headline-topics"
+      className="inline-grid justify-items-start"
+      onPointerEnter={hold(true)}
+      onPointerLeave={hold(false)}
+      onFocus={hold(true)}
+      onBlur={hold(false)}
+    >
+      {items.map((item, index) => {
+        const state =
+          index === active
+            ? 'active'
+            : index === (active - 1 + items.length) % items.length
+              ? 'exiting'
+              : 'idle'
+        return (
+          <Link
+            key={item.slug}
+            to="/topics/$topic"
+            params={{ topic: item.slug }}
+            data-state={state}
+            aria-hidden={state !== 'active' || undefined}
+            inert={state !== 'active'}
+            className="group/topic [grid-area:1/1] whitespace-nowrap outline-none"
+          >
+            <span className="underline decoration-foreground/15 decoration-[length:0.04em] underline-offset-[0.14em] transition-[text-decoration-color] group-hover/topic:decoration-foreground/60 group-focus-visible/topic:decoration-redline">
+              {item.word}
+            </span>
+          </Link>
+        )
+      })}
+    </span>
   )
 }
 
