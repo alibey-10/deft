@@ -7,6 +7,7 @@ export const topicSlugs = [
   'motion',
   'systems',
   'visual',
+  'web-design',
   'interaction',
   'performance',
   'craft',

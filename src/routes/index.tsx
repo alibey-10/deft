@@ -163,6 +163,7 @@ function Intro() {
 const HEADLINE_TOPICS: Array<[TopicSlug, string]> = [
   ['motion', 'motion'],
   ['taste', 'taste'],
+  ['web-design', 'web design'],
   ['typography', 'typography'],
   ['accessibility', 'accessibility'],
   ['color', 'color'],

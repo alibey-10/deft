@@ -348,7 +348,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md',
     githubUrl: 'https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md',
     name: 'frontend-design',
-    topics: ['visual', 'systems'],
+    topics: ['web-design', 'visual', 'systems'],
     description:
       'Create distinctive, production-grade frontend interfaces with high design quality. Generates creative, polished code and UI design that avoids generic AI aesthetics.',
   },
@@ -473,7 +473,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md',
     name: 'web-design-guidelines',
-    topics: ['visual', 'accessibility'],
+    topics: ['web-design', 'visual', 'accessibility'],
     description:
       "Review UI code for Web Interface Guidelines compliance. Audit design, accessibility, and UX against Vercel's best practices.",
   },
@@ -998,7 +998,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/0xdesign/design-plugin/blob/main/design-and-refine/skills/design-lab/SKILL.md',
     files: ['DESIGN_PRINCIPLES.md'],
     name: 'design-lab',
-    topics: ['visual', 'interaction', 'systems'],
+    topics: ['web-design', 'visual', 'interaction', 'systems'],
     description:
       'Interactive design exploration workflow: conduct interviews, generate variants, and refine UI designs through feedback.',
   },
@@ -1160,7 +1160,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/bencium/bencium-marketplace/blob/main/bencium-innovative-ux-designer/skills/bencium-innovative-ux-designer/SKILL.md',
     name: 'bencium-innovative-ux-designer',
-    topics: ['visual', 'systems'],
+    topics: ['web-design', 'visual', 'systems'],
     description:
       'Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, or applications. Generates creative, polished code that avoids generic AI aesthetics.',
   },
@@ -3764,7 +3764,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/elithrar/dotfiles/blob/main/.agents/skills/neo-industrial-design/SKILL.md',
     name: 'neo-industrial-design',
-    topics: ['visual', 'craft', 'typography'],
+    topics: ['web-design', 'visual', 'craft', 'typography'],
     description:
       'Design or restyle web interfaces in a neo-industrial or editorial-brutalist style with engineered typography, grid discipline, and physically composed layouts.',
   },
@@ -5347,7 +5347,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/nutlope/hallmark/main/skills/hallmark/SKILL.md',
     githubUrl: 'https://github.com/nutlope/hallmark/blob/main/skills/hallmark/SKILL.md',
     name: 'hallmark',
-    topics: ['taste', 'visual', 'craft'],
+    topics: ['web-design', 'taste', 'visual', 'craft'],
     description:
       'Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.',
   },
@@ -5383,7 +5383,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/bencium/bencium-marketplace/blob/main/bencium-controlled-ux-designer/skills/bencium-controlled-ux-designer/SKILL.md',
     name: 'bencium-controlled-ux-designer',
-    topics: ['visual', 'craft', 'systems'],
+    topics: ['web-design', 'visual', 'craft', 'systems'],
     description:
       'Expert UI/UX design guidance for unique, accessible interfaces. Use for visual decisions, colors, typography, layouts. Always ask before making design decisions. Use this skill when the user asks to build web components, pages, or applications.',
   },
@@ -5396,7 +5396,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/bencium/bencium-marketplace/blob/main/bencium-impact-designer/skills/bencium-impact-designer/SKILL.md',
     name: 'bencium-impact-designer',
-    topics: ['visual', 'craft', 'systems'],
+    topics: ['web-design', 'visual', 'craft', 'systems'],
     description:
       "Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, or applications. Generates creative, polished code that avoids generic AI aesthetics. Based on Anthropic's Frontend Designer Skill",
   },

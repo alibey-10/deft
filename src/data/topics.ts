@@ -48,6 +48,13 @@ export const topicsBySlug = {
     description: 'Visual polish, hierarchy, and intentional interface direction.',
     isDesignCore: true,
   },
+  'web-design': {
+    slug: 'web-design',
+    label: 'Web design',
+    description:
+      'Agent skills for web design: websites, landing pages, and page layouts that look designed rather than generated, plus guideline reviews of shipped pages.',
+    isDesignCore: true,
+  },
   interaction: {
     slug: 'interaction',
     label: 'Interaction',
@@ -226,6 +233,7 @@ export const primaryDesignTopicSlugs: TopicSlug[] = [
   'motion',
   'systems',
   'visual',
+  'web-design',
   'interaction',
   'performance',
   'craft',
