@@ -13,6 +13,8 @@ const HEIGHT = 2 * HALF
 /** Flat-length of strip a full-radius curl can hold before rows pass a quarter turn. */
 const ARC = (CURL * Math.PI) / 2
 const PERSPECTIVE = 520
+/** Blur, in px, of a row turned a full quarter over a curl. */
+const CURL_BLUR = 5
 
 /**
  * How the list is framed for a given `display` (the fractional row in the band).
@@ -80,6 +82,12 @@ function indexIn(px: number, f: Frame) {
 
 /** Light falls off as a surface turns away. */
 const shade = (turn: number) => Math.cos((turn * Math.PI) / 180) ** 1.6
+
+/** Focus falls off too: flat rows are sharp, and blur builds smoothly as a row rolls over. */
+const defocus = (turn: number) => {
+  const px = CURL_BLUR * Math.min(1, Math.abs(turn) / 90) ** 1.2
+  return px < 0.1 ? 'none' : `blur(${px.toFixed(2)}px)`
+}
 
 /**
  * Interactive table of contents: the middle is a flat, readable list, while rows leaving at
@@ -171,6 +179,7 @@ function Row({
   // Fade with the turn so rows dim as they roll under, like light falling off a curve.
   const opacity = useTransform(place, (p) => (p.visible ? shade(p.turn) : 0))
   const visibility = useTransform(place, (p) => (p.visible ? 'visible' : 'hidden'))
+  const filter = useTransform(place, (p) => defocus(p.turn))
 
   return (
     <motion.div
@@ -186,7 +195,7 @@ function Row({
             ? 'text-foreground/75'
             : 'text-muted-foreground',
       )}
-      style={{ height: ITEM, transform, opacity, visibility }}
+      style={{ height: ITEM, transform, opacity, visibility, filter }}
     >
       <span
         className={cn('flex min-w-0 items-center gap-2 text-sm', current && 'font-medium')}

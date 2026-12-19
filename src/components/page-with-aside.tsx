@@ -17,7 +17,7 @@ export function PageWithAside({
       <aside
         aria-label={aside ? asideLabel : undefined}
         aria-hidden={aside ? undefined : true}
-        className="hidden self-start xl:sticky xl:top-14 xl:block"
+        className="hidden self-start xl:sticky xl:top-14 xl:z-16 xl:block"
       >
         {aside}
       </aside>
