@@ -115,7 +115,7 @@ function Intro() {
           Agent skills for <HeadlineTopics />
         </>
       }
-      description="End AI slop with skills that teach your agent interface craft."
+      description="End AI slop with design skills that teach your agent interface craft."
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4">
         <div

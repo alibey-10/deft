@@ -22,6 +22,9 @@ import appCss from '../styles.css?url'
 
 const SITE_URL = 'https://usedeft.dev'
 const OG_IMAGE_URL = `${SITE_URL}/og.png`
+const SITE_TITLE = 'Deft - UI & design skills directory for coding agents'
+const SITE_DESCRIPTION =
+  'Browse design and UI skills for coding agents. Find SKILL.md guides for accessibility, motion, typography, and design systems by topic or author.'
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
@@ -43,20 +46,20 @@ export const Route = createRootRouteWithContext<{
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Deft - UI skills directory',
+        title: SITE_TITLE,
       },
       {
         name: 'description',
-        content: 'Browse UI skills for coding agents by topic or by author.',
+        content: SITE_DESCRIPTION,
       },
       // Open Graph / X (Twitter) cards. Crawlers need absolute image URLs.
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'Deft' },
       { property: 'og:url', content: SITE_URL },
-      { property: 'og:title', content: 'Deft - UI skills directory' },
+      { property: 'og:title', content: SITE_TITLE },
       {
         property: 'og:description',
-        content: 'End AI slop with skills that teach your agent interface craft.',
+        content: SITE_DESCRIPTION,
       },
       { property: 'og:image', content: OG_IMAGE_URL },
       { property: 'og:image:type', content: 'image/png' },
@@ -67,10 +70,10 @@ export const Route = createRootRouteWithContext<{
         content: 'Deft — UI Skills Directory with built-in AI assistant',
       },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Deft - UI skills directory' },
+      { name: 'twitter:title', content: SITE_TITLE },
       {
         name: 'twitter:description',
-        content: 'End AI slop with skills that teach your agent interface craft.',
+        content: SITE_DESCRIPTION,
       },
       { name: 'twitter:image', content: OG_IMAGE_URL },
       {

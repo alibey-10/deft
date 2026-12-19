@@ -192,7 +192,7 @@ export const topicsBySlug = {
     slug: 'shadcn-ui-development',
     label: 'shadcn/ui',
     description:
-      'Agent skills for building with shadcn/ui: find and compose components, customize styles and themes, translate designs into code, and migrate component primitives.',
+      'Agent skills for shadcn/ui: find and compose components, customize styles and themes, translate designs into code, and migrate component primitives.',
     isDesignCore: false,
     supportingSkillPaths: [
       'millionco/tailwind-token-consolidation',
