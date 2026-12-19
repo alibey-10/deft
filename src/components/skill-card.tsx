@@ -58,7 +58,7 @@ export function SkillCard({
   return (
     <article
       className={cn(
-        'relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-3 text-[0.9375rem] transition-colors duration-150 ease-out before:pointer-events-none before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:rounded-full before:bg-redline before:opacity-0 before:transition-opacity before:duration-150 hover:bg-card hover:ring-1 hover:ring-border hover:ring-inset focus-within:bg-card focus-within:ring-1 focus-within:ring-border focus-within:ring-inset hover:before:opacity-100 focus-within:before:opacity-100 motion-reduce:before:transition-none md:h-14 md:gap-5 md:px-3 md:py-0',
+        'relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 rounded-lg px-2 py-4 text-[0.9375rem] transition-colors duration-150 ease-out before:pointer-events-none before:absolute before:inset-y-4 before:left-0 before:w-0.5 before:rounded-full before:bg-redline before:opacity-0 before:transition-opacity before:duration-150 hover:bg-card hover:ring-1 hover:ring-border hover:ring-inset focus-within:bg-card focus-within:ring-1 focus-within:ring-border focus-within:ring-inset hover:before:opacity-100 focus-within:before:opacity-100 motion-reduce:before:transition-none md:h-16 md:gap-5 md:px-3 md:py-0',
         columnTracks[meta],
       )}
     >
@@ -191,7 +191,7 @@ export function SkillGrid({
       <div
         aria-hidden="true"
         className={cn(
-          'hidden border-b border-border pb-3 text-[0.8125rem] font-medium text-muted-foreground md:grid md:items-center md:gap-4',
+          'hidden border-b border-border pb-3 text-[0.8125rem] font-medium text-muted-foreground md:grid md:items-center md:gap-5',
           columnTracks[meta],
         )}
       >
@@ -206,7 +206,7 @@ export function SkillGrid({
           </>
         )}
       </div>
-      <ul className="-mx-2 mt-1 flex flex-col md:-mx-3">
+      <ul className="-mx-2 mt-2 flex flex-col gap-1 md:-mx-3">
         {skills.map((skill) => (
           <li key={skill.pathSlug} data-slot="skill-ledger-item" className="relative">
             <SkillCard skill={skill} meta={meta} query={query} />
