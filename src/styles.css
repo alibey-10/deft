@@ -493,3 +493,110 @@ body {
   opacity: 1;
   transition-duration: 100ms;
 }
+
+/*
+ * ProgressiveBlur (progressive-blur.tsx): six layers double in blur, each masked to its own slice
+ * of the box, strongest at the `data-toward` edge. `--strength` scales the whole ramp.
+ */
+.progressive-blur {
+  --toward: to top;
+}
+
+.progressive-blur[data-toward='bottom'] {
+  --toward: to bottom;
+}
+
+.progressive-blur > div {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(calc(var(--blur) * var(--strength, 1)));
+}
+
+.progressive-blur > div:nth-child(1) {
+  --blur: 0.5px;
+  mask-image: linear-gradient(
+    var(--toward),
+    transparent 0%,
+    #000 12.5%,
+    #000 37.5%,
+    transparent 50%
+  );
+}
+.progressive-blur > div:nth-child(2) {
+  --blur: 1px;
+  mask-image: linear-gradient(
+    var(--toward),
+    transparent 12.5%,
+    #000 37.5%,
+    #000 50%,
+    transparent 62.5%
+  );
+}
+.progressive-blur > div:nth-child(3) {
+  --blur: 2px;
+  mask-image: linear-gradient(
+    var(--toward),
+    transparent 37.5%,
+    #000 50%,
+    #000 62.5%,
+    transparent 75%
+  );
+}
+.progressive-blur > div:nth-child(4) {
+  --blur: 4px;
+  mask-image: linear-gradient(
+    var(--toward),
+    transparent 50%,
+    #000 62.5%,
+    #000 75%,
+    transparent 87.5%
+  );
+}
+.progressive-blur > div:nth-child(5) {
+  --blur: 8px;
+  mask-image: linear-gradient(
+    var(--toward),
+    transparent 62.5%,
+    #000 75%,
+    #000 87.5%,
+    transparent 100%
+  );
+}
+.progressive-blur > div:nth-child(6) {
+  --blur: 16px;
+  mask-image: linear-gradient(var(--toward), transparent 75%, #000 87.5%);
+}
+
+/*
+ * The band under the site header (scroll-fade.tsx): a progressive blur, then a wash to the page
+ * background. It fades in by animating the blur strength and the wash separately.
+ */
+.scroll-fade {
+  --strength: 0;
+}
+
+.scroll-fade[data-scrolled='true'] {
+  --strength: 1;
+}
+
+.scroll-fade > div {
+  transition: backdrop-filter 200ms ease-out;
+}
+
+.scroll-fade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  background: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 70%, transparent) 30%,
+    transparent 100%
+  );
+}
+
+.scroll-fade[data-scrolled='true']::after {
+  opacity: 1;
+}

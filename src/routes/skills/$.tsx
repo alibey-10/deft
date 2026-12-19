@@ -87,7 +87,7 @@ function SkillPage() {
         </div>
       </article>
 
-      <aside className="sticky top-14 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-visible py-2 xl:flex xl:flex-col xl:gap-6">
+      <aside className="sticky top-14 z-16 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-visible py-2 xl:flex xl:flex-col xl:gap-6">
         {toc.length > 1 && <TableOfContents entries={toc} />}
         <ViewSourceLink href={skill.githubUrl} />
       </aside>
