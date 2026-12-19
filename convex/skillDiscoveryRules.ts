@@ -101,6 +101,7 @@ const TOPIC_GUIDE: Record<TopicSlug, string> = {
   threejs: 'Three.js / React Three Fiber',
   remotion: 'Remotion',
   swiftui: 'SwiftUI',
+  css: 'CSS and CSS frameworks: native CSS features, Tailwind CSS, UnoCSS, custom properties, CSS effects',
 }
 
 export type ClassifyInput = {
@@ -127,7 +128,7 @@ For each skill, decide whether it belongs in that directory. It belongs only if 
 
 It does NOT belong if it is mainly: AI image, video, audio or 3D-asset generation; photography or marketing creative; browser automation, scraping or end-to-end testing tools; app automation (Slack, Electron, Twitter…); general programming, data, backend, DevOps or cloud; repo tooling that isn't about UI (git hooks, linters, formatters, CI, package managers); writing, SEO or marketing copy; or a CLI/wrapper for running AI models. Topics like tooling, testing or code-quality can describe a UI skill but never make one on their own. Mentioning UI words in passing (e.g. "3D" in a list of capabilities) does not make a skill a UI skill.
 
-For skills that belong, pick 1 to ${MAX_TOPICS} topics, most specific first, only from this list. Add a framework topic (react, nextjs, vue, nuxt, react-native, expo, threejs, remotion, swiftui, shadcn-ui-development) whenever the skill is written for that framework, and never for a framework it only mentions in passing or sends elsewhere:
+For skills that belong, pick 1 to ${MAX_TOPICS} topics, most specific first, only from this list. Add a framework topic (react, nextjs, vue, nuxt, react-native, expo, threejs, remotion, swiftui, shadcn-ui-development, css) whenever the skill is written for that framework, and never for a framework it only mentions in passing or sends elsewhere:
 ${Object.entries(TOPIC_GUIDE)
   .map(([slug, about]) => `- ${slug}: ${about}`)
   .join('\n')}

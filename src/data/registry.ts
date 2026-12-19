@@ -119,7 +119,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/tailwindcss/SKILL.md',
     files: ['REFERENCES.md'],
     name: 'tailwindcss',
-    topics: ['systems', 'visual'],
+    topics: ['css', 'systems', 'visual'],
     description:
       'Use when you are implementing UI with Tailwind and want reusable, practical utility-first patterns.',
   },
@@ -926,7 +926,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/antfu/skills/blob/main/skills/unocss/SKILL.md',
     files: ['GENERATION.md'],
     name: 'unocss',
-    topics: ['tooling'],
+    topics: ['css', 'tooling'],
     description:
       'UnoCSS atomic CSS engine guidance for rules, shortcuts, and presets like Wind, Icons, and Attributify.',
   },
@@ -1100,7 +1100,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/millionco/skills/main/skills/budge/SKILL.md',
     githubUrl: 'https://github.com/millionco/skills/blob/main/skills/budge/SKILL.md',
     name: 'budge',
-    topics: ['nextjs', 'visual', 'tooling'],
+    topics: ['nextjs', 'css', 'visual', 'tooling'],
     description:
       'Use when making single-property CSS or Tailwind visual changes in Next.js App Router projects. Presents a floating control widget for live tuning before persisting.',
   },
@@ -3432,7 +3432,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/millionco/skills/blob/main/skills/tailwind-token-consolidation/SKILL.md',
     name: 'tailwind-token-consolidation',
-    topics: ['systems', 'visual'],
+    topics: ['css', 'systems', 'visual'],
     description:
       'Consolidate, dedupe, or reduce CSS custom properties and Tailwind v4 design tokens in globals.css while preserving the same visual result.',
   },
@@ -3751,7 +3751,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/emilkowalski/skills/main/skills/mobile-native/SKILL.md',
     githubUrl: 'https://github.com/emilkowalski/skills/blob/main/skills/mobile-native/SKILL.md',
     name: 'mobile-native',
-    topics: ['interaction', 'performance'],
+    topics: ['css', 'interaction', 'performance'],
     description:
       'Make a web app feel native on a phone with CSS and meta-tag fixes for touch, viewport, scroll, safe areas, inputs, and PWA polish on real hardware.',
   },
@@ -4448,7 +4448,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/kemiljk/skills/blob/main/skills/dxe-modern-css-html/SKILL.md',
     files: ['references/features.md', 'references/recipes.md'],
     name: 'dxe-modern-css-html',
-    topics: ['accessibility', 'craft'],
+    topics: ['css', 'accessibility', 'craft'],
     description:
       'Choose native CSS and HTML features, assess browser support, or replace legacy workarounds with progressive enhancement.',
   },
@@ -6283,7 +6283,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/css-alpha-masking/SKILL.md',
     name: 'css-alpha-masking',
-    topics: ['visual', 'craft'],
+    topics: ['css', 'visual', 'craft'],
     description:
       'Apply CSS alpha masking with linear-gradient for horizontal or vertical edge fades (mask-image and -webkit-mask-image). Use when asked for alpha masks, fade edges, or CSS mask gradients.',
   },
@@ -6296,7 +6296,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/css-border-gradient/SKILL.md',
     name: 'css-border-gradient',
-    topics: ['visual', 'craft'],
+    topics: ['css', 'visual', 'craft'],
     description:
       'Apply subtle gradient-border treatments for premium web surfaces. Use when cards, pricing panels, nav bars, modals, buttons, or hero surfaces need a refined edge highlight without a loud glow.',
   },

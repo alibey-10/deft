@@ -197,6 +197,13 @@ export const topicsBySlug = {
       'Native iOS app views, Liquid Glass design, Figma-to-code handoff, and performance tuning.',
     isDesignCore: false,
   },
+  css: {
+    slug: 'css',
+    label: 'CSS',
+    description:
+      'Agent skills for CSS: modern native CSS features, Tailwind CSS and UnoCSS, design tokens in custom properties, and visual effects like masks and gradient borders.',
+    isDesignCore: false,
+  },
   frameworks: {
     slug: 'frameworks',
     label: 'Other frameworks',

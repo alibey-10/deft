@@ -34,6 +34,7 @@ export const topicSlugs = [
   'threejs',
   'remotion',
   'swiftui',
+  'css',
 ] as const
 
 export const vTopicSlug = v.union(...topicSlugs.map((slug) => v.literal(slug)))
