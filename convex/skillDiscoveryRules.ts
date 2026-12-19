@@ -75,6 +75,8 @@ const TOPIC_GUIDE: Record<TopicSlug, string> = {
   motion: 'UI animation, transitions, easing, scroll effects',
   systems: 'design systems, tokens, component libraries',
   visual: 'visual design, layout, hierarchy, landing pages, UI polish',
+  'web-design':
+    'designing websites and web pages: landing pages, marketing and company sites, page layout, web design reviews',
   interaction: 'micro-interactions, gestures, UX behaviour',
   performance: 'frontend rendering and load performance',
   craft: 'UI execution quality, spacing, production polish',
