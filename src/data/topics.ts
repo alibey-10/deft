@@ -188,6 +188,13 @@ export const topicsBySlug = {
     description: 'SwiftUI interface patterns, composition, and architecture guidance.',
     isDesignCore: false,
   },
+  css: {
+    slug: 'css',
+    label: 'CSS',
+    description:
+      'Agent skills for CSS: modern native CSS features, Tailwind CSS and UnoCSS, design tokens in custom properties, and visual effects like masks and gradient borders.',
+    isDesignCore: false,
+  },
   frameworks: {
     slug: 'frameworks',
     label: 'Other frameworks',
