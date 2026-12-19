@@ -90,6 +90,13 @@ const PICKS: Array<{
     ratio: 1280 / 894,
     audio: false,
   },
+  {
+    path: 'pasqualevitiello/plotter',
+    note: 'Blueprint line drawings that explain one idea each, as editable SVG.',
+    video: 'plotter',
+    ratio: 1280 / 822,
+    audio: false,
+  },
 ]
 
 type Pick = {
