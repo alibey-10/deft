@@ -227,7 +227,7 @@ function HeadlineTopics() {
             inert={state !== 'active'}
             className="group/topic [grid-area:1/1] whitespace-nowrap outline-none"
           >
-            <span className="underline decoration-foreground/15 decoration-[length:0.04em] underline-offset-[0.14em] transition-[text-decoration-color] group-hover/topic:decoration-foreground/60 group-focus-visible/topic:decoration-redline">
+            <span className="underline decoration-foreground/15 decoration-[length:0.04em] underline-offset-[0.22em] transition-[text-decoration-color] group-hover/topic:decoration-foreground/60 group-focus-visible/topic:decoration-redline">
               {item.word}
             </span>
           </Link>
