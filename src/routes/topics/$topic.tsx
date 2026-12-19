@@ -5,6 +5,7 @@ import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { SkillSortTabs, sortSkills, validateSortSearch } from '#/components/skill-sort.tsx'
 import { getTopic, useDirectory } from '#/lib/directory.ts'
+import { getTopicMeta } from '#/lib/topic-meta.ts'
 
 export const Route = createFileRoute('/topics/$topic')({
   validateSearch: validateSortSearch,
@@ -13,14 +14,20 @@ export const Route = createFileRoute('/topics/$topic')({
     if (!topic) throw notFound()
     return { topic }
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.topic.label} UI skills - Deft` },
-          { name: 'description', content: loaderData.topic.description },
-        ]
-      : [],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [] }
+    const { title, description } = getTopicMeta(loaderData.topic)
+    return {
+      meta: [
+        { title },
+        { name: 'description', content: description },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: description },
+        { name: 'twitter:title', content: title },
+        { name: 'twitter:description', content: description },
+      ],
+    }
+  },
   component: TopicPage,
 })
 
@@ -33,7 +40,7 @@ function TopicPage() {
 
   return (
     <PageWithPicks>
-      <PageIntro title={topic.label} description={topic.description} />
+      <PageIntro title={`${topic.label} skills`} description={topic.description} />
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-end gap-2">
           <SkillSortTabs
