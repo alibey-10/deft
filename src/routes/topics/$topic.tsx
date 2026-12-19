@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
+import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { SkillSortTabs, sortSkills, validateSortSearch } from '#/components/skill-sort.tsx'
@@ -31,7 +32,7 @@ function TopicPage() {
   const skills = sortSkills(skillsByTopic.get(topic.slug) ?? [], sort)
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <PageWithPicks>
       <PageIntro title={topic.label} description={topic.description} />
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-end gap-2">
@@ -48,6 +49,6 @@ function TopicPage() {
         </div>
         <SkillGrid skills={skills} />
       </section>
-    </div>
+    </PageWithPicks>
   )
 }

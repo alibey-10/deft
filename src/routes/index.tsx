@@ -7,6 +7,7 @@ import { usePaginatedQuery } from 'convex/react'
 import { api } from '../../convex/_generated/api'
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { AuthorHoverLink } from '#/components/author-hover-card.tsx'
+import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
@@ -63,7 +64,7 @@ function Home() {
   }, [status, loadMore])
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <PageWithPicks>
       <Intro />
 
       <section aria-label="All skills" className="flex flex-col gap-6">
@@ -82,7 +83,7 @@ function Home() {
           )}
         </div>
       </section>
-    </div>
+    </PageWithPicks>
   )
 }
 

@@ -5,6 +5,7 @@ import { GithubIcon, Link01Icon, Location01Icon, UserGroupIcon } from '@hugeicon
 import { cn } from 'cn'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
+import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { GithubRepoBadges } from '#/components/github-repo-badges.tsx'
@@ -45,7 +46,7 @@ function AuthorPage() {
   })
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <PageWithPicks>
       <PageIntro
         title={
           <span className="flex items-center gap-3">
@@ -131,6 +132,6 @@ function AuthorPage() {
       <section aria-label="Skills">
         <SkillGrid skills={author.skills} meta="topics" />
       </section>
-    </div>
+    </PageWithPicks>
   )
 }
