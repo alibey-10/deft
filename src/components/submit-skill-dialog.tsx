@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { PlusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons'
+import { Tick02Icon } from '@hugeicons/core-free-icons'
 
 import { Alert, AlertDescription, AlertTitle } from '#/components/ui/alert.tsx'
 import { Button } from '#/components/ui/button.tsx'
@@ -81,10 +81,7 @@ export function SubmitSkillDialog() {
         if (!isOpen) reset()
       }}
     >
-      <DialogTrigger aria-label="Submit a skill" render={<Button variant="ghost" size="sm" />}>
-        <HugeiconsIcon icon={PlusSignIcon} data-icon="inline-start" aria-hidden />
-        <span className="max-sm:hidden">Submit</span>
-      </DialogTrigger>
+      <DialogTrigger render={<Button variant="ghost" size="sm" />}>Submit</DialogTrigger>
 
       <DialogContent className="sm:max-w-md">
         {submitted ? (
