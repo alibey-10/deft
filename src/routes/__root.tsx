@@ -131,7 +131,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <NavHotkeys />
         <WebMcpTools />
         <SiteHeader />
-        <div className="mx-auto flex max-w-[94rem] gap-8 px-4">
+        <div className="mx-auto flex max-w-[100rem] gap-8 px-4 xl:gap-12">
           <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 py-6 lg:block">
             <DirectorySidebar />
           </aside>
