@@ -14,6 +14,7 @@ export const topicSlugs = [
   'taste',
   'typography',
   'color',
+  'illustrations',
   '3d',
   // Engineering practice (grouped under design engineering)
   'architecture',

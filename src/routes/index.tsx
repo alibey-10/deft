@@ -167,6 +167,7 @@ const HEADLINE_TOPICS: Array<[TopicSlug, string]> = [
   ['typography', 'typography'],
   ['accessibility', 'accessibility'],
   ['color', 'color'],
+  ['illustrations', 'illustrations'],
   ['interaction', 'interaction'],
   ['systems', 'design systems'],
   ['performance', 'performance'],

@@ -83,6 +83,8 @@ const TOPIC_GUIDE: Record<TopicSlug, string> = {
   taste: 'design taste, aesthetic judgement, avoiding generic UI',
   typography: 'type in interfaces: fonts, scales, readability',
   color: 'colour in interfaces: palettes, contrast, theming',
+  illustrations:
+    'SVG and code-authored UI illustrations: spot art, isometric figures, line art, technical drawings, mascots',
   '3d': '3D on the web or in apps: WebGL, WebGPU, shaders',
   architecture: 'frontend app architecture, state, routing',
   frameworks: 'UI frameworks without their own topic, such as Svelte, Solid, Angular',
@@ -122,7 +124,7 @@ export const skillExcerpt = (markdown: string) =>
     .trim()
     .slice(0, EXCERPT_CHARS)
 
-export const CLASSIFIER_SYSTEM = `You curate a directory of agent skills for people who design and build user interfaces: UI and UX design, visual design, frontend engineering, UI animation, accessibility, design systems, typography and colour for interfaces, 3D on the web, and mobile/native UI.
+export const CLASSIFIER_SYSTEM = `You curate a directory of agent skills for people who design and build user interfaces: UI and UX design, visual design, frontend engineering, UI animation, accessibility, design systems, typography and colour for interfaces, UI illustrations, 3D on the web, and mobile/native UI.
 
 For each skill, decide whether it belongs in that directory. It belongs only if its main purpose is designing, building, reviewing or improving user interfaces or frontend code.
 

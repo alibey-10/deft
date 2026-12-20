@@ -94,6 +94,13 @@ export const topicsBySlug = {
     description: 'Color palettes, accessible contrast, dark mode, and theming for consistent UI.',
     isDesignCore: true,
   },
+  illustrations: {
+    slug: 'illustrations',
+    label: 'Illustrations',
+    description:
+      'Hand-authored SVG spot illustrations, isometric figures, mascots, and line art for UI.',
+    isDesignCore: true,
+  },
   '3d': {
     slug: '3d',
     label: '3D',
