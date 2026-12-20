@@ -2177,7 +2177,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/CaliCastle/skills/main/skills/signal-geometry/SKILL.md',
     githubUrl: 'https://github.com/CaliCastle/skills/blob/main/skills/signal-geometry/SKILL.md',
     name: 'signal-geometry',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Create sparse geometric illustrations and posters from concepts or briefs, using precise spatial systems, restrained contrast, and matte paper texture.',
   },
@@ -3369,7 +3369,7 @@ const registrySource: RegistrySourceSkill[] = [
     rawUrl: 'https://raw.githubusercontent.com/CaliCastle/skills/main/skills/chalk-logic/SKILL.md',
     githubUrl: 'https://github.com/CaliCastle/skills/blob/main/skills/chalk-logic/SKILL.md',
     name: 'chalk-logic',
-    topics: ['visual', 'craft', 'taste'],
+    topics: ['illustrations', 'visual', 'craft', 'taste'],
     description:
       'Create Chalk Logic concept-led chalkboard illustrations from briefs. Use for sparse wordless chalkboard explanations, non-diagram editorial chalk compositions, or prompt-only Chalk Logic recipes.',
   },
@@ -4201,7 +4201,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/lucasmarkes/hairline/main/skills/hairline-create/SKILL.md',
     githubUrl: 'https://github.com/lucasmarkes/hairline/blob/main/skills/hairline-create/SKILL.md',
     name: 'hairline-create',
-    topics: ['visual', 'interaction'],
+    topics: ['illustrations', 'visual', 'interaction'],
     description:
       'Create a new isometric Hairline line figure that answers the pointer, in the style of @lucasmarkes/hairline, as a self-contained HTML file.',
   },
@@ -4260,7 +4260,7 @@ const registrySource: RegistrySourceSkill[] = [
       'references/webgl.md',
     ],
     name: 'anatomy',
-    topics: ['visual', 'craft', 'motion'],
+    topics: ['illustrations', 'visual', 'craft', 'motion'],
     description:
       "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object, with precise solid parts, four-tone shading, painter's order, a framed card with live readout, and calm eased motion—for docs, landing pages, and interactive explainers (framework-free or React/Next.js, with optional in-perspective WebGL).",
   },
@@ -4861,7 +4861,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/lucasmarkes/hairline/main/skills/hairline-adopt/SKILL.md',
     githubUrl: 'https://github.com/lucasmarkes/hairline/blob/main/skills/hairline-adopt/SKILL.md',
     name: 'hairline-adopt',
-    topics: ['visual', 'interaction', 'craft'],
+    topics: ['illustrations', 'visual', 'interaction', 'craft'],
     description:
       'Use when someone has an SVG (an icon, a logo, an illustration) and wants it as a Hairline figure, or runs /hairline-adopt with a file. Reads the drawing, rebuilds its object as an isometric line figure on the engine of @lucasmarkes/hairline, and gives it a gesture that answers the pointer.',
   },
@@ -4933,7 +4933,7 @@ const registrySource: RegistrySourceSkill[] = [
       'references/react.md',
     ],
     name: 'anatomy-asset',
-    topics: ['visual', 'craft', 'motion'],
+    topics: ['illustrations', 'visual', 'craft', 'motion'],
     description:
       'Make crafted, highly detailed isometric SVG assets for landing pages, product sites, launch posts, social cards and decks — a hero object, a set of spot illustrations, a feature-tile scene — drawn as real, well-made physical things with many small precise solid parts, four-tone shading, correct painter\'s order and calm CSS-only ambient motion, mostly monochrome with brand accents. Use this when someone wants a nice-looking illustration, hero image, product visual, spot illustration, icon set, isometric artwork, "Linear-style" or "premium" drawing, or a visual for a section of a site, where the goal is a striking, on-brand picture rather than a diagram that explains how something works. Ships a standalone .svg that works as <img>, inline or in design tools, plus a preview page; can add WebGL shaders or the 3D mode when asked. For interactive figures that explain a technical concept with a live readout, use the anatomy skill instead.',
   },
@@ -5310,7 +5310,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/enesozturk/dimensional-drawing/blob/main/skills/dimensional-drawing/SKILL.md',
     name: 'dimensional-drawing',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Make an Apple-style monochrome dimensional drawing of a UI component or physical product — title-block summary plus one dense drawing sheet with variable-based dimensions. Use when asked for an anatomy, spec sheet, redline or dimensional drawing of a component.',
   },
@@ -6724,7 +6724,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-bold-pop/SKILL.md',
     name: 'illustration-bold-pop',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws hand-authored SVG spot illustrations in a bold pop-geometric style for design and coding scenes. Identifying traits: a thick navy outline on every shape, solid navy extrusions that always step down-right, saturated flat fills (hot pink, lemon, aqua, violet, mint, lime) textured with navy hatching and dots, and a dense overlapping cluster of chunky props (browser windows, pinwheel tiles, iso cubes, lightning bolts) around one slim cartoon character. Covers palette, line weights, extrusion and union-outline techniques, a JS helper for the repeated marks, characters and hands, composition and a render-and-critique loop. Use when someone asks for bold pop, pop geometric, retro pop, memphis-style, navy-outline, chunky outlined or loud colourful illustrations, or for empty states, onboarding, 404 or error pages, blog headers, feature spots and marketing cards in that look.',
   },
@@ -6737,7 +6737,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-flat/SKILL.md',
     name: 'illustration-flat',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws flat vector illustrations as SVG cards (480x360): slim, long-limbed people acting out one design or coding moment with one hero prop. Identified by no outlines on big shapes, thin white fold strokes as the only shading, navy only for hair, sneakers and a few hairlines, small heads (about 1:7) with big hands and white sneakers, and sparse floating confetti with no ground line, in lavender, indigo, sunshine yellow, coral and mint. Covers the measured palette, stroke numbers, character construction (tapered limbs, separated fingers, thumb side), poses, props, composition and a tested parts kit. Use when asked for flat illustrations, flat vector people, outline-free or no-outline characters, modern or corporate flat art, empty states, onboarding screens, 404 or error pages, coming-soon pages, blog headers, feature spots or marketing cards.',
   },
@@ -6750,7 +6750,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-flat-with-black/SKILL.md',
     name: 'illustration-flat-with-black',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws flat vector spot illustrations of tall, long-legged people doing design and coding things, with solid black as a main colour. Traits: no outlines on coloured fills; black as big solid shapes (hair, trousers, shoes, devices) and as thin detail lines; denim blue, leaf green, sun yellow and tomato red on cream skin; dot eyes, round glasses and blush; big shoes on one thin black ground line; two stars and two plus-sparkles as the only decor. Covers palette, line weights, characters, heads, hands, props, composition and a parts helper for limbs, shoes, heads, hands and paper props. Use when someone asks for flat illustration with black, flat people or character illustration, friendly product or SaaS illustration, or art for empty states, onboarding, 404 and error pages, blog headers, feature spots, marketing cards or app screens in this style.',
   },
@@ -6763,7 +6763,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-framed-panel/SKILL.md',
     name: 'illustration-framed-panel',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws original design-and-coding scenes as SVG cards (480x360) in a framed-panel cartoon style. Identifying traits are a soft pastel card with a periwinkle-violet panel framed in thin navy, outline-only clouds and a pale lavender floor band with dashes inside it; L-shaped corner brackets outside two corners; white speech bubbles, UI cards and bushes that break out over the frame edge; and a semi-real character with a thin navy outline (1.25 px), muted flat fills, navy hair with violet highlights, blush and short paired hatch marks. Covers people working with laptops, screens, UI parts and devices. Use when someone asks for a framed panel, window-frame or picture-frame illustration, pastel violet cartoon, outlined flat character scene, empty-state, onboarding or 404 art, a blog header, a feature spot, a support, about or team page illustration, or a marketing card with a person.',
   },
@@ -6776,7 +6776,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-grainy-gouache/SKILL.md',
     name: 'illustration-grainy-gouache',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       "Draws original cosy animal scenes as hand-authored SVG cards (480x360) in a grainy gouache, risograph-like style. Identifying traits are flat shapes with no outlines on a hot-pink card; soft 3-4 stop gradient shading on every rounded form, darker toward edges and base; a fine dark multiply grain that gathers at each shape's edges; a chalky purple-pink shadow pooled under the group; and big glossy eyes with cream star highlights, framed by grained autumn leaves and sparse cream sparkles. It covers design and coding moments with one cute animal at a laptop, monitor, desk, window, mug or book stack. Use when someone asks for grainy, gouache, riso, risograph, textured, cosy, cozy, autumn, hygge, storybook or children's-book style animal art, or for an empty state, onboarding step, 404 page, blog header, feature spot or marketing card with a warm handmade feel.",
   },
@@ -6789,7 +6789,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-halftone-line/SKILL.md',
     name: 'illustration-halftone-line',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws hand-authored SVG spot illustrations in a halftone line style for design and coding scenes. Identifying traits are a confident black line with a slight hand wobble and contours left open, grey tones made only of fine halftone dots clipped to shapes, a few solid black masses (hair, leaves, a bag, a black tee), warm off-white paper and no colour at all. Covers the two-ink palette, line weights, the open-contour and stipple techniques, a seeded compiler that turns tone tags into dot fills, rubbery long-limbed characters and expressive hands, doodles, floor pools and a render-and-critique loop. Use when someone asks for halftone, stipple, dotted, risograph-like, newsprint, black-and-white, monochrome line, editorial line or zine-style illustrations, or for empty states, onboarding, 404 pages, blog headers, feature spots and marketing cards in that look.',
   },
@@ -6802,7 +6802,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-ink-sketch/SKILL.md',
     name: 'illustration-ink-sketch',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws hand-inked cartoon critters and living objects as SVG cards (480x360), each acting out a coding or design idea. Identified by thick black brush-pen outlines that swell and taper and break into separate strokes, loose marker-and-watercolour fills that slip past the line, diagonal hatching instead of solid shadow, huge googly eyes with two specular dots, and stray ink hairs and flecks, in tomato red, leaf green, sunflower yellow, sky blue and teal on white. Covers palette, brush numbers, mascot construction (eyes, blush, mouths, 3-finger hands), props, ground patches and a tested, seeded brush kit. Use when asked for ink sketch, hand-drawn, brush pen, sketchy, doodle, marker or watercolour-cartoon illustrations, googly-eyed mascots or critters, playful empty states, onboarding, 404 or error pages, loading states, blog headers, feature spots or marketing cards.',
   },
@@ -6815,9 +6815,22 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-isometric-mono/SKILL.md',
     name: 'illustration-isometric-mono',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws true-isometric diorama illustrations of developer and design workspaces in one green ramp, generated as SVG with a bundled scene kit. Traits: one rounded off-white slab with a faceted bevelled edge; every face filled by the way it faces (top lightest, right darkest) from five greens; 0.9 deep-green outlines on every edge; dense fine repeated detail (rack units, ribs, vents, keys, code lines); soft green shadows and glows on the slab. Covers projection, shading, line weights, object vocabulary, layout and the iso.mjs kit (racks, databases, laptops, containers, cards, badges, books, plants, cables, status tower). Use when someone asks for isometric illustration, an iso scene, 2.5D tech art, monochrome or green isometric art, a server room, dev stack or cloud picture, or art for empty states, onboarding, 404 pages, blog headers, feature spots or marketing cards in this style.',
+  },
+  {
+    slug: 'illustration-isometric-v2',
+    user: 'MengTo',
+    repo: 'Skills',
+    rawUrl:
+      'https://raw.githubusercontent.com/MengTo/Skills/main/agent-skills/illustration/illustration-isometric-v2/SKILL.md',
+    githubUrl:
+      'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-isometric-v2/SKILL.md',
+    name: 'illustration-isometric-v2',
+    topics: ['illustrations', 'visual', 'craft'],
+    description:
+      'Draw original isometric technical cutaways of real mechanisms for articles, documentation and product explainers. Use precise fine lines, opaque shaded parts and a single working control tied to a physical quantity.',
   },
   {
     slug: 'illustration-line-interior',
@@ -6828,7 +6841,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-line-interior/SKILL.md',
     name: 'illustration-line-interior',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws original hand-written SVG spot scenes in the Line interior style, wide airy rooms or terraces where slim, realistic people do design and coding work. A thin uniform indigo outline (1.4 px at 480 wide) runs around mostly white fills. Sparse flat accents (teal, sage, coral, mustard, lavender, peach wood) cover under 7% of the card. Pale lavender 1 px background decor (brick clusters, pendant lamps, framed posters) sits behind, and a long floor line with end dashes runs under it all. Covers the palette, line weights, heads and hands from a parts toolkit, composition and a render-critique loop. Use when asked for line-art, thin-line or outline illustrations, indigo line art, office, desk, home-workspace, remote-work or team scenes, or interior spot illustrations for empty states, onboarding screens, 404 pages, blog headers, feature spots, landing sections or marketing cards.',
   },
@@ -6841,7 +6854,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-one-line/SKILL.md',
     name: 'illustration-one-line',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws original hand-written SVG spot illustrations in the One-line style, joyful action figures doing design and coding work. One continuous uniform black line (2.3 px at 480 wide) loops and doubles back to draw the whole figure. Flat coral, periwinkle and white patches sit behind the line, wobbly and deliberately knocked 2–6 px out of register like a misprinted riso. Tops carry coral stripe lines, and there is no ground plane, only a squiggle, a curl or a few speed strokes, all on warm beige paper. Covers the palette, a route-building toolkit (tube limbs, hand and shoe loops, wobble patches, masks), poses, composition and a render-critique loop. Use when asked for one-line, single-line, continuous-line, misregistered, riso-style or playful doodle illustrations, for empty states, onboarding, 404 pages, blog headers, feature spots, launch announcements or marketing cards.',
   },
@@ -6854,7 +6867,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-outlined-cartoon/SKILL.md',
     name: 'illustration-outlined-cartoon',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws original hand-authored SVG spot illustrations in an outlined cartoon style for design and coding subjects. Identifying traits: a warm near-black ink outline on every flat fill in three weights (2.5 / 2 / 1.5 px), tapered ink slivers for folds, brows and finger splits, big-headed characters with huge white eyes, thick brows, open smiles and pink blush, blob hair with white highlight dashes, and a small decor set of "+" sparkle crosses, outline rings, squares and coloured dots on a transparent card. Covers one character with one hero prop, gripping and holding hands, sneakers, clothing folds and UI props. Use when someone asks for an outlined, inked, comic, sticker or doodle-style cartoon, a friendly character or mascot, or a spot illustration for an empty state, onboarding, 404 or error page, success state, blog header, feature spot or marketing card.',
   },
@@ -6867,7 +6880,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-teal-spot/SKILL.md',
     name: 'illustration-teal-spot',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws original spot illustrations of one hero object as SVG cards (480x360) in a teal-on-white style. Identifying traits are a single object in a fixed oblique 3/4 view showing top, front and right faces; white main faces with teal only on side faces and accents; thin dark-teal outlines on every edge; a hard, unblurred deep-teal drop shadow pushed down-right; and two to four small floating extras (coins, tilted UI cards, badges) with their own hard shadows, plus 4-point sparkles. No people. Covers design and coding concepts as objects: keyboards, databases, git graphs, inboxes, devices. Use when someone asks for a teal spot, teal icon illustration, isometric spot object, 3D line spot, empty-state art, onboarding step art, a 404 or error spot, a feature spot, a blog header object, a marketing card or a product icon scene in teal, mint or green-teal.',
   },
@@ -6880,7 +6893,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-two-colour-brush/SKILL.md',
     name: 'illustration-two-colour-brush',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws original design and coding scenes as hand-authored SVG cards (480x360) in a two-colour brush-marker style. Identifying traits: thick wobbly black marker lines with blobby ends, built as filled ribbons; one second ink, mint green, in flat blocks that slip 2-10 px off the line like a misregistered print; solid black hair, trousers and shoes with mint highlight dashes; and a crinkly squiggle camo on cream areas, all on warm cream paper. Characters are chunky, with profile heads, big noses, dot eyes, big hands and feet. It covers people coding, thinking, carrying and resting with laptops, mugs, chairs and rubber ducks. Use when someone asks for brush, marker, felt-tip, two-colour, duotone, riso-print, zine, mint-and-black or doodle illustrations, or for empty states, onboarding, 404 pages, blog headers, feature spots or marketing cards with a bold hand-made look.',
   },
@@ -6893,7 +6906,7 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl:
       'https://github.com/MengTo/Skills/blob/main/agent-skills/illustration/illustration-vintage-emblem/SKILL.md',
     name: 'illustration-vintage-emblem',
-    topics: ['visual', 'craft'],
+    topics: ['illustrations', 'visual', 'craft'],
     description:
       'Draws original hand-authored SVG badge illustrations in a vintage emblem style for design and coding subjects. Identifying traits: a seven-colour screen-print palette (green-black ink, cream, terracotta, sand, tan, pale, a touch of teal) with no gradients; one chunky hero object in thick 3.6 px ink outlines, shaded with woodcut gouges and lit with pale streaks; a terracotta sun disc behind it, cut free by a 7.5 px cream keyline; a hard horizontal edge slicing the scene into a dark splash band with cream droplets punched out; a heavy condensed wordmark over a letterspaced serif tagline. Covers lockups, hero objects, gulls, splash bands and lettering. Use when someone asks for a vintage emblem, retro badge, crest, logo-style, screen-print, poster, sticker, patch or merch-style illustration, or a badge card for a team, event, release, empty state, 404 page, blog header or marketing card.',
   },
@@ -7644,7 +7657,7 @@ const registrySource: RegistrySourceSkill[] = [
       'https://raw.githubusercontent.com/kelvinkn17/skills/main/skills/fun-isometric/SKILL.md',
     githubUrl: 'https://github.com/kelvinkn17/skills/blob/main/skills/fun-isometric/SKILL.md',
     name: 'fun-isometric',
-    topics: ['visual', 'motion', '3d', 'craft'],
+    topics: ['illustrations', 'visual', 'motion', '3d', 'craft'],
     description:
       'Draws fun, sharp isometric stickers (flat fill, thick black outline, extruded slab side) and animates them on a library of After Effects grade keyframe presets, replayed exactly the way lottie-web plays them, so the motion is fluid character animation and never a made up wobble. Any palette (six named sets with Riso by default, two brand colours, one colour, hue shift, custom slots) and four facing directions. Produces icon modules that play live on canvas in any web app (a React component ships with the kit) and export to looping alpha video (webm, HEVC mp4) with a poster. Use for "/fun-isometric", "animated sticker icons", "fun isometric icons", "Lottie style icons", "onboarding illustrations that move", or any request for playful animated icons, empty state art or feature stickers.',
   },
