@@ -1,12 +1,13 @@
 import { cn } from 'cn'
+import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowRight02Icon, SparklesIcon, StarIcon } from '@hugeicons/core-free-icons'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
-import { AuthorHoverLink } from '#/components/author-hover-card.tsx'
 import { HighlightedText } from '#/components/highlighted-text.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
+import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.tsx'
 import { topicLabel, useDirectory, type RegistrySkill } from '#/lib/directory.ts'
 import { formatSkillSummary } from '#/lib/skill-summary.ts'
 
@@ -54,6 +55,9 @@ export function SkillCard({
   const hasQuery = Boolean(query?.trim())
   const visibleTopics = skill.topics.slice(0, 2)
   const extraTopics = skill.topics.length - visibleTopics.length
+  // The author tooltip opens over the avatar itself, or while the skill name is hovered or focused.
+  const [nameActive, setNameActive] = useState(false)
+  const [avatarActive, setAvatarActive] = useState(false)
 
   return (
     <article
@@ -63,23 +67,39 @@ export function SkillCard({
       )}
     >
       <div className="flex min-w-0 items-center gap-3">
-        {meta === 'source' && author && <AuthorAvatar author={author} size="base" />}
-        <div className="flex min-w-0 items-baseline gap-1 text-[0.9375rem] tracking-[-0.011em] md:text-base">
-          {meta === 'source' && (
-            <>
-              {author ? (
-                <AuthorHoverLink author={author} className={authorLinkClass}>
-                  <span className="truncate">{author.name}</span>
-                </AuthorHoverLink>
-              ) : (
+        {meta === 'source' && author && (
+          <Tooltip
+            open={nameActive || avatarActive}
+            onOpenChange={(open) => {
+              // Name hover owns the open state; ignore trigger-driven changes until it ends.
+              if (!nameActive) setAvatarActive(open)
+            }}
+          >
+            <TooltipTrigger
+              render={
                 <Link
                   to="/authors/$author"
-                  params={{ author: skill.sourceKey }}
-                  className={authorLinkClass}
-                >
-                  <span className="truncate">{skill.user}</span>
-                </Link>
-              )}
+                  params={{ author: author.key }}
+                  aria-label={author.name}
+                  className="relative z-10 shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-redline focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                />
+              }
+            >
+              <AuthorAvatar author={author} size="md" />
+            </TooltipTrigger>
+            <TooltipContent>{author.name}</TooltipContent>
+          </Tooltip>
+        )}
+        <div className="flex min-w-0 items-baseline gap-1 text-[0.9375rem] tracking-[-0.011em] md:text-base">
+          {meta === 'source' && !author && (
+            <>
+              <Link
+                to="/authors/$author"
+                params={{ author: skill.sourceKey }}
+                className={authorLinkClass}
+              >
+                <span className="truncate">{skill.user}</span>
+              </Link>
               <span aria-hidden className="shrink-0 text-muted-foreground/50 select-none">
                 /
               </span>
@@ -89,9 +109,18 @@ export function SkillCard({
             <Link
               to="/skills/$"
               params={{ _splat: skill.pathSlug }}
+              onFocus={() => setNameActive(true)}
+              onBlur={() => setNameActive(false)}
               className="outline-none after:absolute after:inset-0 focus-visible:underline focus-visible:decoration-redline focus-visible:underline-offset-4"
             >
-              {skill.name}
+              {/* Above the link's row-wide hit area, so hovering the name itself is detectable. */}
+              <span
+                className="relative z-[1]"
+                onPointerEnter={() => setNameActive(true)}
+                onPointerLeave={() => setNameActive(false)}
+              >
+                {skill.name}
+              </span>
             </Link>
           </h3>
         </div>
