@@ -17,7 +17,7 @@ import { WebMcpTools } from '#/components/webmcp-tools.tsx'
 import { NavHotkeys } from '#/hooks/use-nav-hotkeys.ts'
 import { ThemeHotkey } from '#/hooks/use-theme.ts'
 import { directoryQuery } from '#/lib/directory.ts'
-import { getThemeServerFn, type Theme } from '#/lib/theme.ts'
+import { getTheme, type Theme } from '#/lib/theme.ts'
 import appCss from '../styles.css?url'
 
 const SITE_URL = 'https://usedeft.dev'
@@ -29,9 +29,7 @@ const SITE_DESCRIPTION =
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
 }>()({
-  beforeLoad: async (): Promise<{ theme: Theme }> => {
-    return { theme: await getThemeServerFn() }
-  },
+  beforeLoad: (): { theme: Theme } => ({ theme: getTheme() }),
   // Every page and the sidebar read the directory, so load it once here (also during SSR).
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(directoryQuery)
@@ -135,10 +133,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <WebMcpTools />
         <SiteHeader />
         <div className="mx-auto flex max-w-[100rem] gap-8 px-4 xl:gap-12">
-          <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 py-6 lg:block">
+          <aside
+            data-slot="directory-sidebar"
+            className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 py-6 lg:block"
+          >
             <DirectorySidebar />
           </aside>
-          <main className="min-w-0 flex-1 py-10">
+          <main tabIndex={-1} className="min-w-0 flex-1 py-10 outline-none">
             <ScrollFade />
             {children}
           </main>

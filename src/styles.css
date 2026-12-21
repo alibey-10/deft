@@ -435,6 +435,22 @@ body {
 }
 
 /*
+ * Long topics list hundreds of rows. Skipping the ones off screen makes opening them several times
+ * cheaper. Every row in a list is the same height, so the page's length and a restored scroll
+ * position stay right.
+ */
+[data-slot='skill-ledger-item'] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 89.25px;
+}
+
+@media (min-width: 768px) {
+  [data-slot='skill-ledger-item'] {
+    contain-intrinsic-size: auto 64px;
+  }
+}
+
+/*
  * Precision ledger rows on index, topic, and author pages: inset hairline rules between items
  * that fade out above and below the hovered or focused row so the active surface reads cleanly.
  */
@@ -686,5 +702,161 @@ body {
   [data-slot='headline-topics'] > a[data-state] {
     transform: none;
     transition: opacity 300ms ease;
+  }
+}
+
+/*
+ * Page transitions (lib/page-transition.ts). The frame of the site (header, sidebar, editor's
+ * picks) is captured apart from the page, so it holds still while the content hands over: the old
+ * page clears quickly, the new one fades in over a short rise. Going back, it settles down instead,
+ * and between pages of the same level (topic to topic) it only fades.
+ * A skill's name or an author's avatar travels between its row and its page.
+ *
+ * Fades run on the mild built-in `ease-out`: on the steep curve the movement uses, a page would be
+ * nearly opaque within three frames and read as a flash.
+ */
+[data-slot='site-header'] {
+  view-transition-name: site-header;
+}
+
+[data-slot='directory-sidebar'] {
+  view-transition-name: directory-sidebar;
+}
+
+[data-slot='editor-picks'] {
+  view-transition-name: editor-picks;
+}
+
+:root {
+  --page-shift: 8px;
+  --page-ease: cubic-bezier(0.2, 0, 0, 1);
+  --page-leave: page-fade-out 100ms ease-out both;
+  --page-rise: page-rise 250ms var(--page-ease) 50ms both;
+  --page-enter: page-fade-in 200ms ease-out 50ms both;
+}
+
+:root:active-view-transition-type(back) {
+  --page-shift: -8px;
+}
+
+:root:active-view-transition-type(lateral) {
+  --page-rise: none;
+}
+
+/* Shows between the two pages; without it the browser's own white would, even in dark mode. */
+::view-transition {
+  background: var(--background);
+}
+
+::view-transition-old(root) {
+  animation: var(--page-leave);
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: var(--page-enter), var(--page-rise);
+  mix-blend-mode: normal;
+}
+
+/* The same element before and after, so there is nothing to blend: show the live one at once. */
+::view-transition-group(site-header),
+::view-transition-group(directory-sidebar),
+::view-transition-new(site-header),
+::view-transition-new(directory-sidebar) {
+  animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(directory-sidebar) {
+  display: none;
+}
+
+::view-transition-group(editor-picks),
+::view-transition-old(editor-picks),
+::view-transition-new(editor-picks) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+
+/* Only one of the two pages has the deck, so it comes and goes with that page. */
+::view-transition-old(editor-picks):only-child {
+  animation: var(--page-leave);
+}
+
+::view-transition-new(editor-picks):only-child {
+  animation: var(--page-enter), var(--page-rise);
+}
+
+/* The further it travels, the longer it takes (page-transition.ts). */
+::view-transition-group(page-morph) {
+  animation-duration: var(--page-morph-duration, 260ms);
+  animation-timing-function: var(--page-ease);
+}
+
+::view-transition-old(page-morph),
+::view-transition-new(page-morph) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    transform: translateY(var(--page-shift));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --page-rise: none;
+  }
+
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}
+
+/*
+ * The loading line under the header (navigation-progress.tsx). It creeps toward the end without
+ * reaching it, then fades where it is once the page is there.
+ */
+[data-slot='navigation-progress'] {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--redline);
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    opacity 160ms ease-out,
+    transform 0s 160ms;
+}
+
+[data-slot='navigation-progress'][data-loading] {
+  opacity: 1;
+  transform: scaleX(0.92);
+  transition:
+    opacity 120ms ease-out 180ms,
+    transform 8s cubic-bezier(0.1, 0.7, 0.1, 1) 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='navigation-progress'],
+  [data-slot='navigation-progress'][data-loading] {
+    transform: none;
   }
 }

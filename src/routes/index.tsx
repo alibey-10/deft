@@ -34,20 +34,37 @@ export const Route = createFileRoute('/')({
   component: Home,
 })
 
+/**
+ * The list as it was last on screen. Coming back to the page starts from it, so every row that had
+ * loaded is there at once and the scroll position can be restored. Only set in the browser.
+ */
+let lastList: { q: string; skills: RegistrySkill[] } | undefined
+
 function Home() {
   const { q = '' } = Route.useSearch()
   const navigate = Route.useNavigate()
   const { allSkills } = useDirectory()
+  const [remembered] = useState(() => lastList)
+  const restored = remembered?.q === q ? remembered.skills : undefined
   const { results, status, loadMore } = usePaginatedQuery(
     api.directory.list,
     { q: q || undefined },
-    { initialNumItems: PAGE_SIZE },
+    { initialNumItems: Math.max(PAGE_SIZE, restored?.length ?? 0) },
   )
   const loading = status === 'LoadingFirstPage'
   // `usePaginatedQuery` only runs in the browser: show the loader's first page until it loads.
   // Disabled afterwards so it doesn't hold a second subscription to the same page.
   const firstPage = useQuery({ ...firstPageQuery(q), enabled: loading }).data?.page
-  const shown = useStickyValue(loading ? firstPage : results, loading && !firstPage)
+  const loaded = useStickyValue(loading ? firstPage : results, loading && !firstPage)
+  // Until as many rows have loaded again, so the page never gets shorter under the reader.
+  const shown =
+    restored && status !== 'Exhausted' && (loaded?.length ?? 0) < restored.length
+      ? restored
+      : loaded
+
+  useEffect(() => {
+    if (shown) lastList = { q, skills: shown }
+  }, [q, shown])
 
   const sentinel = useRef<HTMLDivElement>(null)
   useEffect(() => {

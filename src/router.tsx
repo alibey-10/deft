@@ -3,6 +3,7 @@ import { QueryClient } from '@tanstack/react-query'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { ConvexQueryClient } from '@convex-dev/react-query'
 import { ConvexProvider } from 'convex/react'
+import { pageTransition, setupPageTransitions } from '#/lib/page-transition.ts'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
@@ -27,12 +28,16 @@ export function getRouter() {
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
     context: { queryClient },
+    defaultViewTransition: pageTransition(),
     scrollRestoration: true,
+    // `scroll-smooth` on <html> is for in-page links. A new page starts where it should be.
+    scrollRestorationBehavior: 'instant',
     Wrap: ({ children }) => (
       <ConvexProvider client={convexQueryClient.convexClient}>{children}</ConvexProvider>
     ),
   })
   setupRouterSsrQueryIntegration({ router, queryClient })
+  setupPageTransitions(router)
 
   return router
 }

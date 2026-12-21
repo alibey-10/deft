@@ -45,7 +45,7 @@ function AuthorsPage() {
                 params={{ author: author.key }}
                 className="flex items-center gap-3 rounded-lg p-2 hover:bg-muted"
               >
-                <AuthorAvatar author={author} />
+                <AuthorAvatar author={author} morph />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate font-medium">{author.name}</span>
                   <span className="truncate text-sm text-muted-foreground">

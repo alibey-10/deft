@@ -115,6 +115,7 @@ export function SkillCard({
             >
               {/* Above the link's row-wide hit area, so hovering the name itself is detectable. */}
               <span
+                data-morph={`/skills/${skill.pathSlug}`}
                 className="relative z-[1]"
                 onPointerEnter={() => setNameActive(true)}
                 onPointerLeave={() => setNameActive(false)}

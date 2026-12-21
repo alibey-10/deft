@@ -16,6 +16,8 @@ import { parseSkill } from '#/lib/skill-content.ts'
 const HIDDEN_FRONTMATTER = new Set(['name', 'description'])
 /** Up to this many files (SKILL.md included) show as plain tabs; more get the file switcher. */
 const MAX_FILE_TABS = 3
+/** How long a loaded or preloaded skill is reused. The server caches the source for longer. */
+const FRESH_MS = 5 * 60 * 1000
 
 export const Route = createFileRoute('/skills/$')({
   validateSearch: (search: Record<string, unknown>): { file?: string } =>
@@ -43,6 +45,8 @@ export const Route = createFileRoute('/skills/$')({
       meta: [{ title: `${name} by ${user} - Deft` }, { name: 'description', content: description }],
     }
   },
+  staleTime: FRESH_MS,
+  preloadStaleTime: FRESH_MS,
   component: SkillPage,
   errorComponent: SkillError,
 })
@@ -114,7 +118,11 @@ function SkillHeader({ skill }: { skill: RegistrySkill }) {
           <span> / {skill.repo}</span>
         </span>
       }
-      title={skill.name}
+      title={
+        <span data-morph={`/skills/${skill.pathSlug}`} className="inline-block">
+          {skill.name}
+        </span>
+      }
       description={skill.description}
     >
       <div className="flex flex-wrap items-center gap-2">

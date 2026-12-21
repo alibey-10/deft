@@ -1,4 +1,4 @@
-import { createServerFn } from '@tanstack/react-start'
+import { createIsomorphicFn, createServerFn } from '@tanstack/react-start'
 import { getCookie, setCookie } from '@tanstack/react-start/server'
 import { z } from 'zod'
 
@@ -12,9 +12,20 @@ function parseTheme(value: string | undefined): Theme {
   return result.success ? result.data : 'light'
 }
 
-export const getThemeServerFn = createServerFn({ method: 'GET' }).handler((): Theme =>
-  parseTheme(getCookie(storageKey)),
-)
+/**
+ * The saved theme. The root route reads it before every navigation and preload, so the browser
+ * reads its own cookie rather than waiting on the server for it.
+ */
+export const getTheme = createIsomorphicFn()
+  .server((): Theme => parseTheme(getCookie(storageKey)))
+  .client((): Theme =>
+    parseTheme(
+      document.cookie
+        .split('; ')
+        .find((cookie) => cookie.startsWith(`${storageKey}=`))
+        ?.slice(storageKey.length + 1),
+    ),
+  )
 
 export const setThemeServerFn = createServerFn({ method: 'POST' })
   .validator((data: Theme) => {
