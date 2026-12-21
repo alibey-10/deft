@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowUpRight01Icon, GithubIcon } from '@hugeicons/core-free-icons'
+import { ArrowUpRight01Icon, GithubIcon, StarIcon } from '@hugeicons/core-free-icons'
 
 import { InstallCommand } from '#/components/install-command.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
@@ -89,7 +89,10 @@ function SkillPage() {
 
       <aside className="sticky top-14 z-16 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-visible py-2 xl:flex xl:flex-col xl:gap-6">
         {toc.length > 1 && <TableOfContents entries={toc} />}
-        <ViewSourceLink href={skill.githubUrl} />
+        <div className="flex flex-col gap-2">
+          {skill.stars !== undefined && <GithubStarsLink skill={skill} stars={skill.stars} />}
+          <ViewSourceLink href={skill.githubUrl} />
+        </div>
       </aside>
     </div>
   )
@@ -134,6 +137,25 @@ function SkillHeader({ skill }: { skill: RegistrySkill }) {
         ))}
       </div>
     </PageIntro>
+  )
+}
+
+const fullNumber = new Intl.NumberFormat('en')
+
+/** The repo's star count, styled to pair with the View source link beneath it. */
+function GithubStarsLink({ skill, stars }: { skill: RegistrySkill; stars: number }) {
+  return (
+    <a
+      href={`https://github.com/${skill.user}/${skill.repo}/stargazers`}
+      target="_blank"
+      rel="noreferrer"
+      className="flex items-center gap-1.5 self-start text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground"
+    >
+      <HugeiconsIcon icon={StarIcon} className="size-3.5 shrink-0" aria-hidden />
+      <span className="tabular-nums">{fullNumber.format(stars)}</span>
+      {stars === 1 ? 'star' : 'stars'}
+      <span className="sr-only">on GitHub (opens in a new tab)</span>
+    </a>
   )
 }
 
