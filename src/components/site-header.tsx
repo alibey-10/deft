@@ -4,6 +4,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { GithubIcon, NewTwitterIcon } from '@hugeicons/core-free-icons'
 
 import { CommandPalette } from '#/components/command-palette.tsx'
+import { NavigationProgress } from '#/components/navigation-progress.tsx'
 import { SubmitSkillDialog } from '#/components/submit-skill-dialog.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
 import { ThemeToggle } from '#/components/ui/theme-toggle.tsx'
@@ -20,7 +21,7 @@ export function SiteHeader() {
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
 
   return (
-    <header className="sticky top-0 z-20 border-b bg-background">
+    <header data-slot="site-header" className="sticky top-0 z-20 border-b bg-background">
       <div className="mx-auto flex h-14 max-w-[100rem] items-center justify-between gap-4 px-4">
         <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
           <DeftLogo />
@@ -81,6 +82,7 @@ export function SiteHeader() {
           </Link>
         ))}
       </nav>
+      <NavigationProgress />
     </header>
   )
 }

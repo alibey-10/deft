@@ -50,7 +50,7 @@ function AuthorPage() {
       <PageIntro
         title={
           <span className="flex items-center gap-3">
-            <AuthorAvatar author={author} size="lg" />
+            <AuthorAvatar author={author} size="lg" morph />
             {displayName}
           </span>
         }
