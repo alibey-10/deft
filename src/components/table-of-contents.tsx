@@ -128,10 +128,11 @@ export function TableOfContents({ entries }: { entries: TocEntry[] }) {
             to the first or last rows once the list is pinned to an edge. */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 overflow-hidden rounded-md bg-muted"
+          data-slot="toc-current"
+          className="pointer-events-none absolute inset-x-0 rounded-[10px]"
           style={{ height: ITEM, top: `calc(50% - ${ITEM / 2}px)`, y: bandY }}
         >
-          <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-redline" />
+          <span className="absolute inset-y-2.5 left-[5px] w-0.5 rounded-full bg-redline" />
         </motion.div>
 
         {toc.sections.map((section) => (

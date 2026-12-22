@@ -3,8 +3,8 @@ import { useMotionValue, useMotionValueEvent, type MotionValue } from 'motion/re
 
 import type { TocEntry } from '#/lib/skill-content.ts'
 
-/** Where the "reading line" sits below the viewport top: under the 56px sticky header. */
-export const READ_OFFSET = 96
+/** Where the "reading line" sits below the viewport top: under the 56px header and its blur. */
+export const READ_OFFSET = 128
 
 /** Shared ease-out curve for TOC transitions. */
 export const TOC_EASE = [0.22, 1, 0.36, 1] as const

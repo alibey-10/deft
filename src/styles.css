@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
- * paper: oklch(98.5% 0.002 248) · accent: oklch(59.2% 0.219 11) · display: Hanken Grotesk · body: Hanken Grotesk
+ * paper: oklch(98.5% 0.001 106) · accent: oklch(59.2% 0.219 11) · display: Hanken Grotesk · body: Hanken Grotesk
  * nav: kept shell, a top bar over the directory sidebar; the sections get their own row below lg · signature: the index of skills, each entry under a top rule · states: loading, loading more, empty
  * axes: light/grotesk-sans/chromatic-red · posture: Restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V3 · weakest: S, a plain title could head any directory; the live skill and author counts in the one sentence are what make it this one. Cut the WebGL grid and the animated dimension bracket to earn R */
@@ -20,14 +20,17 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Redline: Deft's palette borrows from design-spec markup. Blue-slate ink on cool paper, with
+ * Redline: Deft's palette borrows from design-spec markup. Blue-slate ink on neutral paper, with
  * the magenta-red of a designer's redlines reserved for annotation, focus and active states.
+ * In light mode only the text is cool: surfaces and borders are greys with a trace of warmth.
  */
 :root {
-  --paper: #f9fafb;
+  --paper: #fafaf9;
   --ink: #1c2030;
   --graphite: #5b6273;
-  --rule: #e1e4ea;
+  /* As dark as ink but without its blue, for fills and lines mixed at low strength. */
+  --tint: #22211f;
+  --rule: #e5e4e2;
   --redline: #e0245e;
   /* Redline dark enough to read as small text on paper (4.5:1+). */
   --redline-ink: #c01d50;
@@ -43,16 +46,16 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: #eef0f4;
+  --secondary: #f0f0ef;
   --secondary-foreground: var(--ink);
-  --muted: #eef0f4;
+  --muted: #f0f0ef;
   --muted-foreground: var(--graphite);
-  --accent: #eef0f4;
+  --accent: #f0f0ef;
   --accent-foreground: var(--ink);
   --destructive: #c8321f;
   --border: var(--rule);
   /* Field edges: 3:1 against paper and card, so an empty field is still findable. */
-  --input: #868d9e;
+  --input: #8f8d89;
   --ring: var(--redline);
   --chart-1: #e0245e;
   --chart-2: #1c2030;
@@ -64,7 +67,7 @@
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--ink);
   --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: #eef0f4;
+  --sidebar-accent: #f0f0ef;
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--rule);
   --sidebar-ring: var(--redline);
@@ -74,6 +77,7 @@
   --paper: #13151c;
   --ink: #e6e8ee;
   --graphite: #9ba2b3;
+  --tint: var(--ink);
   --rule: #2a2f3b;
   --redline: #ff5a8c;
   --redline-ink: #ff7aa2;
@@ -585,26 +589,18 @@ body {
 
 /*
  * The band under the site header (scroll-fade.tsx): a progressive blur, then a wash to the page
- * background. It fades in by animating the blur strength and the wash separately.
+ * background. The component raises `--strength` as the page scrolls. Don't name this class
+ * `scroll-fade`: shadcn has a utility by that name, and its mask cuts the blur off from the page.
  */
-.scroll-fade {
+.header-fade {
   --strength: 0;
 }
 
-.scroll-fade[data-scrolled='true'] {
-  --strength: 1;
-}
-
-.scroll-fade > div {
-  transition: backdrop-filter 200ms ease-out;
-}
-
-.scroll-fade::after {
+.header-fade::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 200ms ease-out;
+  opacity: var(--strength);
   background: linear-gradient(
     to bottom,
     var(--background) 0%,
@@ -613,8 +609,141 @@ body {
   );
 }
 
-.scroll-fade[data-scrolled='true']::after {
-  opacity: 1;
+/*
+ * Reading sheet (reading-sheet.tsx): the skill page's text sits on a sheet of cotton paper, a step
+ * nearer than the header, sidebar and contents around it. While a sheet is on the page, the page
+ * background moves away from the paper colour (`--desk`) and the sheet moves toward the light.
+ * `--depth` is how far apart they go, from 0 (flat) to 1.
+ */
+:root {
+  --depth: 0.65;
+  --desk-far: #e8e7e5;
+  --sheet-near: #fffdfa;
+  --sheet-grain: url('./assets/cotton-light.webp');
+  --sheet-shade: rgb(34 33 31 / calc(0.075 * var(--depth)));
+  --sheet-rim: rgb(34 33 31 / calc(0.1 * var(--depth)));
+  --sheet-rim-lit: transparent;
+  --sheet-code: color-mix(in oklab, var(--tint) 2%, transparent);
+}
+
+.dark {
+  --desk-far: #090a0e;
+  --sheet-near: #20222b;
+  --sheet-grain: url('./assets/cotton-dark.webp');
+  --sheet-shade: rgb(0 0 0 / calc(0.5 * var(--depth)));
+  --sheet-rim: rgb(255 255 255 / calc(0.07 * var(--depth)));
+  --sheet-rim-lit: rgb(255 255 255 / calc(0.34 * var(--depth)));
+  --sheet-code: rgb(0 0 0 / 0.24);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  :root,
+  .dark {
+    --sheet-grain: none;
+  }
+}
+
+:root:has([data-slot='reading-sheet']) {
+  --desk: color-mix(in oklab, var(--desk-far) calc(var(--depth) * 100%), var(--paper));
+  --sheet: color-mix(in oklab, var(--sheet-near) calc(var(--depth) * 100%), var(--paper));
+  --background: var(--desk);
+  /* A dark tint at low strength, so fills and rules show on the page and on the sheet alike. */
+  --muted: color-mix(in oklab, var(--tint) 7%, transparent);
+  --border: color-mix(in oklab, var(--tint) 13%, transparent);
+
+  & [data-slot='site-header'] {
+    border-bottom-color: transparent;
+  }
+  /* The sheet has its own band, in its own colour. */
+  & main > .header-fade {
+    display: none;
+  }
+}
+
+[data-slot='reading-sheet'] {
+  /* The text keeps its 42rem measure; the margins take what's left, up to 3.5rem a side. */
+  --sheet-margin: clamp(1rem, (100cqi - 42rem) / 2, 3.5rem);
+  --background: var(--sheet);
+  --sidebar: var(--sheet);
+  position: relative;
+  max-width: 49rem;
+  min-height: calc(100svh - 3.5rem);
+  height: 100%;
+  margin-inline: auto;
+  padding: 4.25rem var(--sheet-margin) 4.5rem;
+  background: var(--sheet-grain) 0 0 / 256px 256px var(--sheet);
+  box-shadow:
+    -1px 0 0 var(--sheet-rim),
+    1px 0 0 var(--sheet-rim),
+    0 0 14px var(--sheet-shade),
+    0 0 48px var(--sheet-shade);
+
+  & > .header-fade {
+    margin: -4.25rem calc(var(--sheet-margin) * -1) -1.75rem;
+  }
+  /* Under the header the sheet itself dissolves into the page, shadow and all. */
+  & > .header-fade::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 -2rem auto;
+    height: 3.25rem;
+    opacity: var(--strength);
+    background: linear-gradient(
+      var(--desk) 2px,
+      color-mix(in oklab, var(--desk) 74%, transparent) 26%,
+      color-mix(in oklab, var(--desk) 34%, transparent) 58%,
+      color-mix(in oklab, var(--desk) 9%, transparent) 82%,
+      transparent
+    );
+  }
+
+  /* Code is a tint printed on the paper, so the grain carries through it. */
+  & [data-streamdown='code-block'] {
+    background: var(--sheet-code);
+    border-color: transparent;
+    border-radius: 14px;
+    /* Streamdown skips drawing blocks that are off screen and guesses their height. A wrong guess
+       moves the page mid-scroll, and a section picked from the contents then stops in the blur. */
+    content-visibility: visible !important;
+  }
+  & :is([data-streamdown='code-block-body'], [data-streamdown='code-block-actions']) {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  [data-slot='reading-sheet'] {
+    --sheet-margin: clamp(1.5rem, (100cqi - 42rem) / 2, 3.5rem);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  [data-slot='reading-sheet'] {
+    padding-top: 2.5rem;
+
+    & > .header-fade {
+      margin-top: -2.5rem;
+      margin-bottom: -3.5rem;
+    }
+  }
+}
+
+/* The section being read is a slip of the same paper, at the sheet's height. */
+[data-slot='toc-current'] {
+  background: var(--sheet-grain) 0 0 / 256px 256px var(--sheet);
+  box-shadow:
+    inset 0 0.5px 0 var(--sheet-rim-lit),
+    0 0 0 0.5px var(--sheet-rim),
+    0 1px 2px var(--sheet-shade),
+    0 4px 14px var(--sheet-shade);
+}
+
+/* The header stays live through a page transition, so its colour eases along with the page. */
+:root:active-view-transition [data-slot='site-header'] {
+  transition: background-color 200ms ease-out;
 }
 
 /*
