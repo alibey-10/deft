@@ -9,7 +9,7 @@ const buttonVariants = cva(
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-primary/80',
         outline:
-          'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
+          'border-border bg-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground',
         secondary:
           'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
         ghost:
@@ -20,6 +20,8 @@ const buttonVariants = cva(
         /** Opens a search: drawn like the search field (skill-search.tsx), a hairline on the card surface. */
         field:
           'border-border bg-card/80 font-normal text-muted-foreground shadow-xs hover:border-foreground/20 hover:bg-card hover:text-foreground aria-expanded:bg-card dark:shadow-none',
+        /** Sends a prompt: a quiet fill while there is nothing to send, ink once there is. */
+        send: 'bg-primary text-primary-foreground hover:bg-primary/80 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100',
         /** A quiet icon button on the ink slab behind the install command, in both themes. */
         slab: 'text-slab-foreground/70 hover:bg-slab-foreground/10 hover:text-slab-foreground focus-visible:border-transparent focus-visible:ring-redline/60',
       },

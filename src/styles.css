@@ -22,9 +22,12 @@
 /*
  * Redline: Deft's palette borrows from design-spec markup. Blue-slate ink on neutral paper, with
  * the magenta-red of a designer's redlines reserved for annotation, focus and active states.
- * In light mode only the text is cool: surfaces and borders are greys with a trace of warmth.
+ * In light mode only the ink is cool: surfaces and borders are greys with a trace of warmth. Dark
+ * mode keeps a hint of the ink's blue in its surfaces, enough to feel like night but short of navy.
+ * What is raised, recessed or loud in one theme is raised, recessed or loud in the other.
  */
 :root {
+  color-scheme: light;
   --paper: #fafaf9;
   --ink: #1c2030;
   --graphite: #5b6273;
@@ -41,6 +44,8 @@
   --background: var(--paper);
   --foreground: var(--ink);
   --card: #ffffff;
+  /* The raised part of a control, such as the active tab: always nearer than the track it's on. */
+  --thumb: var(--card);
   --card-foreground: var(--ink);
   --popover: #ffffff;
   --popover-foreground: var(--ink);
@@ -74,28 +79,38 @@
 }
 
 .dark {
-  --paper: #13151c;
-  --ink: #e6e8ee;
-  --graphite: #9ba2b3;
-  --tint: var(--ink);
-  --rule: #2a2f3b;
-  --redline: #ff5a8c;
-  --redline-ink: #ff7aa2;
-  --slab: #0b0d12;
-  --slab-foreground: #e6e8ee;
+  /* One hue throughout, the ink's: a trace of it in the surfaces, a little more in the text, most in
+     the slab. Tokens that share a role point at each other, so retuning one keeps the set together. */
+  color-scheme: dark;
+  --paper: #0f1013;
+  --ink: #e8e9ed;
+  --graphite: #a0a3ab;
+  /* As light as ink with less of its blue. */
+  --tint: #e7e8eb;
+  --rule: color-mix(in oklab, var(--tint) 12%, transparent);
+  /* The same red as in light mode, raised just enough to read on dark paper. */
+  --redline: #fa4670;
+  --redline-ink: #ff748b;
+  /* Ink again, lifted off the dark paper: the bluest surface, as it is in light mode. */
+  --slab: #26282f;
+  --slab-foreground: var(--ink);
 
-  --card: #1a1d26;
-  --popover: #1a1d26;
-  --secondary: #232733;
-  --muted: #232733;
-  --accent: #232733;
-  --destructive: #ff6b57;
-  --input: #636a7b;
-  --chart-2: #e6e8ee;
-  --chart-3: #9ba2b3;
-  --chart-4: #5b6273;
-  --chart-5: #343a48;
-  --sidebar-accent: #232733;
+  /* Shadows barely show on dark paper, so each step nearer is a step lighter. */
+  --card: #17181c;
+  --popover: #1d1e22;
+  /* Tints rather than solid greys, so a fill or rule shows on the page, a card or a menu alike. */
+  --thumb: color-mix(in oklab, var(--tint) 13%, transparent);
+  --secondary: var(--muted);
+  --muted: color-mix(in oklab, var(--tint) 8%, transparent);
+  --accent: var(--muted);
+  --destructive: #f76a54;
+  --input: #686a70;
+  --chart-1: var(--redline);
+  --chart-2: var(--ink);
+  --chart-3: var(--graphite);
+  --chart-4: #64676f;
+  --chart-5: #3c3e44;
+  --sidebar-accent: var(--muted);
 }
 
 @theme inline {
@@ -105,6 +120,7 @@
   --color-reading: var(--reading-text);
   --color-redline: var(--redline);
   --color-redline-ink: var(--redline-ink);
+  --color-thumb: var(--thumb);
   --color-slab: var(--slab);
   --color-slab-foreground: var(--slab-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -188,11 +204,11 @@ body {
 }
 
 .dark {
-  /* Same hues, reversed in lightness so they keep their contrast on the dark background. */
-  --answer-heading: #ffffff; /* white */
-  --answer-accent: #93a1ae;
-  --answer-rule: #36454f;
-  --answer-surface: color-mix(in oklab, #36454f 45%, transparent);
+  /* Slate would be a second blue beside the dark surfaces, so answers use the theme's own greys. */
+  --answer-heading: var(--ink);
+  --answer-accent: var(--graphite);
+  --answer-rule: var(--rule);
+  --answer-surface: var(--muted);
 }
 
 [data-slot='assistant-answer'] {
@@ -339,7 +355,7 @@ body {
 }
 
 .dark {
-  --reading-text: #c3c5cc;
+  --reading-text: #c6c8cd;
   --reading-rule: color-mix(in oklab, var(--reading-text) 55%, transparent);
 }
 
@@ -436,6 +452,11 @@ body {
   & a:hover {
     text-decoration-color: currentColor;
   }
+}
+
+/* GitHub Dark's comment grey is too dim to read on these surfaces (3.8:1). */
+.dark [data-streamdown='code-block'] span[style*='--shiki-dark: #6A737D'] {
+  color: var(--graphite);
 }
 
 /*
@@ -627,12 +648,12 @@ body {
 }
 
 .dark {
-  --desk-far: #090a0e;
-  --sheet-near: #20222b;
+  --desk-far: #060607;
+  --sheet-near: #1c1d21;
   --sheet-grain: url('./assets/cotton-dark.webp');
   --sheet-shade: rgb(0 0 0 / calc(0.5 * var(--depth)));
-  --sheet-rim: rgb(255 255 255 / calc(0.07 * var(--depth)));
-  --sheet-rim-lit: rgb(255 255 255 / calc(0.34 * var(--depth)));
+  --sheet-rim: color-mix(in oklab, var(--tint) calc(9% * var(--depth)), transparent);
+  --sheet-rim-lit: color-mix(in oklab, var(--tint) calc(30% * var(--depth)), transparent);
   --sheet-code: rgb(0 0 0 / 0.24);
 }
 
@@ -647,9 +668,6 @@ body {
   --desk: color-mix(in oklab, var(--desk-far) calc(var(--depth) * 100%), var(--paper));
   --sheet: color-mix(in oklab, var(--sheet-near) calc(var(--depth) * 100%), var(--paper));
   --background: var(--desk);
-  /* A dark tint at low strength, so fills and rules show on the page and on the sheet alike. */
-  --muted: color-mix(in oklab, var(--tint) 7%, transparent);
-  --border: color-mix(in oklab, var(--tint) 13%, transparent);
 
   & [data-slot='site-header'] {
     border-bottom-color: transparent;
@@ -658,6 +676,13 @@ body {
   & main > .header-fade {
     display: none;
   }
+}
+
+/* The tint at low strength, so fills and rules show on the page and on the sheet alike. The dark
+   theme's are tints everywhere already. */
+:root:not(.dark):has([data-slot='reading-sheet']) {
+  --muted: color-mix(in oklab, var(--tint) 7%, transparent);
+  --border: color-mix(in oklab, var(--tint) 13%, transparent);
 }
 
 [data-slot='reading-sheet'] {

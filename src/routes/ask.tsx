@@ -195,7 +195,9 @@ function AskPage() {
   const turns = toTurns(groups)
 
   return (
-    <div className="flex h-[calc(100svh-3.5rem-5rem)] min-h-96 flex-col gap-4">
+    // Fills the screen under the header (3.5rem and its 1px rule, plus a 2.5rem nav row below `lg`)
+    // and inside the page's 5rem of padding, so the prompt is always in view.
+    <div className="flex h-[calc(100svh-11rem-1px)] min-h-96 flex-col gap-4 lg:h-[calc(100svh-8.5rem-1px)]">
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.02em]">
@@ -217,25 +219,34 @@ function AskPage() {
         // Restoring the saved chat: hold the space rather than flash the empty state.
         <div className="flex-1" />
       ) : messages.length === 0 ? (
-        <Empty className="flex-1">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <HugeiconsIcon icon={SparklesIcon} />
-            </EmptyMedia>
-            <EmptyTitle>What are you working on?</EmptyTitle>
-            <EmptyDescription>
-              The assistant searches the skills directory, reads skills when it needs details, and
-              links what fits.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent className="flex-row flex-wrap justify-center">
-            {suggestions.map((text) => (
-              <Button key={text} variant="outline" size="sm" onClick={() => ask(text)}>
-                {text}
-              </Button>
-            ))}
-          </EmptyContent>
-        </Empty>
+        // On a short screen the welcome scrolls, rather than pushing the prompt off the page.
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          <Empty className="flex-1">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <HugeiconsIcon icon={SparklesIcon} />
+              </EmptyMedia>
+              <EmptyTitle>What are you working on?</EmptyTitle>
+              <EmptyDescription>
+                The assistant searches the skills directory, reads skills when it needs details, and
+                links what fits.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent className="flex-row flex-wrap justify-center">
+              {suggestions.map((text) => (
+                <Button
+                  key={text}
+                  variant="outline"
+                  size="sm"
+                  className="h-auto min-h-7 max-w-full"
+                  onClick={() => ask(text)}
+                >
+                  <span className="py-1 text-balance whitespace-normal">{text}</span>
+                </Button>
+              ))}
+            </EmptyContent>
+          </Empty>
+        </div>
       ) : (
         // Follow the bottom only while a reply streams in: once it's done, opening or closing its
         // "Worked for" section must not yank the view to the end.
@@ -467,7 +478,7 @@ function PromptForm({
         submit()
       }}
     >
-      <InputGroup>
+      <InputGroup variant="prompt">
         <InputGroupTextarea
           ref={textareaRef}
           aria-label="Ask about UI skills"
@@ -498,7 +509,7 @@ function PromptForm({
             <InputGroupButton
               type="submit"
               size="icon-sm"
-              variant="default"
+              variant="send"
               aria-label="Send"
               disabled={!text}
             >

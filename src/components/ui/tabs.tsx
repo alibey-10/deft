@@ -19,7 +19,7 @@ const tabsListVariants = cva(
     variants: {
       variant: {
         // A segmented control: the active tab sits on a raised thumb that slides between tabs.
-        default: 'relative bg-muted dark:bg-card dark:ring-1 dark:ring-border dark:ring-inset',
+        default: 'relative bg-muted',
         line: 'gap-1 bg-transparent',
         ghost: 'gap-1 bg-transparent p-0',
       },
@@ -46,7 +46,7 @@ function TabsList({
       {variant === 'default' && (
         <TabsPrimitive.Indicator
           data-slot="tabs-indicator"
-          className="absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-card shadow-xs ring-1 ring-foreground/[0.06] transition-[left,top,width,height] duration-150 ease-out motion-reduce:transition-none dark:bg-muted dark:shadow-none dark:ring-foreground/[0.07]"
+          className="absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-thumb shadow-xs ring-1 ring-foreground/[0.06] transition-[left,top,width,height] duration-150 ease-out motion-reduce:transition-none"
         />
       )}
       {children}
