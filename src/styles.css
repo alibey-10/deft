@@ -538,7 +538,8 @@ body {
 
 /*
  * ProgressiveBlur (progressive-blur.tsx): six layers double in blur, each masked to its own slice
- * of the box, strongest at the `data-toward` edge. `--strength` scales the whole ramp.
+ * of the box, strongest at the `data-toward` edge. `--strength` scales the whole ramp, and
+ * `--blur-scale` sets how far it goes at full strength.
  */
 .progressive-blur {
   --toward: to top;
@@ -551,7 +552,7 @@ body {
 .progressive-blur > div {
   position: absolute;
   inset: 0;
-  backdrop-filter: blur(calc(var(--blur) * var(--strength, 1)));
+  backdrop-filter: blur(calc(var(--blur) * var(--blur-scale, 1) * var(--strength, 1)));
 }
 
 .progressive-blur > div:nth-child(1) {
@@ -704,8 +705,12 @@ body {
     0 0 14px var(--sheet-shade),
     0 0 48px var(--sheet-shade);
 
+  /* Long text scrolls through this band, so it's under half the height of the page's and only
+     takes the edge off (about 1px of blur at most): lines fade out just as they meet the header. */
   & > .header-fade {
-    margin: -4.25rem calc(var(--sheet-margin) * -1) -1.75rem;
+    --blur-scale: 0.06;
+    height: 2.75rem;
+    margin: -4.25rem calc(var(--sheet-margin) * -1) 1.5rem;
   }
   /* Under the header the sheet itself dissolves into the page, shadow and all. */
   & > .header-fade::before {
@@ -713,7 +718,7 @@ body {
     position: absolute;
     z-index: 1;
     inset: 0 -2rem auto;
-    height: 3.25rem;
+    height: 1.75rem;
     opacity: var(--strength);
     background: linear-gradient(
       var(--desk) 2px,
@@ -752,7 +757,7 @@ body {
 
     & > .header-fade {
       margin-top: -2.5rem;
-      margin-bottom: -3.5rem;
+      margin-bottom: -0.25rem;
     }
   }
 }

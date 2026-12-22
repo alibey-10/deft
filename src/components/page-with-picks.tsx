@@ -14,7 +14,7 @@ export function PageWithPicks({ children }: { children: ReactNode }) {
       <aside
         aria-label="Editor’s picks"
         data-slot="editor-picks"
-        className="hidden self-start pt-2 min-[90rem]:sticky min-[90rem]:top-24 min-[90rem]:block"
+        className="hidden self-start pt-2 min-[90rem]:sticky min-[90rem]:top-24 min-[90rem]:z-16 min-[90rem]:block"
       >
         <EditorPicks />
       </aside>
