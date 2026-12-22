@@ -12,6 +12,8 @@ const RAMP = 160
  *
  * Nothing is under the header at the top of the page, so there it's invisible, and it builds up
  * over the first stretch of scrolling. A reading sheet brings its own, which replaces the page's.
+ * It reaches into the gutters because a blur is cut off at its box's edge: flush with the column,
+ * it would slice whatever sits against that edge, like the avatars in a list.
  * Sticky asides in the column sit above it (`z-16`) so their tops never look blurred.
  */
 export function ScrollFade() {
@@ -36,7 +38,7 @@ export function ScrollFade() {
   return (
     <ProgressiveBlur
       ref={ref}
-      className="header-fade sticky top-14 z-15 -mt-10 -mb-14 h-24 max-lg:top-24"
+      className="header-fade sticky top-14 z-15 -mx-4 -mt-10 -mb-14 h-24 max-lg:top-24 lg:-mx-6"
     />
   )
 }
