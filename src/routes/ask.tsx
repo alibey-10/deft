@@ -197,7 +197,7 @@ function AskPage() {
   return (
     // Fills the screen under the header (3.5rem and its 1px rule, plus a 2.5rem nav row below `lg`)
     // and inside the page's 5rem of padding, so the prompt is always in view.
-    <div className="flex h-[calc(100svh-11rem-1px)] min-h-96 flex-col gap-4 lg:h-[calc(100svh-8.5rem-1px)]">
+    <div className="mx-auto flex h-[calc(100svh-11rem-1px)] min-h-96 w-full max-w-4xl flex-col gap-6 lg:h-[calc(100svh-8.5rem-1px)]">
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.02em]">

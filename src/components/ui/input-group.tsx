@@ -13,11 +13,11 @@ const inputGroupVariants = cva(
       variant: {
         default: '',
         /**
-         * The chat prompt, drawn like the search field (skill-search.tsx): a hairline on the card
-         * surface that turns redline on focus. Its corners run parallel to the send button's.
+         * The chat prompt, drawn like the search field (skill-search.tsx): a softer hairline card
+         * surface that turns redline on focus.
          */
         prompt:
-          'rounded-xl border-border shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-foreground/20 has-[[data-slot=input-group-control]:focus-visible]:border-redline/80 has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-redline/30 dark:shadow-none',
+          'rounded-2xl border-border shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-foreground/20 has-[[data-slot=input-group-control]:focus-visible]:border-redline/80 has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-redline/30 dark:shadow-none',
       },
     },
     defaultVariants: {
@@ -51,9 +51,9 @@ const inputGroupAddonVariants = cva(
         'inline-end': 'order-last pr-2 has-[>button]:mr-[-0.3rem] has-[>kbd]:mr-[-0.15rem]',
         'block-start':
           'order-first w-full justify-start px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2',
-        // In a prompt, 7px lines a button's label up with the first letter of the text above it.
+        // In a prompt, 11px (+ 1px border + 6px button padding = 18px) lines a button's label up with the first letter of the text above it.
         'block-end':
-          'order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 group-data-[variant=prompt]/input-group:pt-1 group-data-[variant=prompt]/input-group:pr-1.5 group-data-[variant=prompt]/input-group:pb-1.5 group-data-[variant=prompt]/input-group:pl-[7px] [.border-t]:pt-2',
+          'order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 group-data-[variant=prompt]/input-group:pt-2 group-data-[variant=prompt]/input-group:pr-3 group-data-[variant=prompt]/input-group:pb-3 group-data-[variant=prompt]/input-group:pl-[11px] [.border-t]:pt-2',
       },
     },
     defaultVariants: {
@@ -92,7 +92,7 @@ const inputGroupButtonVariants = cva('flex items-center gap-2 text-sm shadow-non
       xs: "h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 group-data-[variant=prompt]/input-group:text-[0.8rem] [&>svg:not([class*='size-'])]:size-3.5",
       sm: '',
       'icon-xs': 'size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0',
-      'icon-sm': 'size-8 p-0 group-data-[variant=prompt]/input-group:rounded-md has-[>svg]:p-0',
+      'icon-sm': 'size-8 p-0 group-data-[variant=prompt]/input-group:rounded-lg has-[>svg]:p-0',
     },
   },
   defaultVariants: {
@@ -151,7 +151,7 @@ function InputGroupTextarea({ className, ...props }: React.ComponentProps<'texta
     <Textarea
       data-slot="input-group-control"
       className={cn(
-        'flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 group-data-[variant=prompt]/input-group:min-h-15 group-data-[variant=prompt]/input-group:px-3.5 group-data-[variant=prompt]/input-group:pt-3 group-data-[variant=prompt]/input-group:pb-1 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent',
+        'flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 group-data-[variant=prompt]/input-group:min-h-18 group-data-[variant=prompt]/input-group:px-4.5 group-data-[variant=prompt]/input-group:pt-4 group-data-[variant=prompt]/input-group:pb-2 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent',
         className,
       )}
       {...props}

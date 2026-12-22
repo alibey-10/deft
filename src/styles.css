@@ -114,6 +114,10 @@
 }
 
 @theme inline {
+  /* The page shell: how wide the header and columns get, and the space either side of the main
+     column. The gutter only opens up past `90rem`, where all three columns fit. */
+  --container-page: 112rem;
+  --spacing-gutter: clamp(3rem, 3rem + (100vw - 90rem) / 11, 5rem);
   --font-heading: var(--font-sans);
   --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -212,9 +216,6 @@ body {
 }
 
 [data-slot='assistant-answer'] {
-  /* A readable measure: the column runs ~150 characters wide on desktop. */
-  max-width: 85ch;
-
   & > * > :first-child {
     margin-top: 0;
   }
