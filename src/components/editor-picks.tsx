@@ -601,8 +601,8 @@ function DeckCard({
         // behind shrink toward their bottom edge, which keeps their peek the same at every depth.
         isFront ? 'origin-center' : 'origin-bottom',
         isFront
-          ? 'group/card cursor-grab shadow-[0_1px_2px_rgb(34_33_31/0.05),0_14px_32px_-18px_rgb(34_33_31/0.28)] active:cursor-grabbing dark:shadow-[0_14px_32px_-18px_rgb(0_0_0/0.8)] dark:ring-1 dark:ring-white/[0.03] dark:ring-inset'
-          : 'shadow-[0_1px_2px_rgb(28_32_48/0.04)]',
+          ? 'group/card cursor-grab shadow-[0_1px_2px_rgb(34_33_31/0.05),0_14px_32px_-18px_rgb(34_33_31/0.28)] active:cursor-grabbing dark:shadow-[0_14px_32px_-18px_rgb(0_0_0/0.8)] dark:ring-1 dark:ring-foreground/[0.03] dark:ring-inset'
+          : 'shadow-[0_1px_2px_rgb(34_33_31/0.04)]',
         depth === 1 && 'cursor-pointer',
       )}
     >
@@ -622,7 +622,7 @@ function DeckCard({
           <PickVideo name={pick.video} active={isFront && playing} warm={depth === 1 && playing} />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-black/[0.06] ring-inset dark:ring-white/[0.06]"
+            className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-black/[0.06] ring-inset dark:ring-foreground/[0.06]"
           />
           <span
             aria-hidden
