@@ -114,6 +114,10 @@
 }
 
 @theme inline {
+  /* The page shell: how wide the header and columns get, and the space either side of the main
+     column. The gutter only opens up past `90rem`, where all three columns fit. */
+  --container-page: 112rem;
+  --spacing-gutter: clamp(3rem, 3rem + (100vw - 90rem) / 11, 5rem);
   --font-heading: var(--font-sans);
   --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -212,9 +216,6 @@ body {
 }
 
 [data-slot='assistant-answer'] {
-  /* A readable measure: the column runs ~150 characters wide on desktop. */
-  max-width: 85ch;
-
   & > * > :first-child {
     margin-top: 0;
   }
@@ -345,7 +346,7 @@ body {
 /*
  * Reading text: skill bodies on /skills/*, plus the skill header and the index cards (through
  * the `reading` color). Body text sits a step below full ink so headings carry the contrast;
- * mono subheads, set in the skill page's 42rem column.
+ * mono subheads, set in the skill page's 49rem column.
  */
 :root {
   --reading-text: #3d4252;
@@ -686,12 +687,12 @@ body {
 }
 
 [data-slot='reading-sheet'] {
-  /* The text keeps its 42rem measure; the margins take what's left, up to 3.5rem a side. */
-  --sheet-margin: clamp(1rem, (100cqi - 42rem) / 2, 3.5rem);
+  /* The text keeps its 49rem measure; the margins take what's left, up to 3.5rem a side. */
+  --sheet-margin: clamp(1rem, (100cqi - 49rem) / 2, 3.5rem);
   --background: var(--sheet);
   --sidebar: var(--sheet);
   position: relative;
-  max-width: 49rem;
+  max-width: 56rem;
   min-height: calc(100svh - 3.5rem);
   height: 100%;
   margin-inline: auto;
@@ -741,7 +742,7 @@ body {
 
 @media (min-width: 48rem) {
   [data-slot='reading-sheet'] {
-    --sheet-margin: clamp(1.5rem, (100cqi - 42rem) / 2, 3.5rem);
+    --sheet-margin: clamp(1.5rem, (100cqi - 49rem) / 2, 3.5rem);
   }
 }
 

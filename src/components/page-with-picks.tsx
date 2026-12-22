@@ -9,7 +9,7 @@ import { EditorPicks } from '#/components/editor-picks.tsx'
  */
 export function PageWithPicks({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-x-10 min-[90rem]:max-w-none min-[90rem]:grid-cols-[minmax(0,1fr)_16rem]">
+    <div className="mx-auto grid w-full max-w-5xl gap-x-gutter min-[90rem]:max-w-none min-[90rem]:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="flex min-w-0 flex-col">{children}</div>
       <aside
         aria-label="Editor’s picks"
