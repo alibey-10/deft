@@ -201,7 +201,7 @@ export function PreviewLightbox({
                       exit={sharedLayoutId ? undefined : { opacity: 0, scale: 0.98 }}
                       data-lightbox-content=""
                       className={cn(
-                        'relative w-full shrink-0 overflow-hidden rounded-xl border bg-card shadow-[0_1px_2px_rgb(28_32_48/0.05),0_24px_64px_-24px_rgb(28_32_48/0.35)] dark:shadow-[0_24px_64px_-24px_rgb(0_0_0/0.8)]',
+                        'relative w-full shrink-0 overflow-hidden rounded-xl border bg-card shadow-[0_1px_2px_rgb(34_33_31/0.05),0_24px_64px_-24px_rgb(34_33_31/0.35)] dark:shadow-[0_24px_64px_-24px_rgb(0_0_0/0.8)]',
                         !aspectRatio && 'min-h-0 flex-1',
                       )}
                       style={{ ...columnWidth(aspectRatio), aspectRatio }}

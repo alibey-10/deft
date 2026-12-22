@@ -4,6 +4,7 @@ import { ArrowUpRight01Icon, GithubIcon, StarIcon } from '@hugeicons/core-free-i
 
 import { InstallCommand } from '#/components/install-command.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
+import { ReadingSheet } from '#/components/reading-sheet.tsx'
 import { SkillFileSwitcher } from '#/components/skill-file-switcher.tsx'
 import { SkillMarkdown } from '#/components/skill-markdown.tsx'
 import { TableOfContents } from '#/components/table-of-contents.tsx'
@@ -61,16 +62,14 @@ function SkillPage() {
 
   return (
     <div className="flex gap-10">
-      {/* A 42rem reading column; the auto margins share the spare width between the directory
-          sidebar and the table of contents. */}
-      <article className="mx-auto w-full max-w-2xl min-w-0">
+      <ReadingSheet>
         <SkillHeader skill={skill} />
 
         <section aria-labelledby="install-heading" className="mb-10 flex flex-col gap-2.5">
           <h2 id="install-heading" className="text-sm font-semibold">
             Install
           </h2>
-          <InstallCommand command={buildInstallCommand(skill)} />
+          <InstallCommand command={buildInstallCommand(skill)} className="rounded-[14px]" />
         </section>
 
         {extraMeta.length > 0 && (
@@ -89,9 +88,9 @@ function SkillPage() {
         <div data-slot="skill-body" className="min-w-0">
           <SkillMarkdown skill={skill} markdown={body} sourceUrl={url} />
         </div>
-      </article>
+      </ReadingSheet>
 
-      <aside className="sticky top-14 z-16 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-visible py-2 xl:flex xl:flex-col xl:gap-6">
+      <aside className="sticky top-14 z-16 -my-10 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-visible pt-12 pb-2 xl:flex xl:flex-col xl:gap-6">
         {toc.length > 1 && <TableOfContents entries={toc} />}
         <div className="flex flex-col gap-2">
           {skill.stars !== undefined && <GithubStarsLink skill={skill} stars={skill.stars} />}
@@ -218,14 +217,16 @@ function SkillError({ error }: ErrorComponentProps) {
   const { _splat } = Route.useParams()
   const skill = useDirectory().getSkill(_splat ?? '')
   return (
-    <div className="flex flex-col gap-6">
-      {skill && <SkillHeader skill={skill} />}
-      <div className="rounded-lg border p-6 text-sm">
-        <p className="font-medium">Couldn't load this skill's content.</p>
-        <p className="mt-1 text-muted-foreground">
-          {error instanceof Error ? error.message : String(error)}
-        </p>
-      </div>
+    <div className="flex">
+      <ReadingSheet>
+        {skill && <SkillHeader skill={skill} />}
+        <div className="rounded-lg border p-6 text-sm">
+          <p className="font-medium">Couldn't load this skill's content.</p>
+          <p className="mt-1 text-muted-foreground">
+            {error instanceof Error ? error.message : String(error)}
+          </p>
+        </div>
+      </ReadingSheet>
     </div>
   )
 }

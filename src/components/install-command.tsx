@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
@@ -9,15 +10,22 @@ export function InstallCommand({
   command,
   prompt = '$',
   copyLabel = 'Copy command',
+  className,
 }: {
   command: string
   prompt?: string
   copyLabel?: string
+  className?: string
 }) {
   const { copied, copy } = useCopyToClipboard()
 
   return (
-    <div className="flex h-12 min-w-0 items-center gap-3 rounded-lg bg-slab pr-1.5 pl-4 text-slab-foreground ring-1 ring-transparent ring-inset dark:ring-border">
+    <div
+      className={cn(
+        'flex h-12 min-w-0 items-center gap-3 rounded-lg bg-slab pr-1.5 pl-4 text-slab-foreground ring-1 ring-transparent ring-inset dark:ring-border',
+        className,
+      )}
+    >
       {prompt && (
         <span aria-hidden className="shrink-0 font-mono text-sm text-redline select-none">
           {prompt}

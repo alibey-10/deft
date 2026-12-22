@@ -2,12 +2,16 @@ import { useEffect, useRef } from 'react'
 
 import { ProgressiveBlur } from '#/components/progressive-blur.tsx'
 
+/** Scroll distance, in px, over which the band goes from nothing to full strength. */
+const RAMP = 160
+
 /**
  * A band under the site header where content blurs and fades out as it scrolls up, instead of
  * being cut off by the header's hard edge. Render it as the first child of the scrolling column:
  * it sticks just below the header and takes no layout space.
  *
- * At rest it would sit over the top of the page, so it stays hidden until the page has scrolled.
+ * Nothing is under the header at the top of the page, so there it's invisible, and it builds up
+ * over the first stretch of scrolling. A reading sheet brings its own, which replaces the page's.
  * Sticky asides in the column sit above it (`z-16`) so their tops never look blurred.
  */
 export function ScrollFade() {
@@ -16,8 +20,13 @@ export function ScrollFade() {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    let shown = ''
     const update = () => {
-      el.dataset.scrolled = String(window.scrollY > 8)
+      const t = Math.min(1, Math.max(0, window.scrollY / RAMP))
+      const strength = (t * t * (3 - 2 * t)).toFixed(3)
+      if (strength === shown) return
+      shown = strength
+      el.style.setProperty('--strength', strength)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
@@ -27,8 +36,7 @@ export function ScrollFade() {
   return (
     <ProgressiveBlur
       ref={ref}
-      data-scrolled="false"
-      className="scroll-fade sticky top-14 z-15 -mt-10 -mb-14 h-24"
+      className="header-fade sticky top-14 z-15 -mt-10 -mb-14 h-24 max-lg:top-24"
     />
   )
 }
