@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { createFileRoute } from '@tanstack/react-router'
+import { cn } from 'cn'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   fetchServerSentEvents,
   localStoragePersistence,
@@ -13,7 +14,6 @@ import {
   ArrowUp02Icon,
   Copy01Icon,
   PencilEdit02Icon,
-  SparklesIcon,
   StopIcon,
   Tick02Icon,
 } from '@hugeicons/core-free-icons'
@@ -26,17 +26,10 @@ import {
 import { AssistantMarkdown } from '#/components/assistant/assistant-markdown.tsx'
 import { AssistantTrace, AssistantWork } from '#/components/assistant/assistant-trace.tsx'
 import { ModelPicker } from '#/components/assistant/model-picker.tsx'
+import { PageIntro } from '#/components/site-header.tsx'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '#/components/ui/alert.tsx'
 import { Bubble, BubbleContent } from '#/components/ui/bubble.tsx'
 import { Button } from '#/components/ui/button.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '#/components/ui/empty.tsx'
 import {
   InputGroup,
   InputGroupAddon,
@@ -54,6 +47,7 @@ import {
 } from '#/components/ui/message-scroller.tsx'
 import { useCopyToClipboard } from '#/hooks/use-copy-to-clipboard.ts'
 import { getIsAdminServerFn } from '#/lib/admin.ts'
+import { useDirectory } from '#/lib/directory.ts'
 import { toBlocks, type MessageBlock } from '#/lib/assistant/blocks.ts'
 import { DEFAULT_MODEL, isPresetModel, MODEL_ID_PATTERN } from '#/lib/assistant/models.ts'
 
@@ -73,10 +67,10 @@ export const Route = createFileRoute('/ask')({
 })
 
 const suggestions = [
-  'What skills matter most for building beautiful landing pages?',
-  'Add micro-animations only where they serve a purpose',
-  'Help me build UI components using composition patterns',
-  'What skills matter most for tasteful UI design?',
+  'My UI looks AI-made',
+  'I’m building a landing page',
+  'My animations feel off',
+  'I’m starting a design system',
 ]
 
 const MODEL_STORAGE_KEY = 'skilly-assistant-model'
@@ -191,63 +185,35 @@ function AskPage() {
   const lastMessage = messages.at(-1)
   // The reply hasn't produced a message yet: show the waiting state in its place.
   const awaitingReply = isLoading && lastMessage?.role !== 'assistant'
+  const isEmpty = isHydrating || messages.length === 0
   const groups = groupMessages(messages)
   const turns = toTurns(groups)
 
   return (
-    // Fills the screen under the header (3.5rem and its 1px rule, plus a 2.5rem nav row below `lg`)
-    // and inside the page's 5rem of padding, so the prompt is always in view.
-    <div className="mx-auto flex h-[calc(100svh-11rem-1px)] min-h-96 w-full max-w-4xl flex-col gap-6 lg:h-[calc(100svh-8.5rem-1px)]">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
+    // Fills the screen under the header (3.5rem and its 1px rule) and inside the page's 5rem of
+    // padding, so the prompt is always in view.
+    <div className="mx-auto flex h-[calc(100svh-8.5rem-1px)] min-h-96 w-full max-w-4xl flex-col gap-6">
+      {isEmpty ? (
+        // On a short screen the welcome scrolls, rather than pushing the prompt off the page. While
+        // a saved chat is being restored it holds its space unseen, rather than flash.
+        <div
+          className={cn('flex min-h-0 flex-1 flex-col overflow-y-auto', isHydrating && 'invisible')}
+        >
+          <Welcome onAsk={ask} />
+        </div>
+      ) : (
+        <div className="flex items-center justify-between gap-4">
           <h1 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.02em]">
             Ask Deft
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Describe what you're building and get matching UI skills from the directory.
-          </p>
-        </div>
-        {messages.length > 0 && (
           <Button variant="outline" size="sm" onClick={newChat}>
             <HugeiconsIcon icon={PencilEdit02Icon} data-icon="inline-start" />
             New chat
           </Button>
-        )}
-      </div>
-
-      {isHydrating ? (
-        // Restoring the saved chat: hold the space rather than flash the empty state.
-        <div className="flex-1" />
-      ) : messages.length === 0 ? (
-        // On a short screen the welcome scrolls, rather than pushing the prompt off the page.
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-          <Empty className="flex-1">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <HugeiconsIcon icon={SparklesIcon} />
-              </EmptyMedia>
-              <EmptyTitle>What are you working on?</EmptyTitle>
-              <EmptyDescription>
-                The assistant searches the skills directory, reads skills when it needs details, and
-                links what fits.
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent className="flex-row flex-wrap justify-center">
-              {suggestions.map((text) => (
-                <Button
-                  key={text}
-                  variant="outline"
-                  size="sm"
-                  className="h-auto min-h-7 max-w-full"
-                  onClick={() => ask(text)}
-                >
-                  <span className="py-1 text-balance whitespace-normal">{text}</span>
-                </Button>
-              ))}
-            </EmptyContent>
-          </Empty>
         </div>
-      ) : (
+      )}
+
+      {!isEmpty && (
         // Follow the bottom only while a reply streams in: once it's done, opening or closing its
         // "Worked for" section must not yank the view to the end.
         <MessageScrollerProvider autoScroll={isLoading}>
@@ -301,9 +267,12 @@ function AskPage() {
         </MessageScrollerProvider>
       )}
 
+      {isEmpty && <AgentNote className={cn('-mb-2 shrink-0', isHydrating && 'invisible')} />}
+
       <PromptForm
         value={draft}
         onValueChange={setDraft}
+        placeholder={isEmpty ? 'e.g. My pricing page looks generic' : 'Ask a follow-up…'}
         textareaRef={textareaRef}
         isLoading={isLoading}
         onSubmit={ask}
@@ -311,6 +280,63 @@ function AskPage() {
         footer={<ModelPicker value={model} onValueChange={setModel} isAdmin={isAdmin} />}
       />
     </div>
+  )
+}
+
+const count = new Intl.NumberFormat('en')
+
+/** The page before the first question: what to ask for, and four ways to say it. */
+function Welcome({ onAsk }: { onAsk: (text: string) => void }) {
+  const { allSkills } = useDirectory()
+  return (
+    // Auto margins center it, and unlike `justify-center` they let a short screen scroll to the top.
+    <div className="my-auto flex flex-col gap-7 sm:gap-10">
+      <PageIntro
+        hero
+        className="pt-0 pb-0"
+        title="Not sure which skills to pick?"
+        description={`Tell Deft what you’re building or what looks off. It searches all ${count.format(allSkills.length)} skills and suggests the few that fit.`}
+      />
+      <section aria-labelledby="ask-examples" className="flex flex-col gap-3">
+        <h2 id="ask-examples" className="text-sm text-muted-foreground">
+          Try one of these, or write your own below
+        </h2>
+        <ul className="grid gap-x-10 sm:grid-cols-2">
+          {suggestions.map((text) => (
+            <li key={text}>
+              <button
+                type="button"
+                onClick={() => onAsk(text)}
+                className="group/ask relative flex w-full items-center justify-between gap-4 border-t py-3.5 text-left text-base outline-none before:absolute before:inset-x-0 before:-top-px before:h-px before:origin-left before:scale-x-0 before:bg-redline before:transition-transform before:duration-300 before:ease-out hover:before:scale-x-100 focus-visible:underline focus-visible:decoration-redline focus-visible:underline-offset-4 focus-visible:before:scale-x-100 motion-reduce:before:transition-none"
+              >
+                {text}
+                <HugeiconsIcon
+                  icon={ArrowUp02Icon}
+                  aria-hidden
+                  className="size-4 shrink-0 text-muted-foreground transition-colors group-hover/ask:text-foreground group-focus-visible/ask:text-foreground"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}
+
+/** The other way to ask: from your own agent, on its model. Kept by the prompt, so it never scrolls away. */
+function AgentNote({ className }: { className?: string }) {
+  return (
+    <p className={cn('text-sm leading-relaxed text-pretty text-muted-foreground', className)}>
+      <span className="font-medium text-foreground">Connected to Deft MCP?</span> Mention Deft to
+      your agent to use your own frontier model instead.{' '}
+      <Link
+        to="/docs/mcp"
+        className="rounded-sm whitespace-nowrap text-foreground underline decoration-redline/60 underline-offset-4 outline-none hover:decoration-redline focus-visible:ring-2 focus-visible:ring-redline focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        Set up Deft MCP
+      </Link>
+    </p>
   )
 }
 
@@ -449,6 +475,7 @@ function AssistantReply({
 function PromptForm({
   value,
   onValueChange,
+  placeholder,
   textareaRef,
   isLoading,
   onSubmit,
@@ -457,6 +484,7 @@ function PromptForm({
 }: {
   value: string
   onValueChange: (value: string) => void
+  placeholder: string
   textareaRef?: React.Ref<HTMLTextAreaElement>
   isLoading: boolean
   onSubmit: (text: string) => void
@@ -482,7 +510,7 @@ function PromptForm({
         <InputGroupTextarea
           ref={textareaRef}
           aria-label="Ask about UI skills"
-          placeholder="Ask about UI skills…"
+          placeholder={placeholder}
           value={value}
           rows={1}
           className="max-h-48"

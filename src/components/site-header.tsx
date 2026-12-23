@@ -251,6 +251,7 @@ export function PageIntro({
   children,
   reading = false,
   hero = false,
+  className,
 }: {
   eyebrow?: React.ReactNode
   title: React.ReactNode
@@ -258,11 +259,12 @@ export function PageIntro({
   children?: React.ReactNode
   /** Set the intro in the skill body's reading style: mono eyebrow, lighter title, larger text. */
   reading?: boolean
-  /** The home page's intro: a display-size title at weight 500, more air, and a long break before the list. */
+  /** A page that opens on its title (`/skills`, `/ask`): display size at weight 500, with more air. */
   hero?: boolean
+  className?: string
 }) {
   return (
-    <div className={cn('flex flex-col', hero ? 'gap-4 pt-2 pb-18' : 'gap-3 pb-10')}>
+    <div className={cn('flex flex-col', hero ? 'gap-4 pt-2 pb-18' : 'gap-3 pb-10', className)}>
       {eyebrow && (
         <div
           className={cn(
