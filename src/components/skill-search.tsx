@@ -38,7 +38,7 @@ export function SkillSearch({
           ? 'rounded-lg border border-border bg-card/80 shadow-xs hover:border-foreground/20 hover:bg-card focus-within:border-redline/80 focus-within:bg-card focus-within:ring-1 focus-within:ring-redline/30 dark:shadow-none'
           : // The rule thickens to 2px in redline on focus, drawn as a shadow so the text doesn't shift.
             'border-b border-border hover:border-foreground/25 focus-within:border-redline focus-within:shadow-[0_1px_0_0_var(--redline)]',
-        size === 'sm' ? 'h-8 gap-2 px-2.5 text-sm' : 'h-10 gap-2.5 px-3 text-sm',
+        size === 'sm' ? 'h-8 gap-2 px-2.5 text-sm' : 'h-12 gap-2.5 px-4 text-base',
         className,
       )}
     >
@@ -72,9 +72,17 @@ export function SkillSearch({
             onChange('')
             inputRef.current?.focus()
           }}
-          className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-1 focus-visible:ring-redline/70 focus-visible:outline-none"
+          className={cn(
+            'inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-1 focus-visible:ring-redline/70 focus-visible:outline-none',
+            size === 'sm' ? 'size-6' : 'size-7',
+          )}
         >
-          <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3.5" strokeWidth={2} />
+          <HugeiconsIcon
+            icon={Cancel01Icon}
+            aria-hidden
+            className={size === 'sm' ? 'size-3.5' : 'size-4'}
+            strokeWidth={2}
+          />
         </button>
       ) : (
         hint && (

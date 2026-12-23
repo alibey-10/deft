@@ -134,8 +134,8 @@ components:
     backgroundColor: '{colors.card}'
     textColor: '{colors.ink}'
     rounded: '{rounded.lg}'
-    padding: '0 12px'
-    height: '40px'
+    padding: '0 16px'
+    height: '48px'
   install-command:
     backgroundColor: '{colors.slab}'
     textColor: '{colors.slab-foreground}'
@@ -316,7 +316,7 @@ Compact and plain. Most are 32px high with 14px text and an 8px radius.
 Fields have a visible edge and turn red on focus.
 
 - **Input:** 32px high, 8px radius, Input-coloured border, same focus ring as buttons. Errors use Destructive.
-- **Search:** 40px high, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right. The homepage version is 48px.
+- **Search:** 48px high with 16px text, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right.
 - **Sidebar filter:** one underline instead of a box. It thickens to 2px of Redline on focus.
 - **Closing input:** display-size type on a 3px white underline. The underline doubles on focus.
 
