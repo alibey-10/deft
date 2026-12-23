@@ -117,7 +117,7 @@ function McpPage() {
             searches the directory, reads the SKILL.md it needs straight from the source, and when
             you want to keep one, installs it with the same command shown on every{' '}
             <Link
-              to="/"
+              to="/skills"
               className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
             >
               skill page

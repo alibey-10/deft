@@ -13,7 +13,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '#/components/ui/dialog.tsx'
 import { Field, FieldError, FieldGroup, FieldLabel } from '#/components/ui/field.tsx'
 import { Input } from '#/components/ui/input.tsx'
@@ -34,9 +33,14 @@ const urlErrors: Partial<Record<Failure['error'], string>> = {
     'That SKILL.md needs a name and description in its frontmatter before it can be listed.',
 }
 
-/** The header's "Submit" button and the dialog it opens. */
-export function SubmitSkillDialog() {
-  const [open, setOpen] = useState(false)
+/** The header's "Submit" button and the dialog it opens. The mobile menu opens the same dialog. */
+export function SubmitSkillDialog({
+  open,
+  onOpenChange: setOpen,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
   const [url, setUrl] = useState('')
   const [pending, setPending] = useState(false)
   const [failure, setFailure] = useState<Failure | 'unexpected' | null>(null)
@@ -81,7 +85,10 @@ export function SubmitSkillDialog() {
         if (!isOpen) reset()
       }}
     >
-      <DialogTrigger render={<Button variant="ghost" size="sm" />}>Submit</DialogTrigger>
+      {/* Not a DialogTrigger: focus would go back to it on phones too, where it is hidden. */}
+      <Button variant="ghost" size="sm" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        Submit
+      </Button>
 
       <DialogContent className="sm:max-w-md">
         {submitted ? (

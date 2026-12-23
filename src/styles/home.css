@@ -1,0 +1,1435 @@
+/*
+ * The homepage (routes/index.tsx, components/home/*). One device runs through it: a designer's red
+ * line that is the edge between generic and crafted. It wipes the hero, scans the booking form, and
+ * opens into the red field that closes the page.
+ *
+ * The two specimens (the generic hero and the booking form) carry their own colors on purpose: they
+ * stand for someone else's product, so they look the same in both themes.
+ */
+@property --wipe {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 68;
+}
+
+/* How far down a form the red line has scanned, from 0 to 1. */
+@property --sweep {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+:root {
+  /* The markup red as a ground: white text on it is 4.58:1 in both themes. */
+  --redline-field: #e0245e;
+  --home-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-slot^='home-'] {
+  --header: 3.5625rem;
+  --display: clamp(2.5rem, 6.1vw, 6rem);
+}
+
+[data-slot='home-statement'] {
+  max-width: 15ch;
+  font-size: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+[data-slot='home-statement'][data-size='wide'] {
+  max-width: 21ch;
+}
+
+[data-slot='home-statement'][data-size='large'] {
+  max-width: none;
+  font-size: clamp(2.875rem, 9.2vw, 10rem);
+  line-height: 0.95;
+}
+
+/* One line, edge to edge. */
+@media (min-width: 48rem) {
+  [data-slot='home-statement'][data-size='line'] {
+    max-width: none;
+    font-size: clamp(3.75rem, 8.4vw, 8.375rem);
+    white-space: nowrap;
+  }
+}
+
+/* ---------------------------------------------------------------- Hero */
+
+[data-slot='hero-stage'] {
+  position: relative;
+  overflow: clip;
+  container-type: size;
+  height: max(calc(100svh - var(--header)), 43rem);
+}
+
+/*
+ * The opening: the page has loaded, and it is the one every agent makes. A beat to recognize it,
+ * then the red line sets off from the edge and leaves Deft behind it.
+ */
+[data-slot='hero-stage'][data-intro] {
+  animation: hero-wipe 2.9s both;
+}
+
+@keyframes hero-wipe {
+  0%,
+  34% {
+    --wipe: 0;
+    animation-timing-function: cubic-bezier(0.66, 0, 0.12, 1);
+  }
+}
+
+[data-slot='hero-crafted'] {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+  clip-path: inset(0 0 calc((100 - var(--wipe)) * 1%) 0);
+}
+
+[data-slot='hero-title'] {
+  font-size: clamp(3.25rem, 16vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  /* The T's bar starts inside its advance width: pull it out to the text edge below. */
+  margin-left: -0.035em;
+}
+
+[data-slot='hero-line'] {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--redline-field);
+  cursor: ns-resize;
+  outline: none;
+  touch-action: none;
+  transform: translateY(calc(var(--wipe) * 1cqb - 1.5px));
+}
+
+/* The whole line is a handle, wider than it looks. */
+/* Scrolled all the way across, the line has done its job and leaves. Dragged there, it stays. */
+[data-slot='hero-line']:not([data-parked], :focus-visible) {
+  opacity: calc((100 - var(--wipe)) / 6);
+}
+
+[data-slot='hero-line']::before {
+  content: '';
+  position: absolute;
+  inset: -0.75rem 0;
+}
+
+[data-slot='hero-grip'] {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--redline-field);
+  color: #fff;
+  rotate: 90deg;
+  scale: var(--grip);
+  translate: 0 -50%;
+  transition: scale 200ms var(--home-ease);
+  /* Parked at the edge it shrinks into the margin, clear of the directory. */
+  --grip: clamp(0.5, (102.5 - var(--wipe)) / 5, 1);
+}
+
+[data-slot='hero-grip'] svg {
+  width: 1.5rem;
+}
+
+[data-slot='hero-line']:hover [data-slot='hero-grip'] {
+  scale: calc(var(--grip) * 1.08);
+}
+
+[data-slot='hero-line']:active [data-slot='hero-grip'] {
+  scale: calc(var(--grip) * 0.96);
+}
+
+[data-slot='hero-line']:focus-visible [data-slot='hero-grip'] {
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 6px var(--redline-field);
+}
+
+[data-slot='hero-line-label'] {
+  position: absolute;
+  left: var(--gutter);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* On a phone the line crosses the text on its way down. The labels wait until it has arrived. */
+@media (max-width: 47.99rem) {
+  [data-slot='hero-line-label'] {
+    transition: opacity 240ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-intro] [data-slot='hero-line-label'][data-side] {
+      opacity: 0;
+    }
+  }
+}
+
+/* Gone by the time the line is over the directory, which has that corner. */
+[data-slot='hero-line-label'][data-side='with'] {
+  bottom: 0.75rem;
+  opacity: calc((78 - var(--wipe)) / 6);
+}
+
+[data-slot='hero-line-label'][data-side='without'] {
+  top: 0.75rem;
+  color: #fff;
+}
+
+@media (min-width: 48rem) {
+  /* A phone on its side is shorter than the hero, so there it holds by its bottom edge. */
+  [data-slot='home-hero'] {
+    --hero: max(calc(100svh - var(--header)), 31rem);
+    height: calc(var(--hero) + 105svh);
+  }
+
+  [data-slot='hero-stage'] {
+    position: sticky;
+    top: calc(100svh - var(--hero));
+    height: var(--hero);
+  }
+
+  [data-slot='hero-crafted'] {
+    clip-path: inset(0 calc((100 - var(--wipe)) * 1%) 0 0);
+  }
+
+  [data-slot='hero-title'] {
+    font-size: clamp(4.25rem, min(11.7vw, 19.5svh), 11.5rem);
+  }
+
+  [data-slot='hero-line'] {
+    inset: 0 auto 0 0;
+    width: 3px;
+    height: auto;
+    cursor: ew-resize;
+    transform: translateX(calc(var(--wipe) * 1cqi - 1.5px));
+    touch-action: pan-y;
+  }
+
+  [data-slot='hero-line']::before {
+    inset: 0 -0.75rem;
+  }
+
+  [data-slot='hero-grip'] {
+    top: 52%;
+    right: auto;
+    left: 50%;
+    width: 4rem;
+    height: 4rem;
+    rotate: none;
+    translate: -50% -50%;
+  }
+
+  [data-slot='hero-line-label'][data-side='with'],
+  [data-slot='hero-line-label'][data-side='without'] {
+    top: auto;
+    bottom: clamp(0.75rem, 2.2svh, 1.5rem);
+  }
+
+  [data-slot='hero-line-label'][data-side='with'] {
+    right: 1.25rem;
+    left: auto;
+  }
+
+  [data-slot='hero-line-label'][data-side='without'] {
+    left: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='hero-stage'][data-intro] {
+    animation: none;
+  }
+}
+
+/*
+ * The directory, under the generic page. Rows start spread out and close up as the line clears
+ * them; `--wipe` is 68 at rest and 100 when the page is all Deft.
+ */
+[data-slot='hero-index'] {
+  position: absolute;
+  inset: auto var(--gutter) 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-slot='hero-index'] > li {
+  display: flex;
+  min-height: 2.75rem;
+  flex: 1;
+  border-top: 1px solid var(--border);
+  translate: 0 calc((100 - var(--wipe)) * var(--row) * 0.045rem);
+}
+
+[data-slot='hero-index'] a {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  outline: none;
+  transition: opacity 160ms ease-out;
+}
+
+[data-slot='hero-index'] a:focus-visible {
+  box-shadow: 0 0 0 2px var(--redline);
+}
+
+[data-slot='hero-index'] [data-part='name'] {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-slot='hero-index'] [data-part='author'],
+[data-slot='hero-index'] [data-part='rest'] {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+@media (hover: hover) {
+  [data-slot='hero-index']:has(a:hover) a:not(:hover) {
+    opacity: 0.4;
+  }
+
+  [data-slot='hero-index'] [data-part='rest']:hover {
+    color: var(--foreground);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  [data-slot='hero-index'] > li:nth-child(n + 4):not(:last-child) {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  [data-slot='hero-index'] {
+    /* The first rule meets the top of the headline's capitals. */
+    top: calc(clamp(1.5rem, 6svh, 5rem) + min(1.35vw, 2.1svh));
+    right: max(var(--gutter), calc((100cqi - 100rem) / 2 + var(--gutter)));
+    bottom: 4.25rem;
+    left: calc(68cqi + 1.5rem);
+  }
+
+  [data-slot='hero-index'] > li {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  [data-slot='hero-index'] [data-part='author'] {
+    display: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  [data-slot='hero-index'] a {
+    font-size: clamp(1.125rem, 1.45vw, 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='hero-index'] > li {
+    translate: none;
+  }
+}
+
+/* ------------------------------------------- Specimen: the generic hero */
+
+[data-slot='generic-hero'] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 1.25rem 1.25rem;
+  background: linear-gradient(135deg, #4f46e5, #9333ea 55%, #db2777);
+  color: #fff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  user-select: none;
+}
+
+[data-slot='generic-hero'] :is(i, em, u) {
+  font-style: normal;
+  text-decoration: none;
+}
+
+[data-slot='generic-hero'] [data-part='nav'] {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  font-size: 0.875rem;
+}
+
+[data-slot='generic-hero'] [data-part='nav'] b {
+  margin-right: auto;
+  font-size: 1.125rem;
+}
+
+[data-slot='generic-hero'] i {
+  border-radius: 99px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  box-shadow: 0 0 2rem rgb(167 139 250 / 0.7);
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+}
+
+[data-slot='generic-hero'] [data-part='main'] {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  text-align: center;
+}
+
+[data-slot='generic-hero'] [data-part='pill'],
+[data-slot='generic-hero'] [data-part='chips'] span {
+  display: inline-block;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+
+[data-slot='generic-hero'] [data-part='title'] {
+  margin-block: 1.25rem 1rem;
+  background: linear-gradient(90deg, #fff, #f0abfc, #67e8f9);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+[data-slot='generic-hero'] [data-part='title'] em {
+  color: #fff;
+}
+
+[data-slot='generic-hero'] [data-part='sub'] {
+  margin-inline: auto;
+  max-width: 34rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+[data-slot='generic-hero'] [data-part='actions'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+[data-slot='generic-hero'] :is([data-part='panel'], [data-part='cards'] > div) {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: 0 1.5rem 4rem rgb(76 29 149 / 0.45);
+  padding: 1.5rem;
+}
+
+[data-slot='generic-hero'] [data-part='panel-head'] {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  text-align: left;
+}
+
+[data-slot='generic-hero'] em:not([data-part='title'] em) {
+  display: grid;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #22d3ee, #e879f9);
+  font-size: 1.375rem;
+}
+
+[data-slot='generic-hero'] :is([data-part='panel-head'], [data-part='cards']) span {
+  display: block;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.875rem;
+}
+
+[data-slot='generic-hero'] [data-part='bars'] {
+  display: flex;
+  align-items: end;
+  gap: 0.625rem;
+  height: clamp(4rem, 20svh, 11rem);
+  margin-block: 1.5rem;
+}
+
+[data-slot='generic-hero'] [data-part='bars'] u {
+  flex: 1;
+  border-radius: 99px;
+  background: linear-gradient(to top, #22d3ee, #e879f9);
+}
+
+[data-slot='generic-hero'] [data-part='chips'] {
+  display: flex;
+  gap: 0.625rem;
+}
+
+[data-slot='generic-hero'] [data-part='cards'] {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  [data-slot='generic-hero'] {
+    padding: 0 2rem 4.5rem;
+  }
+
+  [data-slot='generic-hero'] [data-part='main'] {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 27%);
+    gap: 3rem;
+  }
+
+  [data-slot='generic-hero'] [data-part='cards'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  [data-slot='generic-hero'] [data-part='cards'] > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  [data-slot='generic-hero'] [data-part='cards'] em {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  [data-slot='generic-hero'] [data-part='nav'] span,
+  [data-slot='generic-hero'] [data-part='chips'] {
+    display: none;
+  }
+
+  [data-slot='generic-hero'] [data-part='bars'] {
+    height: 4.5rem;
+    margin-block: 1rem 0;
+  }
+
+  [data-slot='generic-hero'] [data-part='panel'] {
+    padding: 1rem;
+  }
+}
+
+/* ---------------------------------------------------------- Five rules */
+
+[data-slot='rules-track'] {
+  height: 520svh;
+}
+
+[data-slot='rules-stage'] {
+  position: sticky;
+  top: var(--header);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: calc(100svh - var(--header));
+}
+
+[data-slot='rules-side'] {
+  position: relative;
+  order: 2;
+  overflow: clip;
+  /* Where the current line sits, and the room its note takes before the next one. */
+  --line-top: 1.25rem;
+  --note: 8rem;
+  height: 14.5rem;
+  padding-inline: var(--gutter);
+}
+
+/* Lines are laid out once and then only slide. The offset is the same for every one of them. */
+[data-slot='rules-steps'] {
+  position: relative;
+  display: grid;
+  gap: clamp(1.25rem, 2.6svh, 2rem);
+  padding-top: var(--line-top);
+}
+
+[data-slot='rules-steps'] > li {
+  position: relative;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 calc(var(--line-top) - var(--lift, var(--line-top)) + var(--open, 0px));
+  transition:
+    translate 760ms cubic-bezier(0.3, 0, 0.1, 1),
+    opacity 420ms ease-out;
+}
+
+[data-slot='rules-steps'] > li[data-state='next'] {
+  --open: var(--note);
+}
+
+[data-slot='rules-steps'] > li[data-state='active'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The rule is the headline: it is the part a newcomer understands. Its quote mark hangs. */
+[data-slot='rule-quote'] {
+  max-width: 24ch;
+  font-size: clamp(1.4375rem, 3.2vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-indent: -0.42em;
+  text-wrap: balance;
+}
+
+[data-slot='rule-quote'][data-plain] {
+  text-indent: 0;
+}
+
+[data-slot='rule-note'] {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition: opacity 120ms ease-out;
+}
+
+[data-state='active'] > [data-slot='rule-note'] {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 320ms ease-out 260ms,
+    translate 520ms var(--home-ease) 260ms;
+}
+
+[data-slot='rule-result'] {
+  max-width: 30rem;
+  color: var(--muted-foreground);
+  font-size: clamp(0.9375rem, 1.3vw, 1.1875rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+[data-slot='rule-credit'] {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: clamp(0.9375rem, 1.3vw, 1.1875rem);
+}
+
+[data-slot='rule-credit'] a {
+  border-radius: 0.125rem;
+  color: var(--foreground);
+  font-weight: 500;
+  outline: none;
+  text-decoration-color: var(--border);
+  text-decoration-line: underline;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+[data-slot='rule-credit'] a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--redline);
+}
+
+/* The command stays put while its skill changes. No room for it beside the form on a phone. */
+[data-slot='rules-install'] {
+  display: none;
+}
+
+[data-slot='rules-panel'] {
+  position: relative;
+  overflow: clip;
+  container-type: size;
+}
+
+[data-slot='rules-layer'] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #e8ece9;
+  clip-path: inset(0 0 calc((1 - var(--sweep, 1)) * 100%) 0);
+}
+
+/* The card stays white in both themes; the table it lies on follows the page. */
+.dark [data-slot='rules-layer']:not([data-rule='none']) {
+  background: #25272c;
+}
+
+[data-slot='rules-layer'][data-rule='none'] {
+  background: linear-gradient(135deg, #4f46e5, #9333ea 55%, #db2777);
+}
+
+/* A hair past the panel, which clips it, so no purple shows where the edges land between pixels. */
+[data-slot='rules-layer']:not([data-rule='none']) {
+  inset: -1px;
+}
+
+[data-slot='rules-line'] {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--redline-field);
+  opacity: var(--line-opacity, 0);
+  transform: translateY(calc(var(--line, 0) * 100cqb - 1.5px));
+}
+
+/* The skill at work, on the line it is drawing. Square, like all markup. */
+[data-slot='rules-line'] b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--redline-field);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.3125rem 0.5rem 0.4375rem;
+}
+
+@media (min-width: 64rem) {
+  [data-slot='rules-stage'] {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  }
+
+  [data-slot='rule-quote'] {
+    max-width: 17ch;
+  }
+
+  [data-slot='rules-side'] {
+    order: 0;
+    height: auto;
+    /* Lines up with the page container, which stops at 100rem. */
+    padding: 0 2.5rem 0 max(var(--gutter), calc((100vw - 100rem) / 2 + var(--gutter)));
+    --line-top: clamp(4rem, 17svh, 13rem);
+    --note: clamp(10rem, 11.5vw, 13rem);
+  }
+
+  [data-slot='rules-steps'] {
+    /* The lines come up out of nothing and leave the same way. */
+    height: 100%;
+    align-content: start;
+    mask-image: linear-gradient(#0000 2%, #000 14%, #000 62%, #0000 86%);
+    /* Room for the hung quote marks, which the mask would cut. */
+    margin-left: -1.75rem;
+    padding-left: 1.75rem;
+  }
+
+  [data-slot='rule-note'] {
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+
+  [data-slot='rules-steps'] > li[data-state='past'] {
+    opacity: 0.16;
+  }
+
+  [data-slot='rules-steps'] > li[data-ahead='1'] {
+    opacity: 0.26;
+  }
+
+  [data-slot='rules-steps'] > li[data-ahead='2'] {
+    opacity: 0.14;
+  }
+
+  [data-slot='rules-install'] {
+    position: absolute;
+    right: 2.5rem;
+    bottom: clamp(1.5rem, 4svh, 3rem);
+    left: max(var(--gutter), calc((100vw - 100rem) / 2 + var(--gutter)));
+    display: block;
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity 260ms ease-out,
+      translate 520ms var(--home-ease);
+  }
+
+  /* The command runs on past the slab: let it leave softly. */
+  [data-slot='rules-install'] code {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), #0000);
+    padding-right: 3rem;
+  }
+
+  [data-slot='rules-install'][data-shown] {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Short phones: the form needs the height more than the caption does. */
+@media (max-width: 63.99rem) and (max-height: 43rem) {
+  [data-slot='rules-side'] {
+    --line-top: 0.875rem;
+    height: 9.5rem;
+  }
+
+  [data-slot='rule-note'] {
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  [data-slot='rules-steps'] > li:not(:first-child) [data-slot='rule-result'] {
+    display: none;
+  }
+}
+
+/* ---------------------------------------- Specimen: the booking form */
+
+[data-slot='booking'] {
+  --booking-accent: #17603f;
+  --booking-ink: #a9b0bb;
+  --booking-soft: #b4bac4;
+  --booking-edge: #e4e7ec;
+  --slot-gap: 0.375em;
+  position: relative;
+  display: flex;
+  width: min(25em, calc(100cqi - 2rem));
+  min-height: 34em;
+  flex-direction: column;
+  /* Pinned to the top, so what a rule doesn't touch doesn't move when it lands. */
+  justify-content: flex-start;
+  font-size: clamp(0.6875rem, min(3.5cqi, 2.4cqb), 1.625rem);
+}
+
+@media (min-width: 48rem) {
+  [data-slot='booking'] {
+    min-height: 29em;
+  }
+}
+
+[data-slot='booking'] button {
+  font: inherit;
+  outline: none;
+}
+
+[data-slot='booking'] [data-part='slots'] button {
+  position: relative;
+  border: 1px solid var(--booking-edge);
+  border-radius: 0.5em;
+}
+
+[data-slot='booking'] [data-part='highlight'] {
+  display: none;
+}
+
+/* Straight out of the agent: glass card in a card, everything centered, everything the same size. */
+[data-slot='booking'][data-rules=''] {
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 2em;
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: 0 2em 5em rgb(76 29 149 / 0.5);
+  gap: 1.25em;
+  padding: 1.5em;
+}
+
+[data-slot='booking'][data-rules=''] [data-part='badge'] {
+  align-self: center;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.2);
+  color: #fff;
+  font-size: 0.8125em;
+  padding: 0.5em 1em;
+}
+
+[data-slot='booking'][data-rules=''] [data-part='body'] {
+  border-radius: 1.5em;
+  background: #fff;
+  box-shadow: 0 1em 3em rgb(76 29 149 / 0.35);
+  padding: 2em 1.5em;
+}
+
+[data-slot='booking'][data-rules=''] [data-part='title'] {
+  background: linear-gradient(90deg, #6366f1, #d946ef);
+  background-clip: text;
+  color: transparent;
+}
+
+[data-slot='booking'][data-rules=''] [data-part='emoji'] {
+  color: #000;
+}
+
+[data-slot='booking'][data-rules=''] [data-part='submit'] {
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6366f1, #d946ef);
+  box-shadow: 0 0.75em 2em rgb(217 70 239 / 0.5);
+}
+
+[data-slot='booking'][data-rules=''] [aria-pressed='true'] {
+  border-color: #c084fc;
+  color: #c084fc;
+}
+
+/* The shared skeleton before typography gets to it. */
+[data-slot='booking'] [data-part='body'] {
+  color: var(--booking-ink);
+  text-align: center;
+}
+
+[data-slot='booking']:not([data-rules~='type']) {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-slot='booking'] [data-part='title'] {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+[data-slot='booking'] :is([data-part='meta'], [data-part='note']) {
+  color: var(--booking-soft);
+  font-size: 0.875em;
+}
+
+[data-slot='booking'] [data-part='label'] {
+  display: block;
+  font-size: 0.6875em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-slot='booking'] [data-part='head'] {
+  position: relative;
+}
+
+[data-slot='booking'] :is([data-part='guests'], [data-part='times'], [data-part='foot']) {
+  position: relative;
+  margin-top: 0.75em;
+}
+
+[data-slot='booking'] [data-part='stepper'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+[data-slot='booking'] [data-part='stepper'] button {
+  width: 1.75em;
+  height: 1.75em;
+  border: 1px solid var(--booking-edge);
+  border-radius: 0.5em;
+}
+
+[data-slot='booking'] [data-part='slots'] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--slot-gap);
+  margin-top: 0.375em;
+}
+
+[data-slot='booking'] [data-part='slots'] button {
+  font-size: 0.8125em;
+  padding: 0.375em 0.75em;
+}
+
+[data-slot='booking'] [data-part='submit'] {
+  position: relative;
+  background: var(--booking-accent);
+  color: #fff;
+  font-size: 0.9375em;
+  font-weight: 600;
+  padding: 0.75em 1.75em;
+}
+
+[data-slot='booking'] [data-part='note'] {
+  margin-top: 0.75em;
+}
+
+/* 1. hallmark */
+[data-slot='booking'][data-rules~='clean'] {
+  border-radius: 1.25em;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(28 48 40 / 0.06),
+    0 2em 4em -2em rgb(28 48 40 / 0.28);
+  padding: 2em;
+}
+
+[data-slot='booking'][data-rules~='clean'] :is([data-part='badge'], [data-part='emoji']) {
+  display: none;
+}
+
+[data-slot='booking'][data-rules~='clean'] [data-part='title'] {
+  color: #16211c;
+}
+
+[data-slot='booking'][data-rules~='clean'] [data-part='submit'] {
+  border-radius: 0.75em;
+}
+
+[data-slot='booking'][data-rules~='clean'] [aria-pressed='true'] {
+  border-color: var(--booking-accent);
+  color: var(--booking-accent);
+}
+
+/* 2. typeset */
+[data-slot='booking'][data-rules~='type'] {
+  font-family: var(--font-sans);
+}
+
+[data-slot='booking'][data-rules~='type'] [data-part='body'] {
+  text-align: start;
+}
+
+[data-slot='booking'][data-rules~='type'] [data-part='title'] {
+  margin-inline: 0;
+  font-size: 2.375em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+[data-slot='booking'][data-rules~='type'] :is([data-part='meta'], [data-part='label']) {
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[data-slot='booking'][data-rules~='type'] [data-part='slots'] {
+  justify-content: flex-start;
+}
+
+[data-slot='booking'][data-rules~='type'] :is([data-part='slots'] button, output) {
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. better-layout */
+[data-slot='booking'][data-rules~='layout'] {
+  --slot-gap: 0.5em;
+}
+
+[data-slot='booking'][data-rules~='layout'] [data-part='meta'] {
+  margin-top: 0.5em;
+}
+
+[data-slot='booking'][data-rules~='layout']
+  :is([data-part='guests'], [data-part='times'], [data-part='foot']) {
+  margin-top: 1.875em;
+}
+
+[data-slot='booking'][data-rules~='layout'] [data-part='guests'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[data-slot='booking'][data-rules~='layout'] [data-part='slots'] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.625em;
+}
+
+[data-slot='booking'][data-rules~='layout'] [data-part='submit'] {
+  width: 100%;
+  font-size: 1.0625em;
+}
+
+/* 4. accessibility-engineering */
+[data-slot='booking'][data-rules~='access'] {
+  --booking-ink: #16211c;
+  --booking-soft: #4a5560;
+  --booking-edge: #87918c;
+}
+
+[data-slot='booking'][data-rules~='access'] [data-part='slots'] button,
+[data-slot='booking'][data-rules~='access'] [data-part='submit'] {
+  min-height: 44px;
+}
+
+[data-slot='booking'][data-rules~='access'] [data-part='stepper'] button {
+  width: 44px;
+  height: 44px;
+}
+
+[data-slot='booking'][data-rules~='access'] [data-part='label'] {
+  font-weight: 500;
+}
+
+[data-slot='booking'][data-rules~='access'] [aria-pressed='true'] {
+  background: var(--booking-accent);
+  color: #fff;
+}
+
+[data-slot='booking'] button:focus-visible {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--booking-accent);
+}
+
+/* 5. emil-design-eng */
+[data-slot='booking'][data-rules~='motion'] [data-part='highlight'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: calc((100% - 2 * var(--slot-gap)) / 3);
+  height: calc((100% - var(--slot-gap)) / 2);
+  border-radius: 0.5em;
+  background: var(--booking-accent);
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-slot='booking'][data-rules~='motion'] [aria-pressed='true'] {
+  border-color: transparent;
+  background: transparent;
+}
+
+[data-slot='booking'][data-rules~='motion'] button {
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 160ms ease-out;
+}
+
+[data-slot='booking'][data-rules~='motion'] button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='booking'][data-rules~='motion'] :is(button, [data-part='highlight']) {
+    transition: none;
+  }
+
+  [data-slot='booking'][data-rules~='motion'] button:active {
+    transform: none;
+  }
+}
+
+/*
+ * The markup on the form: a red outline on what the newest rule changed, with a badge naming it.
+ * Spacing is filled in instead, the way a design tool shows a gap.
+ */
+[data-slot='booking'] [data-part='mark'] {
+  position: absolute;
+  z-index: 1;
+  inset: -0.25em -0.35em;
+  display: none;
+  border: 1.5px solid var(--redline-field);
+  color: #fff;
+  font: 500 0.8125rem / 1 var(--font-sans);
+  letter-spacing: normal;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+[data-slot='booking'] [data-part='mark'] b {
+  position: absolute;
+  top: -1.5px;
+  left: 100%;
+  background: var(--redline-field);
+  font-weight: 500;
+  padding: 0.3125rem 0.4375rem;
+}
+
+[data-slot='booking'][data-latest='clean'] [data-for='clean'],
+[data-slot='booking'][data-latest='type'] [data-for='type'],
+[data-slot='booking'][data-latest='layout'] [data-for='layout'],
+[data-slot='booking'][data-latest='access'] [data-for='access'],
+[data-slot='booking'][data-latest='motion']:not([data-touched]) [data-for='motion'] {
+  display: block;
+}
+
+/* The gap above the button and the right of the label row are both free: badges go there. */
+[data-slot='booking'] [data-part='submit'] [data-part='mark'] {
+  inset: -0.3125rem;
+}
+
+[data-slot='booking'] [data-part='submit'] [data-for='motion'] b {
+  top: auto;
+  right: -1.5px;
+  bottom: 100%;
+  left: auto;
+}
+
+[data-slot='booking'] [data-part='meta'] > span {
+  position: relative;
+}
+
+[data-slot='booking'] [data-for='layout'] {
+  inset: 100% 0 auto;
+  border: 0;
+  background: color-mix(in oklab, var(--redline-field) 28%, transparent);
+}
+
+[data-slot='booking'] [data-part='head'] > [data-for='layout'] {
+  height: 2.34375em;
+  font-size: 0.8em;
+}
+
+[data-slot='booking'] [data-part='label'] {
+  position: relative;
+}
+
+[data-slot='booking'] [data-part='label'] > [data-for='layout'] {
+  height: 0.78125em;
+  font-size: 0.8em;
+}
+
+[data-slot='booking'] [data-for='layout'] b {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+[data-slot='booking'] [data-part='label'] > [data-for='layout'] b {
+  right: 0;
+  left: auto;
+  translate: 0 -50%;
+}
+
+/* On phones there is no room beside the name, so its badge sits above and clears the date. */
+@media (max-width: 47.99rem) {
+  [data-slot='booking'] [data-for='type'] {
+    inset-block: 0;
+  }
+
+  [data-slot='booking'] [data-for='type'] b {
+    top: auto;
+    bottom: 100%;
+    left: -1.5px;
+  }
+}
+
+/* One time slot, measured. */
+[data-slot='booking'] [data-part='slots'] > [data-for='access'] {
+  inset: 0 0 auto auto;
+  width: calc((100% - 2 * var(--slot-gap)) / 3);
+  height: calc((100% - var(--slot-gap)) / 2);
+  /* The gap is in em of the slots, so the outline has to be too. */
+  font-size: 1em;
+}
+
+[data-slot='booking'] [data-part='slots'] > [data-for='access'] b {
+  font-size: 0.8125rem;
+  top: auto;
+  right: -1.5px;
+  bottom: 100%;
+  left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='rules-steps'] > li,
+  [data-slot='rule-note'],
+  [data-state='active'] > [data-slot='rule-note'],
+  [data-slot='rules-install'] {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------- Close */
+
+/*
+ * The question, in ink on paper with the same thing in white on red on top. Pinned, the red starts
+ * as the line and opens through the words. Unpinned, only the red one is drawn.
+ */
+[data-slot='close-stage'] {
+  display: grid;
+  min-height: calc(100svh - var(--header));
+}
+
+[data-slot='close-layer'][data-tone='paper'] {
+  --close-ink: var(--foreground);
+  --close-ground: var(--background);
+  --close-hint: var(--muted-foreground);
+  display: none;
+}
+
+[data-slot='close-layer'][data-tone='field'] {
+  --close-ink: #fff;
+  --close-ground: var(--redline-field);
+  --close-hint: #ffd9e4;
+}
+
+[data-slot='close-layer'] {
+  background: var(--close-ground);
+  color: var(--close-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 45rem),
+  (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 36rem) {
+  @supports (animation-timeline: view()) {
+    [data-slot='home-close'] {
+      height: 190svh;
+      view-timeline: --close block;
+    }
+
+    [data-slot='close-stage'] {
+      position: sticky;
+      top: var(--header);
+      height: calc(100svh - var(--header));
+      min-height: 0;
+    }
+
+    [data-slot='close-layer'] {
+      grid-area: 1 / 1;
+      min-height: 0;
+    }
+
+    [data-slot='close-layer'][data-tone='paper'] {
+      display: block;
+    }
+
+    [data-slot='close-layer'][data-tone='field'] {
+      animation: home-close-open linear both;
+      animation-range: contain 4% contain 78%;
+      animation-timeline: --close;
+    }
+  }
+}
+
+@keyframes home-close-open {
+  from {
+    clip-path: inset(0 calc(32% - 1.5px) 0 calc(68% - 1.5px));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The header joins the red once it is open (closing.tsx sets the attribute). */
+[data-slot='site-header'] {
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+[data-home-field] [data-slot='site-header'] {
+  --background: var(--redline-field);
+  --foreground: #fff;
+  --muted-foreground: #fff;
+  --border: rgb(255 255 255 / 0.35);
+  --card: transparent;
+  --muted: rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+
+[data-slot='close-ask'] {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 3px solid var(--close-ink);
+}
+
+[data-slot='close-ask'] input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  caret-color: var(--close-ink);
+  font-size: clamp(1.25rem, 3.4vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  outline: none;
+  padding-block: 0.4em;
+}
+
+[data-slot='close-ask'] input::placeholder {
+  color: var(--close-hint);
+  opacity: 1;
+}
+
+/* Below large-text size the tint falls short of 4.5:1, so it goes to full white. */
+@media (max-width: 47.99rem) {
+  [data-slot='close-layer'][data-tone='field'] {
+    --close-hint: #fff;
+  }
+}
+
+[data-slot='close-ask']:focus-within {
+  box-shadow: 0 3px 0 var(--close-ink);
+}
+
+/* No room for both on one line: the field keeps the rule and the button goes under it. */
+@media (max-width: 47.99rem) {
+  [data-slot='close-ask'] {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 0;
+  }
+
+  [data-slot='close-ask'] input {
+    border-bottom: 3px solid var(--close-ink);
+  }
+
+  [data-slot='close-ask']:focus-within {
+    box-shadow: none;
+  }
+
+  [data-slot='close-ask'] input:focus {
+    box-shadow: 0 3px 0 var(--close-ink);
+  }
+}
+
+[data-tone='field'] ::selection {
+  background: #fff;
+  color: var(--redline-field);
+}
+
+[data-slot='close-link'] {
+  text-decoration-color: color-mix(in oklab, var(--close-ink) 45%, transparent);
+  text-decoration-line: underline;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+[data-slot='close-link']:is(:hover, :focus-visible) {
+  text-decoration-color: var(--close-ink);
+}
+
+[data-slot='home-close'] :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+[data-slot='close-submit'] {
+  background: var(--close-ink);
+  color: var(--close-ground);
+  transition: scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-slot='close-submit']:active {
+  scale: 0.97;
+}
+
+[data-tone='field'] [data-slot='close-submit'] {
+  color: #1c2030;
+}

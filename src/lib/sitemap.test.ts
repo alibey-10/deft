@@ -42,6 +42,7 @@ describe('buildSitemapXml', () => {
   it('lists static, topic, author, skill and skill file pages with absolute URLs', () => {
     expect(locs).toEqual([
       'https://usedeft.dev/',
+      'https://usedeft.dev/skills',
       'https://usedeft.dev/topics',
       'https://usedeft.dev/authors',
       'https://usedeft.dev/ask',
@@ -57,6 +58,7 @@ describe('buildSitemapXml', () => {
 
   it('dates listing pages by their newest skill', () => {
     expect(xml).toContain('<loc>https://usedeft.dev/</loc><lastmod>2026-05-09</lastmod>')
+    expect(xml).toContain('<loc>https://usedeft.dev/skills</loc><lastmod>2026-05-09</lastmod>')
     expect(xml).toContain(
       '<loc>https://usedeft.dev/topics/accessibility</loc><lastmod>2026-01-02</lastmod>',
     )

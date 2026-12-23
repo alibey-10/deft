@@ -1,0 +1,562 @@
+/* -------------------------------------------------------------- Topics */
+
+[data-slot='home-topics'] {
+  overflow: clip;
+  padding-block: clamp(6rem, 18svh, 12rem);
+}
+
+[data-slot='topic-wall'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.14em 0.5em;
+  font-size: clamp(2.5rem, 11.6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+@media (min-width: 48rem) {
+  [data-slot='topic-wall'] {
+    font-size: clamp(3.5rem, 7.6vw, 7.75rem);
+  }
+}
+
+[data-slot='topic-wall'] a {
+  display: inline-block;
+  outline: none;
+  transition: opacity 220ms ease-out;
+}
+
+[data-slot='topic-wall'][data-pointing] a:not([data-current]) {
+  opacity: 0.24;
+}
+
+[data-slot='topic-foot'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+  margin-top: clamp(2.5rem, 7svh, 4.5rem);
+}
+
+/* One line on what the word above covers. Two lines of room, so nothing under it moves. */
+[data-slot='topic-foot'] p {
+  min-height: 2.9em;
+  max-width: 34rem;
+  flex: 1 1 18rem;
+  animation: topic-note 320ms ease-out;
+  color: var(--muted-foreground);
+  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@keyframes topic-note {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------- Words that do what they say */
+
+[data-slot='topic-word'] {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-slot='topic-word'] [data-part='letters'] {
+  display: inline-block;
+}
+
+[data-slot='topic-word'] i {
+  position: relative;
+  display: inline-block;
+  font-style: normal;
+}
+
+[data-slot='topic-word'] [data-part='props'] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-slot='topic-word'] [data-part='badge'] {
+  position: absolute;
+  bottom: calc(100% - 0.16em);
+  left: 0;
+  background: var(--redline-field);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1;
+  opacity: 0;
+  padding: 0.3125rem 0.4375rem;
+}
+
+/* Reached with the keyboard: the sidebar's selection frame, at this size. Also what a topic with
+   no act of its own does. */
+[data-slot='topic-word']::before {
+  content: '';
+  position: absolute;
+  inset: -0.02em -0.14em -0.06em;
+  border: 2px solid var(--redline);
+  background:
+    linear-gradient(var(--redline) 0 0) 0 0,
+    linear-gradient(var(--redline) 0 0) 100% 0,
+    linear-gradient(var(--redline) 0 0) 0 100%,
+    linear-gradient(var(--redline) 0 0) 100% 100%;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-size: 9px 9px;
+  opacity: 0;
+  pointer-events: none;
+  scale: 1.03;
+  transition:
+    opacity 120ms ease-out,
+    scale 260ms var(--home-ease);
+}
+
+:focus-visible > [data-slot='topic-word']::before,
+[data-slot='topic-word'][data-act='frame'][data-on]::before {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Motion: a wave runs through it, with the weight of a spring. */
+  [data-act='motion'][data-on] i {
+    animation: act-motion 1500ms calc(var(--i) * 70ms) linear;
+  }
+
+  /* Visual: comes into focus. */
+  [data-act='visual'][data-on] i {
+    animation: act-visual 1100ms calc(var(--i) * 60ms) cubic-bezier(0.3, 0, 0.1, 1) backwards;
+  }
+
+  /* Performance: is there before you have finished pointing at it. */
+  [data-act='performance'][data-on] i {
+    animation: act-performance 420ms calc((var(--n) - var(--i)) * 14ms)
+      cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+  }
+
+  /* Craft: one letter is off. Not for long. */
+  [data-act='craft'][data-on] i:nth-child(3) {
+    animation: act-craft 1500ms linear;
+  }
+
+  [data-act='craft'][data-on] [data-part='guide'] {
+    animation: act-guide 1900ms var(--home-ease) both;
+  }
+
+  /* Typography: the lines its letters stand on. */
+  [data-act='typography'][data-on] [data-part='guide'] {
+    animation: act-measure 600ms var(--home-ease) both;
+  }
+
+  /* Color: a ramp mixed from the one red this page has. */
+  [data-act='color'][data-on] i {
+    animation: act-color 1900ms calc(var(--i) * 90ms) ease-in-out;
+  }
+
+  /* Systems: the same box, over and over. */
+  [data-act='systems'][data-on] i::after {
+    animation: act-systems 1900ms calc(var(--i) * 70ms) var(--home-ease) both;
+  }
+
+  /* React: the developer tools' "highlight updates". */
+  [data-act='react'][data-on] i::after {
+    animation: act-react 620ms calc(mod(var(--i) * 3, 5) * 130ms) ease-out 2 both;
+  }
+
+  /* Interaction: someone presses it, and it gives. */
+  [data-act='interaction'][data-on] [data-part='letters'] {
+    animation: act-press 1900ms linear;
+  }
+
+  [data-act='interaction'][data-on] [data-part='cursor'] {
+    animation: act-cursor 1900ms linear both;
+  }
+
+  /* Three.js: turns out to have sides. */
+  [data-act='threejs'][data-on] [data-part='letters'] {
+    animation: act-turn 2300ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  /* Accessibility: from the gray that agents like to one that people can read. */
+  [data-act='accessibility'][data-on] [data-part='letters'] {
+    animation: act-contrast 2300ms ease-in-out;
+  }
+
+  [data-act='accessibility'][data-on] [data-when='before'] {
+    animation: act-before 2300ms linear;
+  }
+
+  [data-act='accessibility'][data-on] [data-when='after'] {
+    animation: act-after 2300ms linear forwards;
+  }
+
+  /* Taste: the red line takes the gradient off. */
+  [data-act='taste'][data-on] :is([data-part='letters'], [data-part='generic']) {
+    animation: act-taste 1900ms cubic-bezier(0.66, 0, 0.12, 1) both;
+  }
+
+  [data-act='taste'][data-on] [data-part='line'] {
+    animation: act-line 1900ms cubic-bezier(0.66, 0, 0.12, 1) both;
+  }
+}
+
+@keyframes act-motion {
+  0% {
+    translate: 0 0;
+  }
+  18% {
+    translate: 0 -0.24em;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  38% {
+    translate: 0 0.09em;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  56% {
+    translate: 0 -0.035em;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  72%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes act-visual {
+  from {
+    filter: blur(0.13em);
+    opacity: 0.35;
+  }
+}
+
+@keyframes act-performance {
+  from {
+    filter: blur(0.05em);
+    opacity: 0;
+    transform: translateX(-0.45em) skewX(-24deg);
+  }
+}
+
+@keyframes act-craft {
+  0%,
+  52% {
+    transform: translateY(0.075em) rotate(9deg);
+    animation-timing-function: cubic-bezier(0.34, 1.7, 0.5, 1);
+  }
+  74%,
+  100% {
+    transform: none;
+  }
+}
+
+/* The baseline: drawn, held, taken away. */
+@keyframes act-guide {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  26%,
+  82% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes act-measure {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes act-color {
+  35%,
+  65% {
+    color: color-mix(
+      in oklab,
+      var(--redline) calc(100% - 78% * var(--i) / var(--n)),
+      var(--background)
+    );
+  }
+}
+
+@keyframes act-systems {
+  0% {
+    opacity: 0;
+    scale: 1.25;
+  }
+  22%,
+  72% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes act-react {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes act-press {
+  0%,
+  42% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  52% {
+    scale: 0.95;
+    animation-timing-function: cubic-bezier(0.34, 1.6, 0.5, 1);
+  }
+  72%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes act-cursor {
+  0% {
+    opacity: 0;
+    translate: 1.1em 0.7em;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  36%,
+  42% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  50% {
+    scale: 0.86;
+  }
+  60%,
+  78% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0.2em 0.2em;
+  }
+}
+
+@keyframes act-turn {
+  0%,
+  100% {
+    text-shadow: none;
+    transform: perspective(6em) rotateY(0deg);
+  }
+  28%,
+  34% {
+    text-shadow:
+      0.012em 0 var(--side),
+      0.024em 0 var(--side),
+      0.036em 0 var(--side),
+      0.048em 0 var(--side),
+      0.06em 0 var(--side),
+      0.072em 0 var(--side);
+    transform: perspective(6em) rotateY(-34deg);
+  }
+  68%,
+  74% {
+    text-shadow:
+      -0.012em 0 var(--side),
+      -0.024em 0 var(--side),
+      -0.036em 0 var(--side),
+      -0.048em 0 var(--side),
+      -0.06em 0 var(--side),
+      -0.072em 0 var(--side);
+    transform: perspective(6em) rotateY(34deg);
+  }
+}
+
+@keyframes act-contrast {
+  0%,
+  42% {
+    opacity: 0.3;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes act-before {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  10%,
+  46% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes act-after {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* `--act` is how much of the word the red line has already gone over. */
+@property --act {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 100;
+}
+
+@keyframes act-taste {
+  0%,
+  34% {
+    --act: 0;
+  }
+  90%,
+  100% {
+    --act: 100;
+  }
+}
+
+@keyframes act-line {
+  0%,
+  34% {
+    --act: 0;
+    opacity: 1;
+  }
+  90% {
+    --act: 100;
+    opacity: 1;
+  }
+  100% {
+    --act: 100;
+    opacity: 0;
+  }
+}
+
+/* The pieces the acts use. All of them are invisible unless their word is on. */
+
+[data-slot='topic-word'] [data-part='guide'] {
+  position: absolute;
+  right: -0.35em;
+  left: -0.35em;
+  height: 1.5px;
+  background: var(--redline);
+  clip-path: inset(0 100% 0 0);
+}
+
+[data-act='craft'] [data-part='guide'] {
+  top: 0.862em;
+}
+
+[data-act='typography'][data-on] [data-part='guide'] {
+  clip-path: none;
+}
+
+/* Hanken Grotesk's own metrics, from the top of a 1.04 line. */
+[data-act='typography'] [data-at='cap'] {
+  top: 0.165em;
+}
+
+[data-act='typography'] [data-at='x'] {
+  top: 0.369em;
+}
+
+[data-act='typography'] [data-at='base'] {
+  top: 0.862em;
+}
+
+[data-act='typography'] [data-at='descender'] {
+  top: 1.066em;
+}
+
+[data-slot='topic-word'] i::after {
+  content: '';
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-act='systems'] i::after {
+  inset: 0.06em 0 0.02em 0.01em;
+  border: 1.5px solid var(--redline);
+}
+
+[data-act='react'] i::after {
+  inset: 0.1em 0 0.08em;
+  background: color-mix(in oklab, var(--redline) 16%, transparent);
+  box-shadow: 0 0 0 1.5px var(--redline);
+}
+
+[data-slot='topic-word'] [data-part='cursor'] {
+  position: absolute;
+  right: 0.5em;
+  bottom: -0.16em;
+  width: 0.48em;
+  height: 0.48em;
+  fill: var(--redline-field);
+  opacity: 0;
+  stroke: var(--background);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transform-origin: 15% 10%;
+}
+
+[data-act='threejs'] {
+  --side: color-mix(in oklab, var(--foreground) 42%, var(--background));
+}
+
+/* A specimen: someone else's word, in their colors. It never shows without its red line. */
+[data-slot='topic-word'] [data-part='generic'] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  background: linear-gradient(90deg, #4f46e5, #9333ea 45%, #db2777);
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  clip-path: inset(-0.2em -0.2em -0.2em calc(var(--act) * 1%));
+  visibility: hidden;
+}
+
+[data-act='taste'][data-on] [data-part='generic'] {
+  visibility: visible;
+}
+
+[data-act='taste'] [data-part='letters'] {
+  clip-path: inset(-0.2em calc((100 - var(--act)) * 1% - 0.1em) -0.2em -0.2em);
+}
+
+[data-act='taste'] [data-part='line'] {
+  position: absolute;
+  inset-block: -0.04em -0.08em;
+  left: calc(var(--act) * 1%);
+  width: 3px;
+  background: var(--redline-field);
+  opacity: 0;
+}

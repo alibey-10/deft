@@ -1,9 +1,9 @@
 import type { Directory } from '#/lib/directory.ts'
 
 /** Public pages that don't depend on directory data. Admin, API and MCP routes stay out. */
-const STATIC_PATHS = ['/', '/topics', '/authors', '/ask', '/docs/mcp']
+const STATIC_PATHS = ['/', '/skills', '/topics', '/authors', '/ask', '/docs/mcp']
 /** Static pages that list skills, so they change whenever one is added. */
-const LISTING_PATHS = new Set(['/', '/topics', '/authors'])
+const LISTING_PATHS = new Set(['/', '/skills', '/topics', '/authors'])
 
 const escapeXml = (s: string) =>
   s.replace(

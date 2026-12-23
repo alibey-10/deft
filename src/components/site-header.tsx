@@ -1,106 +1,239 @@
+import { useEffect, useRef, useState } from 'react'
 import { cn } from 'cn'
-import { Link } from '@tanstack/react-router'
+import { Link, useLocation, useMatch } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { GithubIcon, NewTwitterIcon } from '@hugeicons/core-free-icons'
+import { Cancel01Icon, GithubIcon, Menu01Icon, NewTwitterIcon } from '@hugeicons/core-free-icons'
 
 import { CommandPalette } from '#/components/command-palette.tsx'
 import { NavigationProgress } from '#/components/navigation-progress.tsx'
 import { SubmitSkillDialog } from '#/components/submit-skill-dialog.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+} from '#/components/ui/drawer.tsx'
 import { ThemeToggle } from '#/components/ui/theme-toggle.tsx'
 import { useTheme } from '#/hooks/use-theme.ts'
 
 const nav = [
-  { to: '/', label: 'Skills' },
+  { to: '/skills', label: 'Skills' },
   { to: '/topics', label: 'Topics' },
   { to: '/authors', label: 'Authors' },
 ] as const
 
+const iconLinks = [
+  { href: 'https://github.com/alibey-10/deft', label: 'Deft on GitHub', icon: GithubIcon },
+  { href: 'https://x.com/alibey_10', label: 'Ali on X', icon: NewTwitterIcon },
+] as const
+
 export function SiteHeader() {
-  const { theme, toggleTheme } = useTheme()
-  const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+  const [submitting, setSubmitting] = useState(false)
+  // The homepage has no sidebar, so its sections sit beside the logo.
+  const isHome = useMatch({ from: '/', shouldThrow: false }) !== undefined
+  // Lines up with whatever is under it: the homepage's sections or the directory's columns.
+  const row = cn(
+    'mx-auto flex h-14 items-center justify-between gap-4',
+    isHome ? 'max-w-[100rem] px-(--gutter)' : 'max-w-page px-4 lg:px-6',
+  )
 
   return (
     <header data-slot="site-header" className="sticky top-0 z-20 border-b bg-background">
-      <div className="mx-auto flex h-14 max-w-page items-center justify-between gap-4 px-4 lg:px-6">
-        <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
-          <DeftLogo />
-        </Link>
+      <div className={row}>
+        <div className="flex items-center gap-7">
+          <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
+            <DeftLogo className="h-[1.125rem] w-auto" />
+          </Link>
+          {isHome && (
+            <nav aria-label="Sections" className="hidden items-center gap-1 text-sm lg:flex">
+              {nav.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </div>
         {/* Three groups: find, contribute, then the quiet utilities. */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="hidden items-center gap-2 lg:flex">
           <CommandPalette />
           <Divider />
-          <Link
-            to="/docs/mcp"
-            className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'max-sm:hidden' })}
-          >
+          <Link to="/docs/mcp" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             MCP
           </Link>
-          <SubmitSkillDialog />
+          <SubmitSkillDialog open={submitting} onOpenChange={setSubmitting} />
           <Link to="/ask" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             Ask AI
           </Link>
           <Divider />
-          <a
-            href="https://github.com/alibey-10/deft"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Deft on GitHub"
-            title="Deft on GitHub"
-            className={buttonVariants({ variant: 'ghost', size: 'icon' })}
-          >
-            <HugeiconsIcon icon={GithubIcon} aria-hidden />
-          </a>
-          <a
-            href="https://x.com/alibey_10"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Ali on X"
-            title="Ali on X"
-            className={buttonVariants({ variant: 'ghost', size: 'icon' })}
-          >
-            <HugeiconsIcon icon={NewTwitterIcon} aria-hidden />
-          </a>
-          <ThemeToggle
-            aria-label={themeLabel}
-            title={themeLabel}
-            onClick={toggleTheme}
-            className={buttonVariants({ variant: 'ghost', size: 'icon' })}
-          />
+          <IconLinks />
         </div>
+        <MobileMenu
+          margin={isHome ? 'px-(--gutter)' : 'px-4'}
+          onSubmitSkill={() => setSubmitting(true)}
+        />
       </div>
-      {/* Below `lg` the sidebar is hidden, so the sections get a row of their own. */}
-      <nav className="mx-auto flex h-10 max-w-page items-center gap-1 border-t px-2 text-sm lg:hidden">
-        {nav.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            activeOptions={{ exact: item.to === '/' }}
-            className="rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground data-[status=active]:font-medium data-[status=active]:text-foreground"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
       <NavigationProgress />
     </header>
   )
 }
 
+/**
+ * The header's links, behind one button, where the sidebar and the header's own links don't
+ * fit (below `lg`): a drawer from the bottom of the screen, near the thumb.
+ */
+function MobileMenu({
+  margin,
+  onSubmitSkill,
+}: {
+  /** The header's own side margin, so the links line up with the page. */
+  margin: string
+  onSubmitSkill: () => void
+}) {
+  const [open, setOpen] = useState(false)
+  // A dialog picked in the menu opens once the menu has gone, so the two never hold focus at once.
+  const next = useRef<() => void>(undefined)
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const close = () => setOpen(false)
+
+  // Also covers the browser's back button.
+  useEffect(() => setOpen(false), [pathname])
+
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 64rem)')
+    const onChange = () => wide.matches && setOpen(false)
+    wide.addEventListener('change', onChange)
+    return () => wide.removeEventListener('change', onChange)
+  }, [])
+
+  const closeThen = (action: () => void) => {
+    next.current = action
+    close()
+  }
+
+  const item = cn(
+    buttonVariants({ variant: 'ghost' }),
+    '-mx-2 h-12 justify-start px-2 text-lg font-normal data-[status=active]:font-medium',
+  )
+
+  return (
+    <Drawer
+      open={open}
+      onOpenChange={setOpen}
+      onOpenChangeComplete={(isOpen) => {
+        if (isOpen) return
+        next.current?.()
+        next.current = undefined
+      }}
+    >
+      <DrawerTrigger
+        aria-label="Open menu"
+        className={cn(buttonVariants({ variant: 'ghost' }), '-mr-3 size-11 lg:hidden')}
+      >
+        <HugeiconsIcon icon={Menu01Icon} aria-hidden className="size-5" />
+      </DrawerTrigger>
+      <DrawerContent>
+        <div
+          className={cn(
+            'relative flex flex-col gap-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
+            margin,
+          )}
+        >
+          <div className="flex flex-col gap-4">
+            <DrawerTitle className="sr-only">Menu</DrawerTitle>
+            <DrawerClose
+              aria-label="Close menu"
+              className={cn(
+                buttonVariants({ variant: 'ghost' }),
+                'absolute top-1.5 right-1 z-1 size-11',
+              )}
+            >
+              <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-5" />
+            </DrawerClose>
+            <nav aria-label="Sections" className="flex flex-col">
+              {nav.map((section) => (
+                <Link
+                  key={section.to}
+                  to={section.to}
+                  onClick={close}
+                  activeOptions={{ exact: section.to === '/skills' }}
+                  className={cn(item, 'h-14 text-[2rem] font-medium tracking-[-0.035em]')}
+                >
+                  {section.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex flex-col border-t pt-4">
+              <Link to="/ask" onClick={close} className={item}>
+                Ask AI
+              </Link>
+              <Link to="/docs/mcp" onClick={close} className={item}>
+                MCP
+              </Link>
+              <button type="button" onClick={() => closeThen(onSubmitSkill)} className={item}>
+                Submit a skill
+              </button>
+            </div>
+          </div>
+          <div className="-mx-3 flex items-center">
+            <IconLinks className="size-11 [&_svg]:size-5" />
+          </div>
+        </div>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+/** GitHub, X and the theme. */
+function IconLinks({ className }: { className?: string }) {
+  const { theme, toggleTheme } = useTheme()
+  const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+  const button = cn(buttonVariants({ variant: 'ghost', size: 'icon' }), className)
+  return (
+    <>
+      {iconLinks.map(({ href, label, icon }) => (
+        <a
+          key={href}
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={label}
+          title={label}
+          className={button}
+        >
+          <HugeiconsIcon icon={icon} aria-hidden />
+        </a>
+      ))}
+      <ThemeToggle
+        aria-label={themeLabel}
+        title={themeLabel}
+        onClick={toggleTheme}
+        className={button}
+      />
+    </>
+  )
+}
+
 function Divider() {
-  return <span aria-hidden className="mx-1 h-4 w-px bg-border max-sm:hidden" />
+  return <span aria-hidden className="mx-1 h-4 w-px bg-border" />
 }
 
 /**
  * The wordmark, drawn rather than typeset: one stroke weight, and a single crossbar shared by
  * the f and the t. `public/logo.svg` is the same drawing as a standalone file.
  */
-function DeftLogo() {
+export function DeftLogo({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 2 48.5 20"
       aria-hidden
-      className="h-[1.125rem] w-auto"
+      className={className}
       fill="none"
       stroke="currentColor"
       strokeWidth={2.4}

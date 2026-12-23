@@ -1,0 +1,221 @@
+/* ---------------------------------------------------------------- File */
+
+/*
+ * One sentence, then the camera pulls back (components/home/skill-file.tsx). The desk is a shade
+ * darker than the sheets, which are the page's own paper: up close you can't tell you are on one.
+ */
+[data-slot='home-file'] {
+  height: 330svh;
+}
+
+[data-slot='file-stage'] {
+  --sheet-gap: clamp(0.625rem, 1.1vw, 1rem);
+  --sheet-width: clamp(10rem, 18.8vw, 24rem);
+  --stage-height: calc(100svh - var(--header));
+  position: sticky;
+  top: var(--header);
+  display: flex;
+  overflow: clip;
+  height: var(--stage-height);
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: max(var(--gutter), calc((100vw - 100rem) / 2 + var(--gutter)));
+}
+
+[data-slot='file-stage'] > [data-slot='home-statement'] {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+/* Seven by three, centered, and a little more than the stage can hold. */
+[data-slot='file-wall'] {
+  --width: calc(7 * var(--sheet-width) + 6 * var(--sheet-gap));
+  --height: calc(var(--stage-height) + clamp(3rem, 9svh, 6rem));
+  position: absolute;
+  top: calc((var(--stage-height) - var(--height)) / 2);
+  left: calc((100% - var(--width)) / 2);
+  display: grid;
+  width: var(--width);
+  height: var(--height);
+  grid-template-columns: repeat(7, var(--sheet-width));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--sheet-gap);
+  opacity: var(--pulled, 0);
+  visibility: hidden;
+}
+
+[data-slot='file-wall'][data-ready] {
+  visibility: visible;
+}
+
+/* The desk. Far bigger than the wall, so its own edge is never in the picture. */
+[data-slot='file-wall']::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -100vh -100vw;
+  background: color-mix(in oklab, var(--foreground) 9%, var(--background));
+}
+
+.dark [data-slot='file-wall']::before {
+  background: color-mix(in oklab, var(--foreground) 14%, var(--background));
+}
+
+[data-slot='file-sheet'] {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--background);
+  border-radius: 0.25rem;
+  transition: opacity 500ms ease-out;
+}
+
+[data-slot='file-sheet'] > a,
+[data-slot='file-sheet'][data-center] {
+  padding: clamp(0.75rem, 1.15vw, 1.25rem);
+}
+
+[data-slot='file-sheet'] > a {
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  outline: none;
+}
+
+[data-slot='file-sheet'] [data-part='file'] {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.85vw, 0.875rem);
+  line-height: 1.5;
+}
+
+[data-slot='file-sheet'] [data-part='slot'] {
+  flex: none;
+  margin-top: auto;
+}
+
+[data-slot='file-sheet'][data-center] p {
+  margin-block: 0.75rem auto;
+  color: var(--muted-foreground);
+  font-size: clamp(0.75rem, 1vw, 1.0625rem);
+  line-height: 1.4;
+  opacity: var(--settled, 0);
+  text-wrap: balance;
+}
+
+[data-slot='file-sheet'] [data-part='matter'] {
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.85vw, 0.9375rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+[data-slot='file-sheet'] [data-part='matter'] > :last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+[data-slot='file-sheet'] [data-part='matter'] b {
+  color: var(--foreground);
+  font-weight: 400;
+}
+
+[data-slot='file-sheet'] [data-part='author'] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  padding-top: 0.75rem;
+  font-size: clamp(0.75rem, 0.95vw, 1rem);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The selection frame, square because it is drawn on top: outline plus four corner handles. */
+[data-slot='file-sheet']::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--redline);
+  background:
+    linear-gradient(var(--redline) 0 0) 0 0,
+    linear-gradient(var(--redline) 0 0) 100% 0,
+    linear-gradient(var(--redline) 0 0) 0 100%,
+    linear-gradient(var(--redline) 0 0) 100% 100%;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-size: 9px 9px;
+  opacity: 0;
+  pointer-events: none;
+  scale: 1.06;
+  transition:
+    opacity 120ms ease-out,
+    scale 420ms var(--home-ease);
+}
+
+[data-slot='file-sheet'][data-picked]::after {
+  opacity: 1;
+  scale: 1;
+}
+
+[data-slot='file-stage'][data-picking]
+  [data-slot='file-sheet']:not([data-picked], [data-center]):not(:hover) {
+  opacity: 0.45;
+}
+
+@media (hover: hover) {
+  [data-slot='file-sheet']:not([data-center]):hover::after {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Narrow screens see three columns, so the ring closes in: two of the five trade places with the
+   sheet beside them, and the rest fill in around. */
+@media (max-width: 63.99rem) {
+  [data-slot='file-sheet']:nth-child(9) {
+    grid-area: 2 / 3;
+  }
+
+  [data-slot='file-sheet']:nth-child(10) {
+    grid-area: 2 / 2;
+  }
+
+  [data-slot='file-sheet']:nth-child(12) {
+    grid-area: 2 / 6;
+  }
+
+  [data-slot='file-sheet']:nth-child(13) {
+    grid-area: 2 / 5;
+  }
+}
+
+/* Asked for less motion: the wall as it ends up, and nothing to scroll through. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='home-file'] {
+    height: auto;
+  }
+
+  [data-slot='file-stage'] {
+    position: relative;
+    top: auto;
+  }
+
+  [data-slot='file-sheet'],
+  [data-slot='file-sheet']::after {
+    transition: none;
+  }
+}

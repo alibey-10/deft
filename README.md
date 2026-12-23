@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://usedeft.dev">Browse skills</a> ·
+  <a href="https://usedeft.dev/skills">Browse skills</a> ·
   <a href="https://usedeft.dev/ask">Ask the assistant</a> ·
   <a href="https://usedeft.dev/docs/mcp">Connect your agent</a>
 </p>
