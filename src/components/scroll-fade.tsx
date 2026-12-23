@@ -38,7 +38,7 @@ export function ScrollFade() {
   return (
     <ProgressiveBlur
       ref={ref}
-      className="header-fade sticky top-14 z-15 -mx-4 -mt-10 -mb-14 h-24 lg:-mx-6"
+      className="header-fade sticky top-14 z-15 -mx-4 -mt-10 -mb-1 h-11 lg:-mx-6"
     />
   )
 }
