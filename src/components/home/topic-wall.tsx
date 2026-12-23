@@ -74,12 +74,7 @@ export function TopicWall() {
             What should your agent get better at?
           </h2>
           <form onSubmit={onSubmit} className="w-full lg:max-w-[26rem] lg:pb-2">
-            <SkillSearch
-              value={query}
-              onChange={setQuery}
-              placeholder="Search skills…"
-              className="h-12 px-4 text-base"
-            />
+            <SkillSearch value={query} onChange={setQuery} placeholder="Search skills…" />
           </form>
         </div>
         <ul
