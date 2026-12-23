@@ -255,7 +255,7 @@ One sans does everything. Size and tight tracking carry the voice, not extra wei
 
 Directory pages sit in a 112rem container (`max-w-page`) with a side margin of 1rem, or 1.5rem from 64rem. The homepage has its own: a 100rem container with `--gutter`, `clamp(1rem, 2.8vw, 2.5rem)`. Its sections run edge to edge, but their text keeps to that container. The header lines up with whichever page is under it.
 
-- **Header:** sticky, 56px plus a hairline. Below 64rem the section links move to a second 40px row.
+- **Header:** sticky, 56px plus a hairline. Below 64rem it holds only the wordmark and a menu button.
 - **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
 - **Homepage:** no sidebar. The hero fills the screen under the header. The red line rests at 68%, with the crafted page on the left. The directory list sits under the generic page, from 68% to the margin. Below 48rem the line is horizontal.
 - **Five rules:** a sticky stage split 43 to 57 from 64rem. Below that, the form is above and the caption below.
@@ -331,6 +331,7 @@ The main unit of the directory. One 64px row from 48rem up: avatar, name, one-li
 ### Navigation
 
 - **Header links:** Graphite, turning Ink on hover. The active link is Ink at weight 500.
+- **Mobile menu:** below 64rem, a drawer that rises from the bottom over a dimmed page, as tall as its links and at most 36rem wide. It has 16px top corners and a small handle, slides in over 300ms, and can be swiped down. The sections are at 2rem, the other pages at 1.125rem, and the icons are at the bottom.
 - **Sidebar row:** 30px high, with a mono count at the right. The active row gets the selection frame and a Redline Ink count.
 - **Tabs:** a Muted track with a raised thumb that slides in 150ms.
 - **Tooltip:** ink fill, paper text, 6.4px radius.

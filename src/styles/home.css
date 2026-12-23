@@ -26,14 +26,8 @@
 }
 
 [data-slot^='home-'] {
-  --header: 6.0625rem;
+  --header: 3.5625rem;
   --display: clamp(2.5rem, 6.1vw, 6rem);
-}
-
-@media (min-width: 64rem) {
-  [data-slot^='home-'] {
-    --header: 3.5625rem;
-  }
 }
 
 [data-slot='home-statement'] {
@@ -180,8 +174,10 @@
     transition: opacity 240ms ease-out;
   }
 
-  [data-intro] [data-slot='hero-line-label'][data-side] {
-    opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    [data-intro] [data-slot='hero-line-label'][data-side] {
+      opacity: 0;
+    }
   }
 }
 

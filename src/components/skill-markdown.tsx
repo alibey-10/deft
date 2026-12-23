@@ -10,11 +10,7 @@ const isRelative = (url: string) => !/^([a-z][a-z\d+.-]*:|\/\/|#|\/)/i.test(url)
 const withAnchor = (Tag: 'h2' | 'h3' | 'h4') => {
   const Base = defaultComponents[Tag]
   const Heading: NonNullable<Components[typeof Tag]> = (props) => (
-    <Base
-      {...props}
-      id={slugify(nodeText(props.children))}
-      className="scroll-mt-32 max-lg:scroll-mt-40"
-    />
+    <Base {...props} id={slugify(nodeText(props.children))} className="scroll-mt-32" />
   )
   return Heading
 }
