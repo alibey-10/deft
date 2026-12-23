@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { Link } from '@tanstack/react-router'
+import { Link, useMatch } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { GithubIcon, NewTwitterIcon } from '@hugeicons/core-free-icons'
 
@@ -11,21 +11,36 @@ import { ThemeToggle } from '#/components/ui/theme-toggle.tsx'
 import { useTheme } from '#/hooks/use-theme.ts'
 
 const nav = [
-  { to: '/', label: 'Skills' },
+  { to: '/skills', label: 'Skills' },
   { to: '/topics', label: 'Topics' },
   { to: '/authors', label: 'Authors' },
 ] as const
 
 export function SiteHeader() {
   const { theme, toggleTheme } = useTheme()
+  // The homepage has no sidebar, so its sections sit beside the logo at every width.
+  const isHome = useMatch({ from: '/', shouldThrow: false }) !== undefined
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
 
   return (
     <header data-slot="site-header" className="sticky top-0 z-20 border-b bg-background">
-      <div className="mx-auto flex h-14 max-w-page items-center justify-between gap-4 px-4 lg:px-6">
-        <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
-          <DeftLogo />
-        </Link>
+      <div
+        className={cn(
+          'mx-auto flex h-14 items-center justify-between gap-4',
+          // Lines up with whatever is under it: the homepage's sections or the directory's columns.
+          isHome ? 'max-w-[100rem] px-(--gutter)' : 'max-w-page px-4 lg:px-6',
+        )}
+      >
+        <div className="flex items-center gap-7">
+          <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
+            <DeftLogo className="h-[1.125rem] w-auto" />
+          </Link>
+          {isHome && (
+            <nav aria-label="Sections" className="hidden items-center gap-1 text-sm lg:flex">
+              <SectionLinks />
+            </nav>
+          )}
+        </div>
         {/* Three groups: find, contribute, then the quiet utilities. */}
         <div className="flex items-center gap-1.5 sm:gap-2">
           <CommandPalette />
@@ -70,21 +85,31 @@ export function SiteHeader() {
         </div>
       </div>
       {/* Below `lg` the sidebar is hidden, so the sections get a row of their own. */}
-      <nav className="mx-auto flex h-10 max-w-page items-center gap-1 border-t px-2 text-sm lg:hidden">
-        {nav.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            activeOptions={{ exact: item.to === '/' }}
-            className="rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground data-[status=active]:font-medium data-[status=active]:text-foreground"
-          >
-            {item.label}
-          </Link>
-        ))}
+      <nav
+        aria-label="Sections"
+        className={cn(
+          'mx-auto flex h-10 max-w-page items-center gap-1 border-t text-sm lg:hidden',
+          isHome ? 'px-[calc(var(--gutter)-0.5rem)]' : 'px-2',
+        )}
+      >
+        <SectionLinks />
       </nav>
       <NavigationProgress />
     </header>
   )
+}
+
+function SectionLinks() {
+  return nav.map((item) => (
+    <Link
+      key={item.to}
+      to={item.to}
+      activeOptions={{ exact: item.to === '/skills' }}
+      className="rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground data-[status=active]:font-medium data-[status=active]:text-foreground"
+    >
+      {item.label}
+    </Link>
+  ))
 }
 
 function Divider() {
@@ -95,12 +120,12 @@ function Divider() {
  * The wordmark, drawn rather than typeset: one stroke weight, and a single crossbar shared by
  * the f and the t. `public/logo.svg` is the same drawing as a standalone file.
  */
-function DeftLogo() {
+export function DeftLogo({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 2 48.5 20"
       aria-hidden
-      className="h-[1.125rem] w-auto"
+      className={className}
       fill="none"
       stroke="currentColor"
       strokeWidth={2.4}

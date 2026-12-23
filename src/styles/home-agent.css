@@ -1,0 +1,121 @@
+/* --------------------------------------------------------------- Agent */
+
+[data-slot='home-agent'] {
+  padding-bottom: clamp(5rem, 12svh, 8rem);
+}
+
+/* One object: what the agent does, and what that does to the form. */
+[data-slot='agent-stage'] {
+  /* The terminal is dark in both themes, so the red on it is the dark theme's: 4.7:1 and up. */
+  --redline: #fa4670;
+  display: grid;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--slab);
+  color: var(--slab-foreground);
+  isolation: isolate;
+}
+
+/* The dark slab is as light as the form's side, so the terminal steps back to the card. */
+.dark [data-slot='agent-stage'] {
+  background: var(--card);
+}
+
+[data-slot='session'] {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1.08vw, 1.125rem);
+  line-height: 1.7;
+  padding: 1.75rem 1.25rem;
+}
+
+[data-slot='agent-form'] {
+  position: relative;
+  overflow: clip;
+  height: 30rem;
+  container-type: size;
+}
+
+[data-slot='agent-form'] [data-slot='booking'] {
+  font-size: clamp(0.6875rem, min(3.7cqi, 2.75cqb), 1.25rem);
+}
+
+/* The sweep is set on the panel, so only the form on top may answer to it. */
+[data-slot='agent-form'] [data-rule='layout'] {
+  clip-path: none;
+}
+
+[data-slot='agent-form'] [data-rule='access'] {
+  clip-path: inset(0 0 calc((1 - var(--sweep)) * 100%) 0);
+}
+
+[data-slot='agent-form'] [data-slot='rules-line'] {
+  opacity: min(var(--sweep) * 60, (1 - var(--sweep)) * 60);
+  transform: translateY(calc(var(--sweep) * 100cqb - 1.5px));
+}
+
+[data-slot='agent-stage'] [data-late] {
+  transition:
+    opacity 260ms ease-out,
+    translate 420ms var(--home-ease);
+  transition-delay: calc(var(--at, 0) * 1ms);
+}
+
+[data-slot='agent-stage'] [data-late='now'] {
+  transition-duration: 60ms;
+}
+
+[data-slot='agent-form'] {
+  --sweep: 1;
+  transition: --sweep 1600ms cubic-bezier(0.45, 0, 0.35, 1) 300ms;
+}
+
+/* Set only once scripts run and the session is still below the screen. */
+[data-slot='agent-stage'][data-state='waiting'] [data-late] {
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition: none;
+}
+
+[data-slot='agent-stage'][data-state='waiting'] [data-late='now'] {
+  translate: none;
+}
+
+[data-slot='agent-form'][data-state='waiting'] {
+  --sweep: 0;
+  transition: none;
+}
+
+@media (min-width: 40rem) {
+  [data-slot='session'] {
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-slot='agent-stage'] {
+    min-height: clamp(32rem, 66svh, 42rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-slot='session'] {
+    padding: 2.5rem clamp(2rem, 3.2vw, 3.5rem);
+  }
+
+  /* Side by side, the form changes when the terminal has read the skill. */
+  [data-slot='agent-form'] {
+    height: auto;
+    transition-delay: calc(var(--at, 0) * 1ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='agent-stage'] [data-late],
+  [data-slot='agent-form'] {
+    transition: none;
+  }
+}

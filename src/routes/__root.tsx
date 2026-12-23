@@ -4,6 +4,7 @@ import {
   Link,
   Scripts,
   createRootRouteWithContext,
+  useMatch,
   useRouteContext,
 } from '@tanstack/react-router'
 import { cn } from 'cn'
@@ -108,7 +109,7 @@ function NotFound() {
     <div className="flex flex-col items-center gap-3 py-24 text-center">
       <h1 className="text-2xl font-semibold">Not found</h1>
       <p className="text-muted-foreground">That topic, author, or page doesn’t exist.</p>
-      <Link to="/" className="text-sm underline underline-offset-4">
+      <Link to="/skills" className="text-sm underline underline-offset-4">
         Back to all skills
       </Link>
     </div>
@@ -117,6 +118,8 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { theme } = useRouteContext({ from: '__root__' })
+  // The homepage runs edge to edge; every other page sits beside the directory sidebar.
+  const isHome = useMatch({ from: '/', shouldThrow: false }) !== undefined
 
   return (
     <html
@@ -132,18 +135,24 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <NavHotkeys />
         <WebMcpTools />
         <SiteHeader />
-        <div className="mx-auto flex max-w-page gap-8 px-4 lg:px-6 xl:gap-gutter">
-          <aside
-            data-slot="directory-sidebar"
-            className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 py-6 lg:block"
-          >
-            <DirectorySidebar />
-          </aside>
-          <main tabIndex={-1} className="min-w-0 flex-1 py-10 outline-none">
-            <ScrollFade />
+        {isHome ? (
+          <main tabIndex={-1} className="outline-none">
             {children}
           </main>
-        </div>
+        ) : (
+          <div className="mx-auto flex max-w-page gap-8 px-4 lg:px-6 xl:gap-gutter">
+            <aside
+              data-slot="directory-sidebar"
+              className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 py-6 lg:block"
+            >
+              <DirectorySidebar />
+            </aside>
+            <main tabIndex={-1} className="min-w-0 flex-1 py-10 outline-none">
+              <ScrollFade />
+              {children}
+            </main>
+          </div>
+        )}
         <TanStackDevtools
           config={{
             position: 'bottom-right',

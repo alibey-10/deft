@@ -1,0 +1,389 @@
+---
+name: Deft
+description: Neutral paper, slate ink, and one designer's red line.
+colors:
+  paper: '#fafaf9'
+  ink: '#1c2030'
+  graphite: '#5b6273'
+  rule: '#e5e4e2'
+  redline: '#e0245e'
+  redline-ink: '#c01d50'
+  redline-field: '#e0245e'
+  on-field: '#ffffff'
+  field-tint: '#ffd9e4'
+  card: '#ffffff'
+  muted: '#f0f0ef'
+  input: '#8f8d89'
+  reading-text: '#3d4252'
+  destructive: '#c8321f'
+  slab: '#1c2030'
+  slab-foreground: '#fafaf9'
+  paper-dark: '#0f1013'
+  ink-dark: '#e8e9ed'
+  graphite-dark: '#a0a3ab'
+  rule-dark: '#292a2d'
+  redline-dark: '#fa4670'
+  redline-ink-dark: '#ff748b'
+  card-dark: '#17181c'
+  muted-dark: '#202124'
+  input-dark: '#686a70'
+  reading-text-dark: '#c6c8cd'
+  destructive-dark: '#f76a54'
+  slab-dark: '#26282f'
+typography:
+  hero:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: 'clamp(4.25rem, min(11.7vw, 19.5svh), 11.5rem)'
+    fontWeight: 500
+    lineHeight: 0.95
+    letterSpacing: '-0.04em'
+  statement:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: 'clamp(2.5rem, 6.1vw, 6rem)'
+    fontWeight: 500
+    lineHeight: 0.98
+    letterSpacing: '-0.04em'
+  statement-large:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: 'clamp(2.875rem, 9.2vw, 10rem)'
+    fontWeight: 500
+    lineHeight: 0.95
+    letterSpacing: '-0.04em'
+  statement-line:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: 'clamp(3.75rem, 8.4vw, 8.375rem)'
+    fontWeight: 500
+    lineHeight: 0.98
+    letterSpacing: '-0.04em'
+  topic-wall:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: 'clamp(3.5rem, 7.6vw, 7.75rem)'
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: '-0.04em'
+  headline:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: '2.625rem'
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: '-0.025em'
+  lead:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: 'clamp(1.0625rem, 1.5vw, 1.375rem)'
+    fontWeight: 400
+    lineHeight: 1.45
+  reading:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: '1.1875rem'
+    fontWeight: 400
+    lineHeight: 1.6
+  row:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: '0.9375rem'
+    fontWeight: 400
+  ui:
+    fontFamily: "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: '0.875rem'
+    fontWeight: 500
+  command:
+    fontFamily: "'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+    fontSize: '0.8125rem'
+    fontWeight: 400
+rounded:
+  sm: '4.8px'
+  md: '6.4px'
+  lg: '8px'
+  xl: '11.2px'
+  2xl: '14.4px'
+  4xl: '20.8px'
+  full: '9999px'
+spacing:
+  '1': '4px'
+  '2': '8px'
+  '3': '12px'
+  '4': '16px'
+  '6': '24px'
+  '8': '32px'
+components:
+  button-primary:
+    backgroundColor: '{colors.ink}'
+    textColor: '{colors.paper}'
+    typography: '{typography.ui}'
+    rounded: '{rounded.lg}'
+    padding: '0 10px'
+    height: '32px'
+  button-outline:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.ink}'
+    typography: '{typography.ui}'
+    rounded: '{rounded.lg}'
+    padding: '0 10px'
+    height: '32px'
+  button-outline-hover:
+    backgroundColor: '{colors.muted}'
+  button-ghost-hover:
+    backgroundColor: '{colors.muted}'
+    textColor: '{colors.ink}'
+  button-field:
+    backgroundColor: '{colors.on-field}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.lg}'
+    padding: '0 20px'
+    height: '48px'
+  search-field:
+    backgroundColor: '{colors.card}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.lg}'
+    padding: '0 12px'
+    height: '40px'
+  install-command:
+    backgroundColor: '{colors.slab}'
+    textColor: '{colors.slab-foreground}'
+    typography: '{typography.command}'
+    rounded: '{rounded.lg}'
+    padding: '0 6px 0 16px'
+    height: '48px'
+  skill-row:
+    textColor: '{colors.ink}'
+    typography: '{typography.row}'
+    rounded: '{rounded.lg}'
+    padding: '0 12px'
+    height: '64px'
+  skill-row-hover:
+    backgroundColor: '{colors.card}'
+  agent-session:
+    backgroundColor: '{colors.slab}'
+    textColor: '{colors.slab-foreground}'
+    rounded: '{rounded.2xl}'
+    padding: '40px'
+---
+
+# Design System: Deft
+
+## Overview
+
+**Creative North Star: "Redline"**
+
+Deft looks like a design spec that someone has marked up. The page is neutral paper. The text is blue-slate ink. The red is the pen a designer uses to point at things. The name comes from the code: `src/styles.css` calls this palette Redline.
+
+The site has two registers. The directory pages are quiet and dense: 14 to 15px text, hairline rules, rows instead of cards. The homepage is the same world at full scale. Type grows to 208px, one red line crosses the page, and at the end the red fills the screen.
+
+The homepage also shows two specimens: a generic AI hero and a booking form. They stand for someone else's product. Their colours, gradients, emoji and shadows are exhibits, not part of this system.
+
+**Key Characteristics:**
+
+- Cool paper and slate ink, in light and dark themes.
+- One accent. Red marks annotation, focus and the active item.
+- One type family at every size, with a mono for code and counts.
+- Hairlines and tone separate things. Shadows are rare and small.
+- Skills are listed as rows, not cards.
+
+## Colors
+
+Neutral greys with a trace of warmth in light mode and a trace of the ink's blue in dark mode, blue-slate ink, and one red. In dark mode Rule and Muted are translucent tints, so the values here are how they look on paper. The frontmatter lists light values. Names ending in `-dark` are the dark theme's values for the same CSS variable.
+
+### Primary
+
+- **Redline** (#e0245e, dark #fa4670): the markup pen. Used for the selection frame, the active bar, focus rings, search match highlights, the `$` prompt and the loading line.
+- **Redline Ink** (#c01d50, dark #ff748b): Redline for small text. It is 5.7:1 on paper. Redline itself is 4.4:1 there, just under the limit for body-size text.
+- **Redline Field** (#e0245e in both themes): red as a surface or a 3px line. Used on the homepage for the wipe line, its grip, the markup badges and the closing section. White on it is 4.58:1.
+
+### Neutral
+
+- **Paper** (#fafaf9, dark #0f1013): the page.
+- **Ink** (#1c2030, dark #e8e9ed): headings, main text and the primary button.
+- **Graphite** (#5b6273, dark #a0a3ab): secondary text. 5.8:1 on paper.
+- **Reading Text** (#3d4252, dark #c6c8cd): long skill text and row descriptions. It sits between ink and graphite, so headings stay stronger.
+- **Rule** (#e5e4e2, dark #292a2d): hairlines and borders.
+- **Input** (#8f8d89, dark #686a70): field edges. At least 3:1, so an empty field can be found.
+- **Card** (#ffffff, dark #17181c): popovers, search fields, and rows on hover.
+- **Muted** (#f0f0ef, dark #202124): hover fills, tab tracks and small chips.
+- **Slab** (#1c2030, dark #26282f): the surface for code to copy or read. Dark in both themes.
+- **Destructive** (#c8321f, dark #f76a54): errors and destructive actions. It is a different red from Redline, and it carries a tint, not a solid fill.
+
+### Scoped colours
+
+- **Closing field:** white text and rules, with #ffd9e4 for the large placeholder. The placeholder turns white below 48rem, because the tint is only 3.6:1.
+- **Agent session:** sits on the slab in light mode and on the card in dark mode, where the slab is too close to the form's side. It always uses the dark theme's Redline (#fa4670).
+- **Ask Deft answers:** `/ask` has its own set for answer text: headings #36454f, accents #708090, rules #d3d3d3. In dark mode they use the theme's own ink, graphite and rule. Use them only inside `assistant-answer`.
+
+### Specimen colours: not part of the system
+
+These values belong to the exhibits on the homepage. They do not change with the theme. They are left out of the frontmatter on purpose.
+
+- **Generic hero** (`generic-hero`, and the first booking panel): the #4f46e5, #9333ea, #db2777 gradient, the cyan, violet and pink fills, glass panels, glow, emoji and Inter. It shows what a skill removes.
+- **Booking form** (`booking`): button green #17603f, text #16211c and #4a5560, edges #87918c, and the #e8ece9 panel behind it. It is a restaurant's form, not Deft's. Its paler greys (#a9b0bb, #b4bac4, #e4e7ec) are deliberate contrast failures.
+- **The exception:** the red outlines and badges drawn over the form are Deft's. They use Redline Field.
+
+### Named Rules
+
+**The Red Pen Rule.** Red points at something: a match, a selection, a focus, a prompt, an edge. It is never the fill of an ordinary button.
+
+**The Specimen Rule.** Colours inside `generic-hero` and `booking` stay there. Never copy them into the site.
+
+**The One Field Rule.** Red fills a whole section once, at the end of the homepage, as the red line opened out.
+
+## Typography
+
+**Display and Body Font:** Hanken Grotesk, falling back to `ui-sans-serif, system-ui, sans-serif`.
+**Mono Font:** Fragment Mono, falling back to `ui-monospace, 'SF Mono', Menlo, monospace`.
+
+One sans does everything. Size and tight tracking carry the voice, not extra weight. Mono is for commands, code, counts and small headings inside skill text.
+
+### Hierarchy
+
+- **Hero** (500, line-height 0.95, -0.04em): the homepage title only. Up to 11.5rem. Below 48rem it is `clamp(3.25rem, 16vw, 6.5rem)`.
+- **Statement Large** (500, line-height 0.95, -0.04em): one homepage sentence at full width. Up to 10rem.
+- **Statement Line** (500, line-height 0.98, -0.04em): the closing question on a single line, from 48rem up. Up to 8.375rem.
+- **Statement** (500, line-height 0.98, -0.04em, 15ch maximum): homepage section headings. Up to 6rem.
+- **Rule Quote** (500, `clamp(1.4375rem, 3.2vw, 3.25rem)`, line-height 1.06, -0.035em): the rule at each step of the five rules, with its quote mark hung. Under the active one sit a one-line note, the skill and its author.
+- **Topic Wall** (500, line-height 1.04, -0.04em): 12 chosen topics as one block of display type. Up to 7.75rem. Below 48rem it is `clamp(2.5rem, 11.6vw, 4.5rem)`. The letters are set one by one, so the pairs Ta, Ty and Pe are kerned by hand.
+- **Index Title** (500, 3.75rem, 2.75rem on phones, line-height 1.04, -0.035em): the title on `/skills`.
+- **Headline** (600, 2.625rem, 2.25rem on phones, line-height 1.08, -0.025em): other page titles. Skill pages use weight 500.
+- **Lead** (400, line-height 1.45): the paragraph under a homepage heading, 30 to 34rem wide. Directory pages use 1.0625rem and a 62ch measure.
+- **Reading** (400, 1.1875rem, line-height 1.6): full skill text in a 49rem column. Its headings are 2rem and 1.5rem at weight 500. Smaller ones switch to mono at 1.0625rem.
+- **Row** (0.9375rem) and **UI** (0.875rem, 500): list rows, buttons and tabs.
+- **Command** (mono, 0.8125rem): install commands. Counts use mono with tabular figures.
+
+### Named Rules
+
+**The Medium Weight Rule.** Display type is weight 500 with tight tracking. Bigger, not bolder.
+
+**The Mono Means Machine Rule.** Mono is for things a machine reads or counts: commands, code, tool calls, numbers and file headings.
+
+## Layout
+
+Directory pages sit in a 112rem container (`max-w-page`) with a side margin of 1rem, or 1.5rem from 64rem. The homepage has its own: a 100rem container with `--gutter`, `clamp(1rem, 2.8vw, 2.5rem)`. Its sections run edge to edge, but their text keeps to that container. The header lines up with whichever page is under it.
+
+- **Header:** sticky, 56px plus a hairline. Below 64rem the section links move to a second 40px row.
+- **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
+- **Homepage:** no sidebar. The hero fills the screen under the header. The red line rests at 68%, with the crafted page on the left. The directory list sits under the generic page, from 68% to the margin. Below 48rem the line is horizontal.
+- **Five rules:** a sticky stage split 43 to 57 from 64rem. Below that, the form is above and the caption below.
+- **Agent section:** two equal columns from 64rem.
+
+Spacing uses Tailwind's 4px steps. Inside components, gaps are mostly 4, 8, 12 and 16px. Homepage sections use fluid vertical padding, such as `clamp(6rem, 18svh, 12rem)`, so the space follows screen height.
+
+Breakpoints in use: 40rem, 48rem, 64rem, 80rem and 90rem.
+
+## Elevation & Depth
+
+The system is mostly flat. Hairlines, a 1px ring and a change of tone do the work. Only things that float over the page get a visible shadow.
+
+### Shadow Vocabulary
+
+- **Field** (`0 1px 2px 0 rgb(0 0 0 / 0.05)`): search fields and the active tab. Removed in the dark theme.
+- **Popover** (`0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`): hover cards and selects, with a 1px ring of 10% ink.
+- **Menu** (`0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`): dropdown menus, with the same ring.
+
+Dialogs have the ring but no shadow. A light blur and a 10% black layer separate them from the page. On directory pages, content fades under the header through a progressive blur (`scroll-fade`).
+
+The large soft shadows on the booking form and generic hero belong to the specimens.
+
+### Named Rules
+
+**The Hairline First Rule.** Separate with a rule, a ring or a tone. Save shadows for things that float.
+
+## Shapes
+
+Corners are gently rounded and scale from one 8px base (`--radius: 0.5rem`). Buttons, fields, rows and the install command use 8px. Tabs and small chips use 6.4px. Menus and dialogs use 11.2px. The agent session uses 14.4px. Avatars and the hero grip are round.
+
+Markup is square. The selection frame, its corner handles, the red outlines and their badges have no radius, because they are drawn on top of the interface.
+
+Lines have set weights. Borders are 1px. The active bar and loading line are 2px. The homepage red line and the closing input's underline are 3px.
+
+Icons are Hugeicons outlines, usually 16px in controls. The wordmark is drawn, not typed: one stroke weight, and one crossbar shared by the f and the t.
+
+### Named Rules
+
+**The Square Markup Rule.** Interface corners are round. Red markup corners are square.
+
+## Components
+
+### Buttons
+
+Compact and plain. Most are 32px high with 14px text and an 8px radius.
+
+- **Primary:** ink fill, paper text. Hover drops the fill to 80%.
+- **Outline:** paper fill, hairline border. Hover fills with Muted.
+- **Hero actions:** the same buttons, 48px high with 16px text. _Browse all skills_ is Primary. _View on GitHub_ is Ghost, with the GitHub mark. No decoration.
+- **Ghost:** no fill until hover. Used for header actions.
+- **Secondary, destructive, link:** also available. Destructive is a 10% tint with destructive text.
+- **Closing button:** white fill and ink text on the red field, 48px high. It scales to 0.97 on press.
+- **States:** focus turns the border Redline and adds a 3px ring at 50%. Press moves the button down 1px. Disabled is 50% opacity.
+
+### Inputs and search
+
+Fields have a visible edge and turn red on focus.
+
+- **Input:** 32px high, 8px radius, Input-coloured border, same focus ring as buttons. Errors use Destructive.
+- **Search:** 40px high, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right. The homepage version is 48px.
+- **Sidebar filter:** one underline instead of a box. It thickens to 2px of Redline on focus.
+- **Closing input:** display-size type on a 3px white underline. The underline doubles on focus.
+
+### Install command
+
+The one thing to copy, so it is the darkest thing on the page. A 48px slab with a red `$`, mono text that scrolls sideways, and a copy button that turns into a tick. In the dark theme it gains a hairline ring.
+
+### Skill row
+
+The main unit of the directory. One 64px row from 48rem up: avatar, name, one-line description, date and stars. Inset hairlines separate rows. On hover or focus the row gains a Card fill, a hairline ring and a 2px Redline bar on the left, and the hairlines beside it fade.
+
+### Navigation
+
+- **Header links:** Graphite, turning Ink on hover. The active link is Ink at weight 500.
+- **Sidebar row:** 30px high, with a mono count at the right. The active row gets the selection frame and a Redline Ink count.
+- **Tabs:** a Muted track with a raised thumb that slides in 150ms.
+- **Tooltip:** ink fill, paper text, 6.4px radius.
+
+### Selection frame
+
+The signature. The active item is marked the way a design tool marks a selection: a red outline with square corner handles. The sidebar uses a 1px line, 5px hollow handles and a 6% red fill. The file wall uses a 2px line and 9px solid handles to pick out five sheets. The topic wall uses the same frame for keyboard focus. In the sidebar the frame slides from the old row to the new one.
+
+### The red line
+
+One device joins the homepage. It is always 3px of Redline Field, and always the edge between generic and crafted.
+
+- **Hero wipe:** a slider with a round grip (64px, 56px on phones). It can be dragged or moved with arrow keys, Home and End. Once per visit the page loads as the generic one, holds for a second, then the line crosses it and leaves Deft behind. The line can be caught at any moment, stays under the pointer where it was grabbed, and carries on when thrown. From 48rem, scrolling pushes it the rest of the way, over the directory, and it fades out.
+- **Five-rule scan:** the line scans down the booking form as you scroll, and runs backwards too. A badge on the line names the skill at work. The five rules scroll beside the form like lyrics: the active one is ink, its neighbours fade back. After each scan, red outlines name what changed.
+- **Agent fix:** the same scan, played once, when the agent in the terminal has read its skill.
+- **Closing field:** the section is pinned and drawn twice, in ink on paper and in white on red. The line opens at 68% through the words until the page is red, and the header joins it. Short screens and reduced motion get the red version alone.
+
+### File wall
+
+What a skill is, shown instead of explained. One sentence fills the screen, then scrolling pulls back until it is a line on a `SKILL.md` sheet, on a wall of real ones. The sheets are the page's own paper on a slightly different desk. The zoom shrinks by the same share at every step, so it moves at an even speed. At the end the selection frame picks out the five skills the next section uses.
+
+### Topic wall
+
+Each topic is a word that acts out its own meaning, once, on hover or focus: Motion moves, Typography shows its guides, Craft straightens a crooked letter, React flashes its re-renders. Every act ends on the plain word. The other topics dim to 24%. Left alone and in view, the wall plays them in turn. A new topic without an act gets the selection frame.
+
+### Agent session
+
+A terminal-like panel on the slab, in mono, joined to the booking form it is fixing. On phones the form sits under it and waits until it is in view. Tool names and the prompt mark are red. Quieter text is 65% opacity. It shows real search results, and a caption says which part is an example.
+
+### Motion
+
+Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal, marquee and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** use Redline for annotation, focus and active states.
+- **Do** use Redline Ink (#c01d50, dark #ff7aa2) for small red text on the page.
+- **Do** use Redline Field with white when red is the background.
+- **Do** set display type at weight 500 with tracking of -0.035em or -0.04em.
+- **Do** put commands on the slab, in mono, with a copy button.
+- **Do** list skills as rows with hairlines between them.
+- **Do** keep field edges on the Input colour when a field has no other surface behind it.
+- **Do** give moving parts a reduced-motion version.
+- **Do** say in a caption when something on screen is an example.
+
+### Don't:
+
+- **Don't** take colours, gradients, glows, emoji or Inter from the specimens.
+- **Don't** fill an ordinary button with red.
+- **Don't** use Redline Field as small text. It does not change with the theme.
+- **Don't** add a second accent colour to the site.
+- **Don't** use mono for ordinary sentences outside the agent session.
+- **Don't** round the corners of red markup.
+- **Don't** put shadows on rows or page sections.
