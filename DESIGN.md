@@ -238,7 +238,7 @@ One sans does everything. Size and tight tracking carry the voice, not extra wei
 - **Statement** (500, line-height 0.98, -0.04em, 15ch maximum): homepage section headings. Up to 6rem.
 - **Rule Quote** (500, `clamp(1.4375rem, 3.2vw, 3.25rem)`, line-height 1.06, -0.035em): the rule at each step of the five rules, with its quote mark hung. Under the active one sit a one-line note, the skill and its author.
 - **Topic Wall** (500, line-height 1.04, -0.04em): 12 chosen topics as one block of display type. Up to 7.75rem. Below 48rem it is `clamp(2.5rem, 11.6vw, 4.5rem)`. The letters are set one by one, so the pairs Ta, Ty and Pe are kerned by hand.
-- **Index Title** (500, 3.75rem, 2.75rem on phones, line-height 1.04, -0.035em): the title on `/skills`.
+- **Index Title** (500, 3.75rem, 2.75rem on phones, line-height 1.04, -0.035em): the title on `/skills` and on `/ask` before the first question.
 - **Headline** (600, 2.625rem, 2.25rem on phones, line-height 1.08, -0.025em): other page titles. Skill pages use weight 500.
 - **Lead** (400, line-height 1.45): the paragraph under a homepage heading, 30 to 34rem wide. Directory pages use 1.0625rem and a 62ch measure.
 - **Reading** (400, 1.1875rem, line-height 1.6): full skill text in a 49rem column. Its headings are 2rem and 1.5rem at weight 500. Smaller ones switch to mono at 1.0625rem.
