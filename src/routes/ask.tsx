@@ -47,7 +47,6 @@ import {
 } from '#/components/ui/message-scroller.tsx'
 import { useCopyToClipboard } from '#/hooks/use-copy-to-clipboard.ts'
 import { getIsAdminServerFn } from '#/lib/admin.ts'
-import { useDirectory } from '#/lib/directory.ts'
 import { toBlocks, type MessageBlock } from '#/lib/assistant/blocks.ts'
 import { DEFAULT_MODEL, isPresetModel, MODEL_ID_PATTERN } from '#/lib/assistant/models.ts'
 
@@ -283,11 +282,8 @@ function AskPage() {
   )
 }
 
-const count = new Intl.NumberFormat('en')
-
 /** The page before the first question: what to ask for, and four ways to say it. */
 function Welcome({ onAsk }: { onAsk: (text: string) => void }) {
-  const { allSkills } = useDirectory()
   return (
     // Auto margins center it, and unlike `justify-center` they let a short screen scroll to the top.
     <div className="my-auto flex flex-col gap-7 sm:gap-10">
@@ -295,7 +291,7 @@ function Welcome({ onAsk }: { onAsk: (text: string) => void }) {
         hero
         className="pt-0 pb-0"
         title="Not sure which skills to pick?"
-        description={`Tell Deft what you’re building or what looks off. It searches all ${count.format(allSkills.length)} skills and suggests the few that fit.`}
+        description="Tell Deft what you’re building or what looks off, and it’ll suggest what fits."
       />
       <section aria-labelledby="ask-examples" className="flex flex-col gap-3">
         <h2 id="ask-examples" className="text-sm text-muted-foreground">
@@ -327,7 +323,12 @@ function Welcome({ onAsk }: { onAsk: (text: string) => void }) {
 /** The other way to ask: from your own agent, on its model. Kept by the prompt, so it never scrolls away. */
 function AgentNote({ className }: { className?: string }) {
   return (
-    <p className={cn('text-sm leading-relaxed text-pretty text-muted-foreground', className)}>
+    <p
+      className={cn(
+        'text-center text-sm leading-relaxed text-balance text-muted-foreground',
+        className,
+      )}
+    >
       <span className="font-medium text-foreground">Connected to Deft MCP?</span> Mention Deft to
       your agent to use your own frontier model instead.{' '}
       <Link
