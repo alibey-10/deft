@@ -202,7 +202,7 @@ const LIFT_AT = 150
 const SETTLE = { type: 'spring', stiffness: 420, damping: 36 } as const
 /** A button or key press: the card starts from rest, so it eases in. */
 const LEAVE = { duration: 0.26, ease: [0.32, 0, 0.67, 0] } as const
-/** Previous: the card comes back in from the left and settles. */
+/** Previous: the card comes back in from the side it left by and settles. */
 const ENTER = { duration: 0.34, ease: [0.2, 0, 0, 1] } as const
 /** The slowest a thrown card leaves at (px/s), so a card held still and let go still goes cleanly. */
 const THROW_MIN_SPEED = 700
@@ -267,6 +267,8 @@ export function EditorPicks() {
   const spread = useMotionValue(0)
   const lift = useTransform(() => clamp01(Math.abs(x.get()) / LIFT_AT))
   const busy = useRef(false)
+  // The side each pick last left by (1 right, -1 left), so Previous retraces its exit.
+  const exits = useRef(new Map<string, number>())
   const stage = useRef<HTMLDivElement>(null)
   // The pick open in the lightbox, and whether its stage morphs from (and back to) the card. After
   // paging it doesn't: the item on screen is no longer the card it opened from.
@@ -282,6 +284,7 @@ export function EditorPicks() {
   const forward = async (direction = 1, release?: { velocity: number; at: number }) => {
     if (busy.current) return
     busy.current = true
+    exits.current.set(picks[index].key, direction)
     if (!reduceMotion) {
       await (release
         ? glide(x, direction * EXIT_X, release.velocity, release.at)
@@ -295,9 +298,11 @@ export function EditorPicks() {
   const back = async () => {
     if (busy.current) return
     busy.current = true
+    // A pick that hasn't left yet comes from the right, where the Next button sends cards.
+    const side = exits.current.get(picks[(index - 1 + n) % n].key) ?? 1
     commit(index - 1)
     if (!reduceMotion) {
-      x.jump(-EXIT_X)
+      x.jump(side * EXIT_X)
       await animate(x, 0, ENTER)
     }
     busy.current = false
