@@ -3,9 +3,10 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { useInView, useReducedMotion } from 'motion/react'
 
 import { DeftLogo } from '#/components/site-header.tsx'
+import { uiTools } from '#/data/ui-tools.ts'
 
 const links = [
-  { to: '/skills', label: 'Skills' },
+  { to: '/skills', label: 'Design Skills' },
   { to: '/topics', label: 'Topics' },
   { to: '/authors', label: 'Authors' },
   { to: '/ask', label: 'Ask Deft' },
@@ -156,7 +157,7 @@ function Question({
 }) {
   const id = onDraft ? 'close' : 'close-paper'
   return (
-    <div className="mx-auto flex h-full w-full max-w-[100rem] flex-col justify-between gap-20 px-(--gutter) pt-[clamp(5rem,15svh,9rem)] pb-8">
+    <div className="mx-auto flex h-full w-full max-w-[100rem] flex-col justify-between gap-10 px-(--gutter) pt-[clamp(5rem,15svh,9rem)] pb-8">
       <form onSubmit={onSubmit} className="flex flex-col gap-[clamp(2rem,7svh,4.5rem)]">
         <h2 id={`${id}-title`} data-slot="home-statement" data-size="line">
           <label htmlFor={`${id}-ask`}>So, what are you building?</label>
@@ -192,27 +193,46 @@ function Question({
 
       <footer className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <DeftLogo className="h-[clamp(3.5rem,9vw,8rem)] w-auto self-start" />
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[1.0625rem]">
-            {links.map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} data-slot="close-link">
-                  {link.label}
-                </Link>
+        <div className="flex flex-col gap-4 text-[0.9375rem] sm:text-[1.0625rem] md:items-end">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {links.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} data-slot="close-link">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="https://github.com/alibey-10/deft"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-slot="close-link"
+                >
+                  GitHub
+                </a>
               </li>
-            ))}
-            <li>
-              <a
-                href="https://github.com/alibey-10/deft"
-                target="_blank"
-                rel="noreferrer"
-                data-slot="close-link"
-              >
-                GitHub
-              </a>
-            </li>
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+          <div className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-6">
+            <p id={`${id}-tools`} className="font-medium">
+              UI Tools
+            </p>
+            <ul
+              aria-labelledby={`${id}-tools`}
+              className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-6"
+            >
+              {uiTools.map((tool) => (
+                <li key={tool.href}>
+                  <a href={tool.href} target="_blank" rel="noreferrer" data-slot="close-link">
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </footer>
     </div>
   )
