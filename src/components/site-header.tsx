@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { cn } from 'cn'
 import { Link, useLocation, useMatch } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Cancel01Icon, GithubIcon, Menu01Icon, NewTwitterIcon } from '@hugeicons/core-free-icons'
+import {
+  ArrowUpRight01Icon,
+  Cancel01Icon,
+  GithubIcon,
+  Menu01Icon,
+  NewTwitterIcon,
+} from '@hugeicons/core-free-icons'
 
 import { CommandPalette } from '#/components/command-palette.tsx'
 import { NavigationProgress } from '#/components/navigation-progress.tsx'
@@ -15,14 +21,19 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '#/components/ui/drawer.tsx'
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '#/components/ui/navigation-menu.tsx'
 import { ThemeToggle } from '#/components/ui/theme-toggle.tsx'
+import { uiTools } from '#/data/ui-tools.ts'
 import { useTheme } from '#/hooks/use-theme.ts'
 
-const nav = [
-  { to: '/skills', label: 'Skills' },
-  { to: '/topics', label: 'Topics' },
-  { to: '/authors', label: 'Authors' },
-] as const
+const nav = [{ to: '/skills', label: 'Design Skills' }] as const
 
 const iconLinks = [
   { href: 'https://github.com/alibey-10/deft', label: 'Deft on GitHub', icon: GithubIcon },
@@ -31,7 +42,6 @@ const iconLinks = [
 
 export function SiteHeader() {
   const [submitting, setSubmitting] = useState(false)
-  // The homepage has no sidebar, so its sections sit beside the logo.
   const isHome = useMatch({ from: '/', shouldThrow: false }) !== undefined
   // Lines up with whatever is under it: the homepage's sections or the directory's columns.
   const row = cn(
@@ -46,19 +56,40 @@ export function SiteHeader() {
           <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
             <DeftLogo className="h-[1.125rem] w-auto" />
           </Link>
-          {isHome && (
-            <nav aria-label="Sections" className="hidden items-center gap-1 text-sm lg:flex">
+          <NavigationMenu aria-label="Sections" className="hidden lg:flex">
+            <NavigationMenuList>
               {nav.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="rounded-md px-2 py-1.5 text-muted-foreground hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
+                <NavigationMenuItem key={item.to}>
+                  <NavigationMenuLink
+                    variant="bar"
+                    render={<Link to={item.to} activeOptions={{ exact: true }} />}
+                  >
+                    {item.label}
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
               ))}
-            </nav>
-          )}
+              <NavigationMenuItem>
+                <NavigationMenuTrigger>UI Tools</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="flex w-88 flex-col gap-0.5">
+                    {uiTools.map((tool) => (
+                      <li key={tool.href}>
+                        <NavigationMenuLink
+                          href={tool.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          closeOnClick
+                          className="group/tool"
+                        >
+                          <UiTool tool={tool} />
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
         </div>
         {/* Three groups: find, contribute, then the quiet utilities. */}
         <div className="hidden items-center gap-2 lg:flex">
@@ -85,8 +116,8 @@ export function SiteHeader() {
 }
 
 /**
- * The header's links, behind one button, where the sidebar and the header's own links don't
- * fit (below `lg`): a drawer from the bottom of the screen, near the thumb.
+ * The header's links, behind one button, where the header's own links don't fit
+ * (below `lg`): a drawer from the bottom of the screen, near the thumb.
  */
 function MobileMenu({
   margin,
@@ -162,13 +193,33 @@ function MobileMenu({
                   key={section.to}
                   to={section.to}
                   onClick={close}
-                  activeOptions={{ exact: section.to === '/skills' }}
+                  activeOptions={{ exact: true }}
                   className={cn(item, 'h-14 text-[2rem] font-medium tracking-[-0.035em]')}
                 >
                   {section.label}
                 </Link>
               ))}
             </nav>
+            <section aria-labelledby="menu-ui-tools" className="flex flex-col border-t pt-4">
+              <h3 id="menu-ui-tools" className="pb-1 text-sm text-muted-foreground">
+                UI Tools
+              </h3>
+              <ul className="-mx-2 flex flex-col">
+                {uiTools.map((tool) => (
+                  <li key={tool.href}>
+                    <a
+                      href={tool.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={close}
+                      className="group/tool flex items-center gap-3 rounded-lg p-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                    >
+                      <UiTool tool={tool} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
             <div className="flex flex-col border-t pt-4">
               <Link to="/ask" onClick={close} className={item}>
                 Ask AI
@@ -187,6 +238,34 @@ function MobileMenu({
         </div>
       </DrawerContent>
     </Drawer>
+  )
+}
+
+/** What a link to a UI tool holds: its logo, its name over a description, and an "opens elsewhere" arrow. */
+function UiTool({ tool }: { tool: (typeof uiTools)[number] }) {
+  return (
+    <>
+      {/* The logos are light marks, so they sit on a dark tile in both themes. */}
+      <img
+        src={tool.logo}
+        alt=""
+        width={36}
+        height={36}
+        className="size-9 shrink-0 rounded-lg bg-[#111] ring-1 ring-foreground/10"
+      />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-sm font-medium">{tool.name}</span>
+        <span className="text-[0.8125rem] leading-snug text-pretty text-reading">
+          {tool.description}
+        </span>
+      </span>
+      <HugeiconsIcon
+        icon={ArrowUpRight01Icon}
+        aria-hidden
+        className="size-4 shrink-0 text-muted-foreground group-hover/tool:text-foreground"
+      />
+      <span className="sr-only">(opens in a new tab)</span>
+    </>
   )
 }
 
