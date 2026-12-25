@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef } from 'react'
 import { cn } from 'cn'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Cancel01Icon, Search01Icon } from '@hugeicons/core-free-icons'
@@ -9,7 +9,7 @@ export function SkillSearch({
   placeholder = 'Search skills…',
   size = 'default',
   variant = 'outline',
-  hint,
+  hotkey,
   className,
   id,
 }: {
@@ -20,7 +20,8 @@ export function SkillSearch({
   size?: 'default' | 'sm'
   /** `outline` is a boxed field; `underline` is a single rule, for fields that sit in a column. */
   variant?: 'outline' | 'underline'
-  hint?: ReactNode
+  /** Key that focuses this field, shown at its end while it's empty. The caller binds it. */
+  hotkey?: string
   className?: string
 }) {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -35,9 +36,9 @@ export function SkillSearch({
       className={cn(
         'group/search flex w-full min-w-0 cursor-text items-center transition-[border-color,box-shadow,background-color] duration-150',
         variant === 'outline'
-          ? 'rounded-lg border border-border bg-card/80 shadow-xs hover:border-foreground/20 hover:bg-card focus-within:border-redline/80 focus-within:bg-card focus-within:ring-1 focus-within:ring-redline/30 dark:shadow-none'
+          ? 'rounded-lg border border-border bg-card/80 shadow-xs not-focus-within:hover:border-foreground/20 hover:bg-card focus-within:border-redline/80 focus-within:bg-card focus-within:ring-1 focus-within:ring-redline/30 dark:shadow-none'
           : // The rule thickens to 2px in redline on focus, drawn as a shadow so the text doesn't shift.
-            'border-b border-border hover:border-foreground/25 focus-within:border-redline focus-within:shadow-[0_1px_0_0_var(--redline)]',
+            'border-b border-border not-focus-within:hover:border-foreground/25 focus-within:border-redline focus-within:shadow-[0_1px_0_0_var(--redline)]',
         size === 'sm' ? 'h-8 gap-2 px-2.5 text-sm' : 'h-12 gap-2.5 px-4 text-base',
         className,
       )}
@@ -55,10 +56,11 @@ export function SkillSearch({
         id={id}
         type="search"
         aria-label={placeholder.replace(/…$/, '')}
+        aria-keyshortcuts={hotkey}
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        // Escape leaves the field, so single-key hotkeys (/, D) work again.
+        // Escape leaves the field, so single-key hotkeys (/, T, D) work again.
         onKeyDown={(event) => {
           if (event.key === 'Escape') event.currentTarget.blur()
         }}
@@ -85,10 +87,13 @@ export function SkillSearch({
           />
         </button>
       ) : (
-        hint && (
-          <span className="shrink-0 font-mono text-xs text-muted-foreground/70 tabular-nums select-none">
-            {hint}
-          </span>
+        hotkey && (
+          <kbd
+            aria-hidden
+            className="hidden h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-[4px] border border-border px-1 font-mono text-[0.6875rem] leading-none text-muted-foreground/80 select-none sm:inline-flex"
+          >
+            {hotkey}
+          </kbd>
         )
       )}
     </div>

@@ -11,6 +11,7 @@ import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
+import { SKILLS_SEARCH_ID, useSkillsSearchHotkey } from '#/hooks/use-nav-hotkeys.ts'
 import { useDirectory, type Author, type RegistrySkill, type TopicSlug } from '#/lib/directory.ts'
 
 const PAGE_SIZE = 20
@@ -53,7 +54,7 @@ let lastList: { q: string; skills: RegistrySkill[] } | undefined
 function SkillsPage() {
   const { q = '' } = Route.useSearch()
   const navigate = Route.useNavigate()
-  const { allSkills } = useDirectory()
+  useSkillsSearchHotkey()
   const [remembered] = useState(() => lastList)
   const restored = remembered?.q === q ? remembered.skills : undefined
   const { results, status, loadMore } = usePaginatedQuery(
@@ -96,8 +97,9 @@ function SkillsPage() {
 
       <section aria-label="All skills" className="flex flex-col gap-6">
         <SkillSearch
+          id={SKILLS_SEARCH_ID}
           value={q}
-          hint={`${count.format(allSkills.length)} skills`}
+          hotkey="/"
           onChange={(value) =>
             navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
           }
