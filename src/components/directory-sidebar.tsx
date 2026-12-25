@@ -230,11 +230,7 @@ export function DirectorySidebar() {
           variant="underline"
           className="px-1"
           placeholder={tab === 'topics' ? 'Filter topics…' : 'Filter authors…'}
-          hint={
-            <kbd className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[4px] border border-border px-1 font-mono text-[0.6875rem] leading-none text-muted-foreground/80">
-              /
-            </kbd>
-          }
+          hotkey="T"
         />
 
         <TabsContent value="topics" className="min-h-0">
