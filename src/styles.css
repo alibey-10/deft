@@ -648,10 +648,13 @@ body {
  * Reading sheet (reading-sheet.tsx): the skill page's text sits on a sheet of cotton paper, a step
  * nearer than the header, sidebar and contents around it. While a sheet is on the page, the page
  * background moves away from the paper colour (`--desk`) and the sheet moves toward the light.
- * `--depth` is how far apart they go, from 0 (flat) to 1.
+ * `--depth` is how far apart they go, from 0 (flat) to 1. The page shows above and below the sheet
+ * too (`--sheet-gap-*`), so it lies on the page instead of running through it.
  */
 :root {
   --depth: 0.65;
+  --sheet-gap-top: 1.5rem;
+  --sheet-gap-bottom: 2.5rem;
   --desk-far: #e8e7e5;
   --sheet-near: #fffdfa;
   --sheet-grain: url('./assets/cotton-light.webp');
@@ -706,14 +709,15 @@ body {
   --sidebar: var(--sheet);
   position: relative;
   max-width: 56rem;
-  min-height: calc(100svh - 3.5rem);
+  /* A short skill still gets a full sheet: the window, less the header and the gaps. */
+  min-height: calc(100svh - 3.5rem - var(--sheet-gap-top) - var(--sheet-gap-bottom));
   height: 100%;
   margin-inline: auto;
   padding: 4.25rem var(--sheet-margin) 4.5rem;
   background: var(--sheet-grain) 0 0 / 256px 256px var(--sheet);
+  border-radius: 4px;
   box-shadow:
-    -1px 0 0 var(--sheet-rim),
-    1px 0 0 var(--sheet-rim),
+    0 0 0 1px var(--sheet-rim),
     0 0 14px var(--sheet-shade),
     0 0 48px var(--sheet-shade);
 
@@ -763,6 +767,7 @@ body {
 @media (max-width: 47.99rem) {
   [data-slot='reading-sheet'] {
     padding-top: 2.5rem;
+    border-radius: 0;
 
     & > .header-fade {
       margin-top: -2.5rem;
