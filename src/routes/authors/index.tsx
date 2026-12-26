@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { PageIntro } from '#/components/site-header.tsx'
-import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
+import { UrlSkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { useDirectory } from '#/lib/directory.ts'
 import { linkClass } from '#/lib/link-class.ts'
@@ -51,7 +51,7 @@ function AuthorsPage() {
         }
         className="pb-10"
       />
-      <SkillSearch
+      <UrlSkillSearch
         value={query}
         onChange={(value) =>
           navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })

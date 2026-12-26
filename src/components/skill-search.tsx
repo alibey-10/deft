@@ -1,5 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import { cn } from 'cn'
+import { useRouter } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Cancel01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 
@@ -103,3 +104,29 @@ export function SkillSearch({
 /** Shared `?q=` search param validation for skill listing routes. */
 export const validateSkillSearch = (search: Record<string, unknown>): { q?: string } =>
   typeof search.q === 'string' && search.q ? { q: search.q } : {}
+
+/**
+ * A `SkillSearch` whose value lives in `?q=`. The router commits a new URL in a later render, and
+ * an input whose value lags its keystrokes loses the caret to the end of the text. So the field
+ * holds its own text, and only takes the URL's when that changes (Back, a link).
+ */
+export function UrlSkillSearch({ value, onChange, ...props }: ComponentProps<typeof SkillSearch>) {
+  const router = useRouter()
+  const [text, setText] = useState(value)
+
+  // `value` can be a few keystrokes behind; the router's latest location never is.
+  useEffect(() => {
+    setText(validateSkillSearch(router.latestLocation.search).q ?? '')
+  }, [router, value])
+
+  return (
+    <SkillSearch
+      {...props}
+      value={text}
+      onChange={(next) => {
+        setText(next)
+        onChange(next)
+      }}
+    />
+  )
+}

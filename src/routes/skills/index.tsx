@@ -11,7 +11,7 @@ import { AuthorHoverLink } from '#/components/author-hover-card.tsx'
 import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
-import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
+import { UrlSkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
 import { SKILLS_SEARCH_ID, useSkillsSearchHotkey } from '#/hooks/use-nav-hotkeys.ts'
 import { useDirectory, type Author, type RegistrySkill, type TopicSlug } from '#/lib/directory.ts'
 import { linkClass } from '#/lib/link-class.ts'
@@ -116,7 +116,7 @@ function SkillsPage() {
           q && 'lg:pt-2',
         )}
       >
-        <SkillSearch
+        <UrlSkillSearch
           id={SKILLS_SEARCH_ID}
           value={q}
           hotkey="/"
