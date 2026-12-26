@@ -1,15 +1,10 @@
 import { Link } from '@tanstack/react-router'
-import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  BookOpen01Icon,
-  Link01Icon,
-  Location01Icon,
-  UserGroupIcon,
-} from '@hugeicons/core-free-icons'
+import { cn } from 'cn'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '#/components/ui/hover-card.tsx'
 import type { Author } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
 
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 
@@ -62,29 +57,29 @@ export function AuthorHoverLink({
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
             {profile && (
-              <Meta icon={UserGroupIcon}>
+              <Meta>
                 <span className="font-medium text-foreground tabular-nums">
                   {compact.format(profile.followers)}
                 </span>
                 {profile.followers === 1 ? 'follower' : 'followers'}
               </Meta>
             )}
-            <Meta icon={BookOpen01Icon}>
+            <Meta>
               <span className="font-medium text-foreground tabular-nums">{skillCount}</span>
               {skillCount === 1 ? 'skill' : 'skills'}
             </Meta>
             {profile?.location && (
-              <Meta icon={Location01Icon}>
+              <Meta>
                 <span className="max-w-40 truncate">{profile.location}</span>
               </Meta>
             )}
             {profile?.website && (
-              <Meta icon={Link01Icon}>
+              <Meta>
                 <a
                   href={profile.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="max-w-48 truncate hover:text-foreground"
+                  className={cn(linkClass, 'max-w-48 truncate text-foreground')}
                 >
                   {profile.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                 </a>
@@ -97,17 +92,6 @@ export function AuthorHoverLink({
   )
 }
 
-function Meta({
-  icon,
-  children,
-}: {
-  icon: React.ComponentProps<typeof HugeiconsIcon>['icon']
-  children: React.ReactNode
-}) {
-  return (
-    <span className="inline-flex min-w-0 items-center gap-1">
-      <HugeiconsIcon icon={icon} className="size-3.5 shrink-0" aria-hidden />
-      {children}
-    </span>
-  )
+function Meta({ children }: { children: React.ReactNode }) {
+  return <span className="inline-flex min-w-0 items-center gap-1">{children}</span>
 }

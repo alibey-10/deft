@@ -56,7 +56,6 @@ function ReportPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Admin"
         title="Skills update report"
         description="Every 3 days, each known author's GitHub repos are checked for SKILL.md files that aren't in the directory yet, and every directory skill is checked for a source file that has gone missing."
       />
@@ -88,23 +87,23 @@ function RunSummary({ run, isLatest }: { run: Run; isLatest: boolean }) {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-        <Badge variant={run.status === 'running' ? 'secondary' : 'outline'}>
-          {run.status === 'running'
-            ? `Running · ${run.authorsDone}/${run.authorsTotal} authors`
-            : 'Done'}
-        </Badge>
+        {run.status === 'running' && (
+          <Badge variant="secondary">
+            Running, {run.authorsDone} of {run.authorsTotal} authors
+          </Badge>
+        )}
         <span>
           {isLatest ? 'Latest scan' : 'Scan'} started {formatDate(run.startedAt)}
           {run.finishedAt && `, took ${formatDuration(run.finishedAt - run.startedAt)}`}
         </span>
-        <span>· {run.trigger === 'cron' ? 'Scheduled' : 'Manual'}</span>
-        <span>· {run.authorsTotal} authors</span>
+        <span>{run.trigger === 'cron' ? 'Scheduled' : 'Manual'}</span>
+        {run.status !== 'running' && <span>{run.authorsTotal} authors</span>}
       </div>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3 lg:grid-cols-6">
+      <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col gap-1 bg-background p-4">
-            <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-            <dd className="text-2xl font-semibold tabular-nums">{stat.value}</dd>
+          <div key={stat.label} className="flex gap-1.5">
+            <dt className="text-muted-foreground">{stat.label}</dt>
+            <dd className="font-medium tabular-nums">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -224,8 +223,8 @@ function MissingSection({ missing, run }: { missing: Report['missing']; run: Run
                   <Badge variant="destructive">{missingReasonLabel[s.missingReason]}</Badge>
                 )}
                 <span>
-                  Since {formatDate(s.missingSince)} · {s.missingScans}{' '}
-                  {s.missingScans === 1 ? 'scan' : 'scans'}
+                  Since {formatDate(s.missingSince)} ({s.missingScans}{' '}
+                  {s.missingScans === 1 ? 'scan' : 'scans'})
                 </span>
               </div>
             </li>
@@ -299,7 +298,7 @@ function RunHistory({ runs, selectedId }: { runs: Report['runs']; selectedId: Ru
                 {r.status === 'running' ? 'Running' : r.trigger === 'cron' ? 'Scheduled' : 'Manual'}
               </span>
               <span className="ml-auto text-muted-foreground tabular-nums">
-                +{r.added} new · {r.newlyMissing} missing · {r.restored} restored
+                {r.added} new, {r.newlyMissing} missing, {r.restored} restored
               </span>
             </Link>
           </li>

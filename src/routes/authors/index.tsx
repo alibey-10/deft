@@ -1,19 +1,20 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useState } from 'react'
 
 import { PageIntro } from '#/components/site-header.tsx'
-import { SkillSearch } from '#/components/skill-search.tsx'
+import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { useDirectory } from '#/lib/directory.ts'
 
 export const Route = createFileRoute('/authors/')({
+  validateSearch: validateSkillSearch,
   head: () => ({ meta: [{ title: 'Authors - Deft' }] }),
   component: AuthorsPage,
 })
 
 function AuthorsPage() {
   const { authors } = useDirectory()
-  const [query, setQuery] = useState('')
+  const { q: query = '' } = Route.useSearch()
+  const navigate = Route.useNavigate()
   const needle = query.trim().toLowerCase()
   const results = needle
     ? authors.filter(
@@ -23,13 +24,12 @@ function AuthorsPage() {
 
   return (
     <>
-      <PageIntro
-        title="Authors"
-        description="The people and teams publishing design skills for coding agents."
-      >
+      <PageIntro title="Authors">
         <SkillSearch
           value={query}
-          onChange={setQuery}
+          onChange={(value) =>
+            navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
+          }
           placeholder="Search authors or repos…"
           className="max-w-md"
         />
@@ -52,8 +52,11 @@ function AuthorsPage() {
                     {author.repos.join(', ')}
                   </span>
                 </span>
-                <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+                <span className="relative shrink-0 text-sm text-muted-foreground tabular-nums">
                   {author.skills.length}
+                  <span className="sr-only">
+                    {author.skills.length === 1 ? ' skill' : ' skills'}
+                  </span>
                 </span>
               </Link>
             </li>

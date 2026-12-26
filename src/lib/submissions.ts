@@ -1,12 +1,15 @@
 import { createServerFn } from '@tanstack/react-start'
+import type { FunctionReturnType } from 'convex/server'
 import { z } from 'zod'
 
 import { isAdminRequest } from '#/lib/admin.server.ts'
 import { getConvex } from '#/lib/skill-source.server.ts'
-import { getSubmitClientKey, getSubmitSecret } from '#/lib/submissions.server.ts'
+import { findListedSkill, getSubmitClientKey, getSubmitSecret } from '#/lib/submissions.server.ts'
 import { api } from '../../convex/_generated/api'
 import type { Id } from '../../convex/_generated/dataModel'
 import { topicSlugs } from '../../convex/validators.ts'
+
+type SubmitResult = FunctionReturnType<typeof api.submissions.submit>
 
 const submitInput = z.object({
   url: z.string().min(1).max(2000),
@@ -16,12 +19,25 @@ const submitInput = z.object({
  * Submits a skill URL through the Worker so Convex can verify the shared server secret and
  * enforce per-IP and global rate limits on a hashed client IP.
  *
+ * A link to a skill that's already listed is answered from the directory first, so it doesn't
+ * depend on the secret, GitHub or the classifier, or use up the caller's rate limit.
+ *
  * Requires `SUBMIT_TOKEN` or `ADMIN_TOKEN` to match between the Worker (or `.env.local` in
  * local dev) and the Convex deployment, matching `listPendingServerFn` / `reviewSubmissionServerFn`.
  */
 export const submitSkillServerFn = createServerFn({ method: 'POST' })
   .validator((data: z.input<typeof submitInput>) => submitInput.parse(data))
-  .handler(async ({ data }) => {
+  .handler(async ({ data }): Promise<SubmitResult> => {
+    const listed = await findListedSkill(data.url, (pathSlug) =>
+      getConvex().query(api.directory.getSkillSource, { pathSlug }),
+    )
+    if (listed)
+      return {
+        ok: false,
+        error: 'exists',
+        existing: { ...listed, status: 'approved', match: 'file' },
+      }
+
     const secret = getSubmitSecret()
     if (!secret) throw new Error('Submissions are not configured (set SUBMIT_TOKEN or ADMIN_TOKEN)')
     const clientKey = await getSubmitClientKey(secret)

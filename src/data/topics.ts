@@ -21,13 +21,13 @@ export const topicsBySlug = {
   motion: {
     slug: 'motion',
     label: 'Motion',
-    description: 'CSS and web animations, scroll effects, and page transitions that feel natural.',
+    description: 'CSS and web animations, scroll effects, page transitions, and easing.',
     isDesignCore: true,
   },
   systems: {
     slug: 'systems',
     label: 'Systems',
-    description: 'Design systems, design tokens, and reusable component libraries that scale.',
+    description: 'Design systems, design tokens, and reusable component libraries.',
     isDesignCore: true,
     relatedLinks: [
       {
@@ -46,20 +46,19 @@ export const topicsBySlug = {
   visual: {
     slug: 'visual',
     label: 'Visual',
-    description: 'UI design, layout, visual hierarchy, and art direction for polished interfaces.',
+    description: 'UI design, layout, visual hierarchy, and art direction.',
     isDesignCore: true,
   },
   'web-design': {
     slug: 'web-design',
     label: 'Web design',
-    description:
-      'Website and landing page design, with page layouts that look designed, not generated.',
+    description: 'Landing pages, company websites, page layout, and web design reviews.',
     isDesignCore: true,
   },
   interaction: {
     slug: 'interaction',
     label: 'Interaction',
-    description: 'Micro-interactions, hover effects, forms, and user flows that feel intuitive.',
+    description: 'Micro-interactions, hover effects, gestures, forms, and user flows.',
     isDesignCore: true,
   },
   performance: {
@@ -71,15 +70,13 @@ export const topicsBySlug = {
   craft: {
     slug: 'craft',
     label: 'Craft',
-    description:
-      'Spacing, shadows, alignment, and pixel-perfect details that make an interface feel finished.',
+    description: 'Spacing, shadows, alignment, and the small details of an interface.',
     isDesignCore: true,
   },
   taste: {
     slug: 'taste',
     label: 'Taste',
-    description:
-      'Design taste and clear aesthetic direction for distinctive UI that avoids generic AI slop.',
+    description: 'Choosing an aesthetic direction and avoiding generic AI-made UI.',
     isDesignCore: true,
   },
   typography: {
@@ -104,21 +101,19 @@ export const topicsBySlug = {
   '3d': {
     slug: '3d',
     label: '3D',
-    description:
-      '3D websites, WebGL and WebGPU effects, shaders, and particles for immersive pages.',
+    description: '3D websites, WebGL and WebGPU effects, shaders, and particles.',
     isDesignCore: true,
   },
   architecture: {
     slug: 'architecture',
     label: 'Architecture',
-    description:
-      'Project structure, routing, state management, and frontend code that scales with your app.',
+    description: 'Project structure, routing, state management, and frontend patterns.',
     isDesignCore: true,
   },
   testing: {
     slug: 'testing',
     label: 'Testing',
-    description: 'Playwright and end-to-end tests, UI reviews, and quality audits before you ship.',
+    description: 'Playwright and end-to-end tests, UI reviews, and quality audits.',
     isDesignCore: true,
   },
   debugging: {
@@ -154,35 +149,31 @@ export const topicsBySlug = {
   nextjs: {
     slug: 'nextjs',
     label: 'Next.js',
-    description: 'App Router patterns, caching, and page transitions in production apps.',
+    description: 'App Router patterns, caching, and page transitions.',
     isDesignCore: false,
   },
   nuxt: {
     slug: 'nuxt',
     label: 'Nuxt',
-    description:
-      'Build full-stack Vue apps with server-side rendering and simple file-based routing.',
+    description: 'Full-stack Vue apps with server-side rendering and file-based routing.',
     isDesignCore: false,
   },
   vue: {
     slug: 'vue',
     label: 'Vue',
-    description:
-      'Components, composables, reactivity, and Pinia state management for growing apps.',
+    description: 'Components, composables, reactivity, and Pinia state management.',
     isDesignCore: false,
   },
   'react-native': {
     slug: 'react-native',
     label: 'React Native',
-    description:
-      'Native mobile UI, smooth animations, gestures, and performance for iOS and Android.',
+    description: 'Native mobile UI, animations, gestures, and performance on iOS and Android.',
     isDesignCore: false,
   },
   expo: {
     slug: 'expo',
     label: 'Expo',
-    description:
-      'Expo Router navigation, polished native UI, animations, and app builds for iOS and Android.',
+    description: 'Expo Router navigation, native UI, animations, and iOS and Android builds.',
     isDesignCore: false,
   },
   threejs: {
@@ -194,7 +185,7 @@ export const topicsBySlug = {
   remotion: {
     slug: 'remotion',
     label: 'Remotion',
-    description: 'Create product launch videos in React, with animation, captions, and rendering.',
+    description: 'Product videos made in React, with animation, captions, and rendering.',
     isDesignCore: false,
   },
   swiftui: {

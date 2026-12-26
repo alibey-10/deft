@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { GithubIcon, Link01Icon, Location01Icon, UserGroupIcon } from '@hugeicons/core-free-icons'
+import { GithubIcon } from '@hugeicons/core-free-icons'
 
 import { cn } from 'cn'
 
@@ -11,6 +11,7 @@ import { CappedSkillGrid, validateShowSearch } from '#/components/capped-skill-g
 import { RepoStars } from '#/components/repo-stars.tsx'
 import { Card, CardDescription, CardHeader, CardTitle } from '#/components/ui/card.tsx'
 import { loadDirectory, useDirectory } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
 
 export const Route = createFileRoute('/authors/$author')({
   validateSearch: validateShowSearch,
@@ -62,8 +63,7 @@ function AuthorPage() {
       >
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
           {profile && (
-            <li className="flex items-center gap-1.5">
-              <HugeiconsIcon icon={UserGroupIcon} className="size-4" aria-hidden />
+            <li>
               <span>
                 <span className="font-medium text-foreground tabular-nums">
                   {formatCount(profile.followers)}
@@ -72,20 +72,14 @@ function AuthorPage() {
               </span>
             </li>
           )}
-          {profile?.location && (
-            <li className="flex items-center gap-1.5">
-              <HugeiconsIcon icon={Location01Icon} className="size-4" aria-hidden />
-              {profile.location}
-            </li>
-          )}
+          {profile?.location && <li>{profile.location}</li>}
           {profile?.website && (
-            <li className="flex min-w-0 items-center gap-1.5">
-              <HugeiconsIcon icon={Link01Icon} className="size-4 shrink-0" aria-hidden />
+            <li className="flex min-w-0">
               <a
                 href={profile.website}
                 target="_blank"
                 rel="noreferrer"
-                className="truncate hover:text-foreground"
+                className={cn(linkClass, 'truncate text-foreground')}
               >
                 {profile.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
               </a>

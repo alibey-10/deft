@@ -76,12 +76,12 @@ export function AgentSession() {
       <div className="mx-auto flex max-w-[100rem] flex-col gap-[clamp(2.5rem,7svh,4.5rem)] px-(--gutter)">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-7 lg:grid-cols-[repeat(2,minmax(0,1fr))]">
           <h2 id="agent-title" data-slot="home-statement">
-            Or let your agent do the looking.
+            Or let your agent search for you.
           </h2>
           <div className="flex min-w-0 flex-col gap-6 lg:justify-end">
             <p className="max-w-[34rem] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.45] text-pretty text-muted-foreground">
-              Connect Deft once. From then on, your agent searches the directory mid-task and reads
-              the skill it needs. Free, with no account or API key.
+              Your agent searches the directory mid-task and reads the skill it needs. It’s free,
+              with no account or API key.
             </p>
             <div className="flex flex-col gap-3">
               <InstallCommand command={`claude mcp add --transport http deft ${MCP_URL}`} />

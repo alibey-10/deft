@@ -127,10 +127,9 @@ export const Route = createRootRouteWithContext<{
 function NotFound() {
   return (
     <div className="flex flex-col items-center gap-3 py-24 text-center">
-      <h1 className="text-2xl font-semibold">Not found</h1>
-      <p className="text-muted-foreground">That topic, author, or page doesn’t exist.</p>
+      <h1 className="text-2xl font-semibold">Page not found</h1>
       <Link to="/skills" className={cn('text-sm', linkClass)}>
-        Back to all skills
+        Browse all skills
       </Link>
     </div>
   )

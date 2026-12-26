@@ -29,7 +29,6 @@ function SubmissionsPage() {
   if (!pending)
     return (
       <PageIntro
-        eyebrow="Admin"
         title="Submissions"
         description={
           <>
@@ -45,9 +44,8 @@ function SubmissionsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Admin"
         title="Submissions"
-        description="Skills people submitted from the site, oldest first. Approving one adds it to the directory with the topics selected below."
+        description="Approving a skill adds it to the directory with the topics you select."
       />
       {pending.length === 0 ? (
         <p className="py-12 text-center text-muted-foreground">Nothing waiting for review.</p>
@@ -105,7 +103,6 @@ function SubmissionEntry({ submission }: { submission: Submission }) {
         </div>
         <div className="font-mono text-[0.8125rem] text-muted-foreground">
           {submission.user}/{submission.repo}
-          {submission.files.length > 0 && ` · ${submission.files.length} extra files`}
         </div>
         <p className="max-w-[70ch] text-sm leading-relaxed text-muted-foreground">
           {submission.description}

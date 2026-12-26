@@ -7,11 +7,11 @@ import { SiteFooter } from '#/components/site-footer.tsx'
 /** Things people build, one at a time in the empty field. Each needs a different kind of help. */
 const EXAMPLES = [
   'A checkout form that works on phones',
-  'A dashboard my CFO will actually read',
-  'A drawer that closes when I flick it',
+  'A dashboard for a finance team',
+  'A drawer I can swipe closed',
   'A date picker for screen readers',
-  'A 3D globe that loads before I retire',
-  'A dark mode that isn’t just inverted',
+  'A 3D globe that loads fast',
+  'A dark mode for our docs site',
 ]
 const TYPE = 38
 const ERASE = 14
@@ -151,7 +151,7 @@ function Question({
     <div className="mx-auto flex h-full w-full max-w-[100rem] flex-col justify-between gap-10 px-(--gutter) pt-[clamp(5rem,15svh,9rem)] pb-8">
       <form onSubmit={onSubmit} className="flex flex-col gap-[clamp(2rem,7svh,4.5rem)]">
         <h2 id={`${id}-title`} data-slot="home-statement" data-size="line">
-          <label htmlFor={`${id}-ask`}>So, what are you building?</label>
+          <label htmlFor={`${id}-ask`}>What are you building?</label>
         </h2>
         <div className="flex flex-col gap-4">
           <div data-slot="close-ask">
@@ -176,9 +176,7 @@ function Question({
               Ask Deft
             </button>
           </div>
-          <p className="text-[1.0625rem] text-balance">
-            One sentence is enough. Deft suggests the skills that fit.
-          </p>
+          <p className="text-[1.0625rem] text-balance">Deft suggests skills that fit.</p>
         </div>
       </form>
 

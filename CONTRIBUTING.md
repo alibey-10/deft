@@ -18,6 +18,9 @@ bun run dev        # http://localhost:3000
 the box. Secrets and per-machine settings (`CONVEX_DEPLOYMENT`, `OPENROUTER_API_KEY`) go in
 `.env.local`, which is git-ignored.
 
+Submitting a new skill locally also needs `ADMIN_TOKEN` (or `SUBMIT_TOKEN`) in `.env.local`, with the
+same value as the dev Convex deployment. Without it the dialog says "Couldn't submit right now".
+
 Before you push, run:
 
 ```bash

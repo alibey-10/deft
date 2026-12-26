@@ -1,5 +1,6 @@
-import { createFileRoute, Link, notFound, type ErrorComponentProps } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
+import { cn } from 'cn'
 import { ArrowUpRight01Icon, GithubIcon, StarIcon } from '@hugeicons/core-free-icons'
 
 import { InlineCode } from '#/components/inline-code.tsx'
@@ -13,6 +14,7 @@ import { Badge } from '#/components/ui/badge.tsx'
 import { loadDirectory, topicLabel, useDirectory, type RegistrySkill } from '#/lib/directory.ts'
 import { fetchSkillMarkdown } from '#/lib/fetch-skill.ts'
 import { buildInstallCommand } from '#/lib/install-command.ts'
+import { linkClass } from '#/lib/link-class.ts'
 import { parseSkill } from '#/lib/skill-content.ts'
 
 /** The frontmatter worth reading before installing. The rest is settings for the agent. */
@@ -219,7 +221,7 @@ function FileTabs({ skill, active }: { skill: RegistrySkill; active?: string }) 
   )
 }
 
-function SkillError({ error }: ErrorComponentProps) {
+function SkillError() {
   const { _splat } = Route.useParams()
   const skill = useDirectory().getSkill(_splat ?? '')
   return (
@@ -227,10 +229,17 @@ function SkillError({ error }: ErrorComponentProps) {
       <ReadingSheet>
         {skill && <SkillHeader skill={skill} />}
         <div className="rounded-lg border p-6 text-sm">
-          <p className="font-medium">Couldn't load this skill's content.</p>
-          <p className="mt-1 text-muted-foreground">
-            {error instanceof Error ? error.message : String(error)}
-          </p>
+          <p className="font-medium">Couldn’t load this skill.</p>
+          {skill && (
+            <a
+              href={skill.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(linkClass, 'mt-3 inline-block')}
+            >
+              Read it on GitHub
+            </a>
+          )}
         </div>
       </ReadingSheet>
     </div>

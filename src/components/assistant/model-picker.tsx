@@ -24,13 +24,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '#/components/ui/dropdown-menu.tsx'
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from '#/components/ui/field.tsx'
+import { Field, FieldError, FieldGroup, FieldLabel } from '#/components/ui/field.tsx'
 import { Input } from '#/components/ui/input.tsx'
 import { InputGroupButton } from '#/components/ui/input-group.tsx'
 import { adminSignOutServerFn } from '#/lib/admin.ts'
@@ -153,7 +147,7 @@ function CustomModelDialog({
     >
       <DialogContent>
         <form
-          className="flex flex-col gap-4"
+          className="contents"
           onSubmit={(event) => {
             event.preventDefault()
             setTouched(true)
@@ -163,7 +157,7 @@ function CustomModelDialog({
           <DialogHeader>
             <DialogTitle>Use another model</DialogTitle>
             <DialogDescription>
-              Any OpenRouter model id. It needs tool calling to search skills.
+              Any model id from openrouter.ai/models that supports tool calling.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
@@ -178,10 +172,8 @@ function CustomModelDialog({
                 onChange={(event) => setDraft(event.target.value)}
                 onBlur={() => setTouched(true)}
               />
-              {invalid ? (
+              {invalid && (
                 <FieldError>Use the provider/model format, e.g. qwen/qwen3.8-flash.</FieldError>
-              ) : (
-                <FieldDescription>Find ids at openrouter.ai/models.</FieldDescription>
               )}
             </Field>
           </FieldGroup>
