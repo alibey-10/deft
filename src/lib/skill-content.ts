@@ -28,15 +28,31 @@ export function nodeText(node: ReactNode): string {
   return ''
 }
 
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ' }
+
 /** Strip inline markdown so heading text matches what the renderer outputs. */
 function inlineText(markdown: string) {
-  return markdown
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, '')
-    .replace(/(\*\*|__|\*|_|~~|`)/g, '')
-    .replace(/\s+#+\s*$/, '')
-    .trim()
+  return (
+    markdown
+      .replace(/\s+#+\s*$/, '')
+      // Every second part is what a code span holds, which is shown exactly as written.
+      .split(/(?<!`)(?:`([^`]+)`|``(.+?)``)(?!`)/)
+      .map((part, i) => {
+        if (part === undefined) return ''
+        if (i % 3 !== 0) return part
+        return part
+          .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+          .replace(/<\/?[a-z][^>]*>/gi, '')
+          .replace(/(?<!\\)(\*\*|\*|~~)/g, '')
+          .replace(/(?<![\p{L}\p{N}\\])__?(?=\S)|(?<=[^\s\\])__?(?![\p{L}\p{N}])/gu, '')
+          .replace(/\\([!-/:-@[-`{-~])/g, '$1')
+          .replace(/&(amp|lt|gt|quot|nbsp);/g, (_, name: string) => ENTITIES[name])
+      })
+      .join('')
+      // Last, because a link's text can hold a code span.
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .trim()
+  )
 }
 
 /** Separates the YAML between the opening `---` lines from the Markdown under it. */
@@ -68,24 +84,54 @@ function parseFrontmatter(source: string) {
   return { frontmatter, body }
 }
 
-function extractToc(body: string): TocEntry[] {
-  const toc: TocEntry[] = []
+/** The headings of a Markdown file, each with the line it's on, counted from 1. */
+function scanHeadings(body: string): (TocEntry & { line: number })[] {
+  const headings: (TocEntry & { line: number })[] = []
+  const used = new Map<string, number>()
   let fence: string | null = null
-  for (const line of body.split(/\r?\n/)) {
-    const fenceMatch = /^\s{0,3}(`{3,}|~{3,})/.exec(line)
+  let comment = false
+  for (const [index, line] of body.split(/\r?\n/).entries()) {
+    if (comment) {
+      comment = !line.includes('-->')
+      continue
+    }
+    const fenceMatch = /^\s{0,3}(`{3,}|~{3,})(.*)$/.exec(line)
     if (fenceMatch) {
-      if (!fence) fence = fenceMatch[1][0]
-      else if (fenceMatch[1][0] === fence) fence = null
+      const [, marks, info] = fenceMatch
+      if (!fence) fence = marks
+      // Only a bare fence at least as long closes one, so a longer fence can hold shorter ones.
+      else if (marks[0] === fence[0] && marks.length >= fence.length && !info.trim()) fence = null
       continue
     }
     if (fence) continue
+    if (/^\s{0,3}<!--/.test(line)) {
+      comment = !line.includes('-->')
+      continue
+    }
     const heading = /^\s{0,3}(#{2,4})\s+(.+)$/.exec(line)
     if (!heading) continue
     const text = inlineText(heading[2])
-    if (text) toc.push({ id: slugify(text), text, depth: heading[1].length })
+    if (!text) continue
+    // A repeated heading gets `-1`, `-2` and so on, as on GitHub.
+    const slug = slugify(text)
+    let id = slug
+    while (used.has(id)) {
+      const repeats = (used.get(slug) ?? 0) + 1
+      used.set(slug, repeats)
+      id = `${slug}-${repeats}`
+    }
+    used.set(id, 0)
+    headings.push({ id, text, depth: heading[1].length, line: index + 1 })
   }
-  return toc
+  return headings
 }
+
+const extractToc = (body: string): TocEntry[] =>
+  scanHeadings(body).map(({ id, text, depth }) => ({ id, text, depth }))
+
+/** The id of each heading by the line it's on, so the page and its contents agree on them. */
+export const headingIds = (body: string) =>
+  new Map(scanHeadings(body).map(({ line, id }) => [line, id]))
 
 export function parseSkill(source: string): ParsedSkill {
   const { frontmatter, body } = parseFrontmatter(source)
