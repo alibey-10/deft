@@ -674,6 +674,8 @@ body {
   --depth: 0.65;
   --sheet-gap-top: 1.5rem;
   --sheet-gap-bottom: 2.5rem;
+  /* Opens up with the gutter, and stays narrower than it: the contents belong to the sheet. */
+  --sheet-gap-contents: clamp(2.5rem, 2.5rem + (100vw - 90rem) / 15, 4rem);
   --desk-far: #e8e7e5;
   --sheet-near: #fffdfa;
   --sheet-grain: url('./assets/cotton-light.webp');
