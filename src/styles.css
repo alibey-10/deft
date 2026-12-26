@@ -645,6 +645,21 @@ body {
 }
 
 /*
+ * The space above a page's content. Beside the sidebar it is less, which puts the capitals of the
+ * page's title 24px under the header: level with the top of the sidebar's tabs, the reading sheet,
+ * and the capitals of the picks or contents heading.
+ */
+:root {
+  --page-top: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --page-top: 1rem;
+  }
+}
+
+/*
  * Reading sheet (reading-sheet.tsx): the skill page's text sits on a sheet of cotton paper, a step
  * nearer than the header, sidebar and contents around it. While a sheet is on the page, the page
  * background moves away from the paper colour (`--desk`) and the sheet moves toward the light.

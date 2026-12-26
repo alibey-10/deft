@@ -191,7 +191,7 @@ function AskPage() {
   return (
     // Fills the screen under the header (3.5rem and its 1px rule) and inside the page's 5rem of
     // padding, so the prompt is always in view.
-    <div className="mx-auto flex h-[calc(100svh-8.5rem-1px)] min-h-96 w-full max-w-4xl flex-col gap-6">
+    <div className="mx-auto flex h-[calc(100svh-6rem-var(--page-top)-1px)] min-h-96 w-full max-w-4xl flex-col gap-6">
       {isEmpty ? (
         // On a short screen the welcome scrolls, rather than pushing the prompt off the page. While
         // a saved chat is being restored it holds its space unseen, rather than flash.

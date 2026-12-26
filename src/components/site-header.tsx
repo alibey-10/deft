@@ -342,7 +342,13 @@ export function PageIntro({
   className?: string
 }) {
   return (
-    <div className={cn('flex flex-col', hero ? 'gap-4 pt-2 pb-18' : 'gap-3 pb-10', className)}>
+    <div
+      className={cn(
+        'flex flex-col',
+        hero ? 'gap-4 pt-2 pb-18 lg:-mt-0.5 lg:pt-0' : 'gap-3 pb-10',
+        className,
+      )}
+    >
       {eyebrow && (
         <div
           className={cn(

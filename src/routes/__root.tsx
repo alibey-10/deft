@@ -171,7 +171,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 <DirectorySidebar />
               </aside>
             )}
-            <main tabIndex={-1} className="min-w-0 flex-1 py-10 outline-none">
+            <main tabIndex={-1} className="min-w-0 flex-1 pt-(--page-top) pb-10 outline-none">
               <ScrollFade />
               {children}
             </main>

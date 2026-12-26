@@ -259,6 +259,7 @@ Directory pages sit in a 112rem container (`max-w-page`) with a side margin of 1
 
 - **Header:** sticky, 56px plus a hairline. It holds the same links on every page: Design Skills, DESIGN.md, MCP and UI Tools beside the wordmark, search in the middle of the page, and the actions on the right. Search shrinks to its icon and shortcut below 75rem. Below 64rem it holds only the wordmark and a menu button.
 - **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
+- **Top line:** from 64rem, the columns of a page start on one line, 24px under the header: the top of the sidebar's tabs, the reading sheet's edge, the capitals of the page's title, and the capitals of the picks or contents heading. The sidebar stays put from page to page.
 - **DESIGN.md pages:** no sidebar, since its topics and authors are for finding skills. The list page opens on a scene that runs edge to edge, with its content centered at 80rem. The page title, the list, the notes and the brand guidelines follow at 64rem. A brand's page centers its sheet, together with the contents from 80rem.
 - **MCP page:** no sidebar, for the same reason. Its content is centered at 64rem, in three sections under hairlines: setup, prompts to copy, then the tools as rows. From 48rem each section's heading sits in a 14rem column on the left.
 - **Footer:** closes a skill, topic, author or brand's DESIGN.md page, the DESIGN.md list and the MCP page. It runs the full page width, under the sidebar as well as the content.
@@ -338,8 +339,10 @@ The main unit of the directory. One 64px row from 48rem up: avatar, name, one-li
 - **Header links:** Graphite, turning Ink on hover. The active link is Ink at weight 500.
 - **UI Tools menu:** opens from the header on hover, click or Enter, as a frosted popover: 55% of the popover colour over a 12px blur, so shapes behind it still show. Each row is a link out: a 36px logo on a dark tile, the name over a short description, and an arrow at the right. The mobile menu lists the same rows.
 - **Mobile menu:** below 64rem, a drawer that rises from the bottom over a dimmed page, as tall as its links and at most 36rem wide. It has 16px top corners and a small handle, slides in over 300ms, and can be swiped down. The sections are at 2rem, the other pages at 1.125rem, and the icons are at the bottom.
+- **Sidebar groups:** a title in ink at weight 600 and 0.8125rem, in sentence case, with 24px above it and no hairline. The only lines in the column are under the tabs and the filter.
 - **Sidebar row:** 30px high, with a mono count at the right. The active row gets the selection frame and a Redline Ink count.
 - **Tabs:** a Muted track with a raised thumb that slides in 150ms.
+- **Sidebar tabs:** _Topics_ and _Authors_, each centered in half of the column, over one 1px line in ink. The line steps up and over the open tab, with rounded corners. Light comes from above, as on the reading sheet: the line is 55% at the top and 24% at the base, and the open tab has a faint tint (4.5%, 11% in dark) along its top edge that fades out before the filter. Switching hands the step over: the line lies down under one label while it rises over the other, on a spring with no bounce, in about a quarter of a second, and it can turn around halfway. It breaks around the labels as it passes them. Under the pointer it lifts 3.5px below the closed tab. With reduced motion it changes at once. It is ink, not red, so the selection frame stays the only red mark in the column.
 - **Tooltip:** ink fill, paper text, 6.4px radius.
 
 ### Footer

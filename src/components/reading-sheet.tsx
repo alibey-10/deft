@@ -8,7 +8,7 @@ import { ScrollFade } from '#/components/scroll-fade.tsx'
 export function ReadingSheet({ children }: { children: React.ReactNode }) {
   return (
     // The negative margins cancel the page's own padding, leaving just the sheet's gaps.
-    <div className="@container -mt-[calc(2.5rem-var(--sheet-gap-top))] -mb-[calc(2.5rem-var(--sheet-gap-bottom))] min-w-0 flex-1 max-md:-mx-4">
+    <div className="@container -mt-[calc(var(--page-top)-var(--sheet-gap-top))] -mb-[calc(2.5rem-var(--sheet-gap-bottom))] min-w-0 flex-1 max-md:-mx-4">
       <article data-slot="reading-sheet">
         <ScrollFade />
         {children}
