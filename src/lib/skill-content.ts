@@ -39,13 +39,20 @@ function inlineText(markdown: string) {
     .trim()
 }
 
-function parseFrontmatter(source: string) {
+/** Separates the YAML between the opening `---` lines from the Markdown under it. */
+function splitFrontmatter(source: string): { yaml: string; body: string } {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source)
-  if (!match) return { frontmatter: {}, body: source }
+  return match
+    ? { yaml: match[1], body: source.slice(match[0].length) }
+    : { yaml: '', body: source }
+}
+
+function parseFrontmatter(source: string) {
+  const { yaml, body } = splitFrontmatter(source)
 
   const frontmatter: Record<string, string> = {}
   let currentKey: string | null = null
-  for (const line of match[1].split(/\r?\n/)) {
+  for (const line of yaml.split(/\r?\n/)) {
     const pair = /^([A-Za-z][\w-]*):\s*(.*)$/.exec(line)
     if (pair) {
       currentKey = pair[1]
@@ -58,7 +65,7 @@ function parseFrontmatter(source: string) {
       currentKey = null
     }
   }
-  return { frontmatter, body: source.slice(match[0].length) }
+  return { frontmatter, body }
 }
 
 function extractToc(body: string): TocEntry[] {
@@ -84,6 +91,30 @@ export function parseSkill(source: string): ParsedSkill {
   const { frontmatter, body } = parseFrontmatter(source)
   return { frontmatter, body, toc: extractToc(body) }
 }
+
+/**
+ * Some brands only offer Markdown made from their web page, which brings the site's header, footer
+ * links and structured data along. Keeps the front matter and what the page itself says.
+ */
+export function trimWebPage(source: string): string {
+  const { yaml, body } = splitFrontmatter(source)
+  const content = body
+    .slice(Math.max(0, body.search(/^# /m)))
+    .replace(/^## Navigation\s*$[\s\S]*/m, '')
+    .replace(/^```json\s*\{\s*"@context"[\s\S]*?^```\s*$/gm, '')
+    .trim()
+  return yaml ? `---\n${yaml}\n---\n\n${content}\n` : `${content}\n`
+}
+
+/** Like `parseSkill`, but keeps the front matter as written: a DESIGN.md nests its tokens in it. */
+export function parseBrandGuide(source: string) {
+  const { yaml, body } = splitFrontmatter(source)
+  return { frontmatter: yaml, body, toc: extractToc(body) }
+}
+
+/** Puts a parsed guide back together, to copy or download. */
+export const joinBrandGuide = ({ frontmatter, body }: { frontmatter: string; body: string }) =>
+  frontmatter ? `---\n${frontmatter}\n---\n${body}` : body
 
 /** Directory URL (with trailing slash) that relative paths in a file resolve against. */
 export const dirOf = (url: string) => url.slice(0, url.lastIndexOf('/') + 1)

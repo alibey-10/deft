@@ -1,7 +1,8 @@
+import { brandGuides } from '#/data/brand-guides.ts'
 import type { Directory } from '#/lib/directory.ts'
 
 /** Public pages that don't depend on directory data. Admin, API and MCP routes stay out. */
-const STATIC_PATHS = ['/', '/skills', '/topics', '/authors', '/ask', '/docs/mcp']
+const STATIC_PATHS = ['/', '/skills', '/topics', '/authors', '/design-md', '/ask', '/docs/mcp']
 /** Static pages that list skills, so they change whenever one is added. */
 const LISTING_PATHS = new Set(['/', '/skills', '/topics', '/authors'])
 
@@ -15,7 +16,7 @@ const toDate = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 
 type Entry = { path: string; lastmod?: number }
 
-/** Every indexable page: static pages, topics with skills, authors, skills and their extra files. */
+/** Every indexable page: static pages, brand guides, topics with skills, authors, skills and their extra files. */
 export function sitemapEntries(directory: Directory): Entry[] {
   const newest = (skills: { addedAt: number }[]) => Math.max(...skills.map((s) => s.addedAt))
   const latest = directory.allSkills.length > 0 ? newest(directory.allSkills) : undefined
@@ -27,6 +28,7 @@ export function sitemapEntries(directory: Directory): Entry[] {
     lastmod: LISTING_PATHS.has(path) ? latest : undefined,
   }))
 
+  for (const guide of brandGuides) entries.push({ path: `/design-md/${guide.slug}` })
   for (const topic of directory.topicsWithSkills) {
     const skills = directory.skillsByTopic.get(topic.slug) ?? []
     entries.push({ path: `/topics/${topic.slug}`, lastmod: newest(skills) })

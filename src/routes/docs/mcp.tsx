@@ -1,11 +1,14 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { cn } from 'cn'
+import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { getRequestUrl } from '@tanstack/react-start/server'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
 
 import { CodeBlock } from '#/components/code-block.tsx'
+import { CopyPrompt } from '#/components/copy-prompt.tsx'
 import { InstallCommand } from '#/components/install-command.tsx'
+import { SiteFooter } from '#/components/site-footer.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
@@ -22,7 +25,7 @@ export const Route = createFileRoute('/docs/mcp')({
       {
         name: 'description',
         content:
-          'Connect Claude, Cursor, VS Code, Codex or any MCP client to Deft’s skills directory.',
+          'Connect Claude, Cursor, VS Code, Codex or any MCP client to Deft’s skills and DESIGN.md files.',
       },
     ],
   }),
@@ -32,163 +35,158 @@ export const Route = createFileRoute('/docs/mcp')({
 
 const SERVER = 'deft'
 
-const prompts = [
-  'Find a Deft skill for accessible form validation and summarize what it checks.',
-  'Which Deft skills cover React animation? Compare the top three.',
-  'Read the Deft skill for web design guidelines and review this page against it.',
-]
-
-const tools = [
+/** Things to ask, and what comes back. */
+const examples = [
   {
-    name: 'search_skills',
-    description: 'Full-text search across skill names, descriptions, authors, repos and topics.',
+    title: 'Skills',
+    prompts: [
+      {
+        prompt: 'Find Deft skills that help me fix a janky animation, and compare the top three.',
+        result:
+          'You get a short list with what each skill is for, who wrote it and a link to read it.',
+      },
+      {
+        prompt: 'Review my homepage with the web design guidelines skill from Deft.',
+        result:
+          'Your agent reads the skill through Deft and follows it, so there’s nothing to install.',
+      },
+      {
+        prompt: 'Find the best accessibility audit skill in Deft and install it in this project.',
+        result:
+          'Deft gives your agent the install command, and the skill stays in your project for next time.',
+      },
+    ],
   },
   {
+    title: 'DESIGN.md',
+    prompts: [
+      {
+        prompt: 'Which DESIGN.md files in Deft cover motion? Compare how they handle it.',
+        result: 'You get an answer from the brands’ own files, with a link to each one.',
+      },
+      {
+        prompt:
+          'Read Resend’s DESIGN.md from Deft as a reference, then help me write one for my app. Ask about my colors, type and tone first.',
+        result:
+          'You end up with a DESIGN.md of your own. Resend’s shows your agent what to cover, and your answers fill it in.',
+      },
+    ],
+  },
+]
+
+/** The server's tools (`lib/mcp/tools.server.ts`), in words for people. */
+const tools = [
+  { name: 'search_skills', description: 'Finds skills by name, topic, author or what they do.' },
+  {
     name: 'get_skill',
-    description:
-      'Reads a skill’s SKILL.md, or one of its reference files, plus its install command.',
+    description: 'Reads a skill or one of its reference files, and gives its install command.',
   },
   { name: 'list_topics', description: 'Lists the topics skills are grouped under.' },
   { name: 'browse_topic', description: 'Lists the skills in one topic, most-starred first.' },
-]
-
-const browserTools = [
   {
-    name: 'get_current_page',
-    description: 'Says which skill, topic or author the user has open.',
+    name: 'search_design_md',
+    description: 'Finds DESIGN.md files and brand guidelines by brand or keyword.',
   },
-  { name: 'open_skill', description: 'Opens a skill’s page, or one of its reference files.' },
-  { name: 'open_topic', description: 'Opens the list of skills in a topic.' },
+  {
+    name: 'get_design_md',
+    description: 'Reads a brand’s DESIGN.md or brand guidelines, with key takeaways.',
+  },
 ]
 
 function McpPage() {
   const { url } = Route.useLoaderData()
 
   return (
-    <article className="flex max-w-3xl flex-col">
-      <PageIntro
-        eyebrow="Docs"
-        title="Deft MCP"
-        description={
-          <>
-            Let your coding agent search and read every skill in Deft through the{' '}
-            <a
-              href="https://modelcontextprotocol.io"
-              target="_blank"
-              rel="noreferrer"
-              className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
-            >
-              Model Context Protocol
-            </a>
-            . It’s free and read-only, with no account or API key.
-          </>
-        }
-      >
-        <div className="flex max-w-xl flex-col gap-2 pt-3">
-          <span className="text-sm font-medium">Server URL</span>
-          <UrlField url={url} />
-        </div>
-      </PageIntro>
-
-      <div className="flex flex-col gap-14">
-        <Step number={1} title="Connect your client">
-          <ClientTabs url={url} />
-        </Step>
-
-        <Step number={2} title="Ask about skills">
-          <p className="text-muted-foreground">
-            Mention Deft so the agent reaches for these tools. For example:
-          </p>
-          <ul className="flex flex-col gap-2">
-            {prompts.map((prompt) => (
-              <li
-                key={prompt}
-                className="rounded-lg border bg-muted/40 px-4 py-3 text-[0.9375rem] leading-relaxed"
+    <>
+      <article className="mx-auto max-w-5xl">
+        <PageIntro
+          title="Deft MCP"
+          description={
+            <>
+              Let your coding agent search and read every skill and DESIGN.md in Deft through the{' '}
+              <a
+                href="https://modelcontextprotocol.io"
+                target="_blank"
+                rel="noreferrer"
+                className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
               >
-                “{prompt}”
-              </li>
+                Model Context Protocol
+              </a>
+              . It’s free and read-only, with no account or API key.
+            </>
+          }
+        />
+        <Section title="Setup" description="Pick the app you use.">
+          <ClientTabs url={url} />
+        </Section>
+        <Section
+          title="How to use it"
+          description="Ask in your own words, and say “Deft” so your agent knows where to look. Or copy one of these."
+        >
+          <div className="flex flex-col gap-10">
+            {examples.map(({ title, prompts }) => (
+              <div key={title} className="flex flex-col gap-4">
+                <h3 className="font-medium tracking-[-0.011em]">{title}</h3>
+                <ul className="flex flex-col gap-6">
+                  {prompts.map(({ prompt, result }) => (
+                    <li key={prompt} className="flex flex-col gap-2">
+                      <CopyPrompt>{prompt}</CopyPrompt>
+                      <Note>{result}</Note>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-        </Step>
-
-        <Section title="How it works">
-          <p className="text-muted-foreground">
-            Deft is a directory, not a host: each skill lives in its author’s GitHub repo. The agent
-            searches the directory, reads the SKILL.md it needs straight from the source, and when
-            you want to keep one, installs it with the same command shown on every{' '}
-            <Link
-              to="/skills"
-              className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
-            >
-              skill page
-            </Link>
-            :
-          </p>
-          <InstallCommand command="npx skills add https://github.com/<user>/<repo> --skill <name>" />
+          </div>
         </Section>
-
-        <Section title="In the browser (WebMCP)">
-          <p className="text-muted-foreground">
-            Every Deft page also registers these tools with{' '}
-            <a
-              href="https://webmachinelearning.github.io/webmcp/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
-            >
-              WebMCP
-            </a>
-            , so an agent built into your browser can use them on the open tab with nothing to
-            install. It adds three that drive the tab:
-          </p>
-          <ToolList tools={browserTools} />
-          <Note>
-            WebMCP is experimental. Browsers without it skip this step and the site works as usual.
-          </Note>
+        <Section
+          title="Tools"
+          description="Your agent picks the right one. You don’t have to name them."
+        >
+          <ToolList />
         </Section>
-
-        <Section title="Tools">
-          <ToolList tools={tools} />
-        </Section>
-      </div>
-    </article>
+      </article>
+      <SiteFooter className="mt-16 border-t pt-10" />
+    </>
   )
 }
 
-function Step({
-  number,
+/** A heading with a line of help, beside its content where there's room. */
+function Section({
   title,
+  description,
   children,
 }: {
-  number: number
   title: string
+  description: string
   children: React.ReactNode
 }) {
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-3 text-[1.3125rem] font-semibold tracking-[-0.015em]">
-        <span
-          aria-hidden
-          className="grid size-7 shrink-0 place-items-center rounded-full border border-redline/40 font-mono text-sm text-redline"
-        >
-          {number}
-        </span>
-        <span>
-          <span className="sr-only">Step {number}: </span>
-          {title}
-        </span>
-      </h2>
+    <section className="grid items-baseline grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 border-t py-10 md:grid-cols-[14rem_minmax(0,1fr)]">
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{title}</h2>
+        <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
+      </div>
       {children}
     </section>
   )
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function ToolList() {
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{title}</h2>
-      {children}
-    </section>
+    <dl className="divide-y">
+      {tools.map(({ name, description }) => (
+        <div
+          key={name}
+          className="grid items-baseline gap-x-6 gap-y-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)]"
+        >
+          <dt className="font-mono text-[0.8125rem]">{name}</dt>
+          <dd className="text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">
+            {description}
+          </dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
@@ -199,7 +197,7 @@ function UrlField({ url }: { url: string }) {
 /** A link styled as a button that opens a client's install flow. */
 function InstallLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} className={buttonVariants({ variant: 'outline', className: 'w-fit' })}>
+    <a href={href} className={cn(buttonVariants({ variant: 'outline' }), 'w-fit')}>
       {children}
       <HugeiconsIcon icon={ArrowUpRight01Icon} data-icon="inline-end" aria-hidden />
     </a>
@@ -207,7 +205,7 @@ function InstallLink({ href, children }: { href: string; children: React.ReactNo
 }
 
 function Note({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm leading-relaxed text-muted-foreground">{children}</p>
+  return <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{children}</p>
 }
 
 function ClientTabs({ url }: { url: string }) {
@@ -354,23 +352,5 @@ function Code({ children }: { children: React.ReactNode }) {
     <code className="rounded bg-muted px-1 py-0.5 font-mono text-[0.8125rem] text-foreground">
       {children}
     </code>
-  )
-}
-
-function ToolList({ tools }: { tools: { name: string; description: string }[] }) {
-  return (
-    <dl className="flex flex-col">
-      {tools.map((tool) => (
-        <div
-          key={tool.name}
-          className="grid gap-1 border-t py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
-        >
-          <dt>
-            <code className="font-mono text-sm font-medium">{tool.name}</code>
-          </dt>
-          <dd className="text-sm leading-relaxed text-muted-foreground">{tool.description}</dd>
-        </div>
-      ))}
-    </dl>
   )
 }

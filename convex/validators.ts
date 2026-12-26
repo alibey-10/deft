@@ -63,3 +63,6 @@ export const vMissingReason = v.union(
   v.literal('file-not-found'),
 )
 export type MissingReason = Infer<typeof vMissingReason>
+
+/** A guide's key takeaways, and the version of its file they were written from. */
+export const vTakeaways = v.object({ points: v.array(v.string()), contentHash: v.string() })

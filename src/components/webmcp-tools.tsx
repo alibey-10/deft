@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useRouter } from '@tanstack/react-router'
 
+import { brandGuideTitle, getBrandGuide } from '#/data/brand-guides.ts'
 import { topics } from '#/data/topics.ts'
 import { getTopic, useDirectory } from '#/lib/directory.ts'
 import {
@@ -33,7 +34,7 @@ export function WebMcpTools() {
         name: 'get_current_page',
         title: 'Read the current page',
         description:
-          'Get the Deft page the user has open: its URL, title, and the skill, topic or author it shows. Call this when the user says "this skill" or "this page".',
+          'Get the Deft page the user has open: its URL, title, and the skill, topic, author or DESIGN.md it shows. Call this when the user says "this skill", "this DESIGN.md" or "this page".',
         inputSchema: { type: 'object', properties: {} },
         annotations: { readOnlyHint: true },
         execute: async () => {
@@ -50,6 +51,7 @@ export function WebMcpTools() {
             }),
             ...(section === 'topics' && slug && { topic: slug }),
             ...(section === 'authors' && slug && { author: slug }),
+            ...(section === 'design-md' && getBrandGuide(slug) && { designMd: slug }),
           })
         },
       },
@@ -113,6 +115,33 @@ export function WebMcpTools() {
           if (!topic) return textResult(`Unknown topic "${str(input.topic)}".`, true)
           await router.navigate({ to: '/topics/$topic', params: { topic: topic.slug } })
           return textResult(`Opened the ${topic.label} topic.`)
+        },
+      },
+      {
+        name: 'open_design_md',
+        title: 'Open a DESIGN.md',
+        description:
+          "Show a brand's DESIGN.md or brand guidelines in this tab so the user can read, copy or download it. Get the slug from search_design_md first.",
+        inputSchema: {
+          type: 'object',
+          properties: {
+            slug: {
+              type: 'string',
+              description: 'The slug from search_design_md, e.g. "vercel".',
+            },
+          },
+          required: ['slug'],
+        },
+        execute: async (input) => {
+          const guide = getBrandGuide(str(input.slug))
+          if (!guide) {
+            return textResult(
+              `No DESIGN.md "${str(input.slug)}". Use search_design_md to find it.`,
+              true,
+            )
+          }
+          await router.navigate({ to: '/design-md/$slug', params: { slug: guide.slug } })
+          return textResult(`Opened ${brandGuideTitle(guide)}.`)
         },
       },
     ]

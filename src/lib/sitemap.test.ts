@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
+import { brandGuides } from '../data/brand-guides.ts'
 import { buildDirectory, type RegistrySkill } from './directory.ts'
 import { buildSitemapXml } from './sitemap.ts'
 
@@ -39,14 +40,16 @@ describe('buildSitemapXml', () => {
   const xml = buildSitemapXml(directory, 'https://usedeft.dev')
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
 
-  it('lists static, topic, author, skill and skill file pages with absolute URLs', () => {
+  it('lists static, brand guide, topic, author, skill and skill file pages with absolute URLs', () => {
     expect(locs).toEqual([
       'https://usedeft.dev/',
       'https://usedeft.dev/skills',
       'https://usedeft.dev/topics',
       'https://usedeft.dev/authors',
+      'https://usedeft.dev/design-md',
       'https://usedeft.dev/ask',
       'https://usedeft.dev/docs/mcp',
+      ...brandGuides.map((guide) => `https://usedeft.dev/design-md/${guide.slug}`),
       'https://usedeft.dev/topics/accessibility',
       'https://usedeft.dev/topics/motion',
       'https://usedeft.dev/authors/acme',

@@ -20,8 +20,6 @@
 }
 
 :root {
-  /* The markup red as a ground: white text on it is 4.58:1 in both themes. */
-  --redline-field: #e0245e;
   --home-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -1402,17 +1400,6 @@
 [data-tone='field'] ::selection {
   background: #fff;
   color: var(--redline-field);
-}
-
-[data-slot='close-link'] {
-  text-decoration-color: color-mix(in oklab, var(--close-ink) 45%, transparent);
-  text-decoration-line: underline;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 150ms ease-out;
-}
-
-[data-slot='close-link']:is(:hover, :focus-visible) {
-  text-decoration-color: var(--close-ink);
 }
 
 [data-slot='home-close'] :is(a, button):focus-visible {

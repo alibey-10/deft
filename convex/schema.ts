@@ -1,6 +1,6 @@
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
-import { vMissingReason, vSkillStatus, vTopicSlug } from './validators'
+import { vMissingReason, vSkillStatus, vTakeaways, vTopicSlug } from './validators'
 
 export default defineSchema({
   /** One row per skill source owner (usually a GitHub user or org). */
@@ -197,4 +197,31 @@ export default defineSchema({
     .index('by_rawUrl', ['rawUrl'])
     .index('by_repoKey', ['repoKey'])
     .index('by_runId_and_verdict', ['runId', 'verdict']),
+
+  /**
+   * One row per stored brand guide (a brand's DESIGN.md or brand guidelines), refreshed by
+   * `convex/designMdSync.ts`. Only written once a guide has loaded, so every row has a text.
+   * What a guide is called and covers stays in `src/data/brand-guides.ts`.
+   */
+  designMds: defineTable({
+    slug: v.string(),
+    /** Where the text was fetched from. */
+    sourceUrl: v.string(),
+    /** SHA-256 of the text, to notice a change without reading the stored copy. */
+    contentHash: v.string(),
+    /** Last time the brand's site answered with the guide. */
+    fetchedAt: v.number(),
+    /** Last time the text was different from the copy before it. */
+    changedAt: v.number(),
+    /** Why the last refresh failed; cleared when one works. The stored text is kept. */
+    lastError: v.optional(v.object({ message: v.string(), at: v.number() })),
+    /** Lessons from the guide that fit any brand, from `src/data/design-md-takeaways.ts`. */
+    takeaways: v.optional(vTakeaways),
+  }).index('by_slug', ['slug']),
+
+  /** The guides themselves, as published. Apart from `designMds` so listing never reads them. */
+  designMdContents: defineTable({
+    slug: v.string(),
+    text: v.string(),
+  }).index('by_slug', ['slug']),
 })

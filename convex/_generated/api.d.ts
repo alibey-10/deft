@@ -10,6 +10,8 @@
 
 import type * as classifier from "../classifier.js";
 import type * as crons from "../crons.js";
+import type * as designMdSync from "../designMdSync.js";
+import type * as designMds from "../designMds.js";
 import type * as directory from "../directory.js";
 import type * as github from "../github.js";
 import type * as githubUrls from "../githubUrls.js";
@@ -33,6 +35,8 @@ import type {
 declare const fullApi: ApiFromModules<{
   classifier: typeof classifier;
   crons: typeof crons;
+  designMdSync: typeof designMdSync;
+  designMds: typeof designMds;
   directory: typeof directory;
   github: typeof github;
   githubUrls: typeof githubUrls;

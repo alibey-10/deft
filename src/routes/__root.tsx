@@ -4,7 +4,7 @@ import {
   Link,
   Scripts,
   createRootRouteWithContext,
-  useMatch,
+  useMatches,
   useRouteContext,
 } from '@tanstack/react-router'
 import { cn } from 'cn'
@@ -18,10 +18,10 @@ import { WebMcpTools } from '#/components/webmcp-tools.tsx'
 import { NavHotkeys } from '#/hooks/use-nav-hotkeys.ts'
 import { ThemeHotkey } from '#/hooks/use-theme.ts'
 import { directoryQuery } from '#/lib/directory.ts'
+import { SITE_URL } from '#/lib/page-head.ts'
 import { getTheme, type Theme } from '#/lib/theme.ts'
 import appCss from '../styles.css?url'
 
-const SITE_URL = 'https://usedeft.dev'
 const OG_IMAGE_URL = `${SITE_URL}/og.png`
 const SITE_TITLE = 'Deft - UI & design skills directory for coding agents'
 const SITE_DESCRIPTION =
@@ -118,8 +118,16 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { theme } = useRouteContext({ from: '__root__' })
-  // The homepage runs edge to edge; every other page sits beside the directory sidebar.
-  const isHome = useMatch({ from: '/', shouldThrow: false }) !== undefined
+  // The homepage and the DESIGN.md list run edge to edge. Every other page sits beside the directory
+  // sidebar, except a brand's DESIGN.md and the MCP page: the sidebar's topics and authors are for
+  // finding skills.
+  const isWide = useMatches({
+    select: (matches) => ['/', '/design-md/'].includes(matches.at(-1)?.routeId ?? ''),
+  })
+  const hasSidebar = useMatches({
+    select: (matches) =>
+      !matches.some(({ routeId }) => routeId.startsWith('/design-md') || routeId === '/docs/mcp'),
+  })
 
   return (
     <html
@@ -135,18 +143,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <NavHotkeys />
         <WebMcpTools />
         <SiteHeader />
-        {isHome ? (
+        {isWide ? (
           <main tabIndex={-1} className="outline-none">
             {children}
           </main>
         ) : (
           <div className="mx-auto flex max-w-page gap-8 px-4 lg:px-6 xl:gap-gutter">
-            <aside
-              data-slot="directory-sidebar"
-              className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 py-6 lg:block"
-            >
-              <DirectorySidebar />
-            </aside>
+            {hasSidebar && (
+              <aside
+                data-slot="directory-sidebar"
+                className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-64 shrink-0 py-6 lg:block"
+              >
+                <DirectorySidebar />
+              </aside>
+            )}
             <main tabIndex={-1} className="min-w-0 flex-1 py-10 outline-none">
               <ScrollFade />
               {children}

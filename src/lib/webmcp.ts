@@ -98,6 +98,9 @@ type ServerTool = {
   inputSchema: Record<string, unknown>
 }
 
+/** Tools that return Markdown written by third parties, flagged as untrusted for the agent. */
+const THIRD_PARTY_TOOLS = ['get_skill', 'get_design_md']
+
 let rpcId = 0
 
 async function mcpRequest<T>(method: string, params?: unknown): Promise<T> {
@@ -122,8 +125,7 @@ export async function loadServerTools(): Promise<WebMcpTool[]> {
     title: t.title,
     description: t.description,
     inputSchema: t.inputSchema,
-    // Skill files are third-party Markdown, so flag them as untrusted for the agent.
-    annotations: { readOnlyHint: true, untrustedContentHint: t.name === 'get_skill' },
+    annotations: { readOnlyHint: true, untrustedContentHint: THIRD_PARTY_TOOLS.includes(t.name) },
     execute: async (input) => {
       try {
         return await mcpRequest<WebMcpToolResult>('tools/call', { name: t.name, arguments: input })
