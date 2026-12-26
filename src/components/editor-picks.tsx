@@ -39,7 +39,7 @@ const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFracti
  * The editor's picks, in order. Each has a short muted loop for its card
  * (`public/picks/<video>.mp4`) and the full clip for the lightbox (`<video>-full.mp4`), each with
  * a first-frame `.jpg` poster; `ratio` is the full clip's width / height. The note is the
- * one-line reason it made the cut, shown in the lightbox. A pick that isn't in the directory yet
+ * one line on what the skill does, shown in the lightbox. A pick that isn't in the directory yet
  * links out instead, via `external`.
  */
 const PICKS: Array<{
@@ -52,14 +52,14 @@ const PICKS: Array<{
 }> = [
   {
     path: 'nutlope/hallmark',
-    note: 'Same prompt, 55 issues down to none. Taste you can measure.',
+    note: 'Designs websites and pages without the usual AI look.',
     video: 'hallmark',
     ratio: 16 / 9,
     audio: true,
   },
   {
     path: 'jakubantalik/libraries-dev',
-    note: 'Shows the agent where library effects belong. Less generic UI.',
+    note: 'Shows agents where to use effects from UI libraries.',
     video: 'libraries-dev',
     ratio: 1280 / 964,
     audio: true,
@@ -71,28 +71,28 @@ const PICKS: Array<{
   },
   {
     path: 'leonxlnx/taste-skill',
-    note: 'Opinionated anti-slop rules, now with layouts and copywriting.',
+    note: 'Frontend rules for avoiding a generic AI look.',
     video: 'taste-skill',
     ratio: 16 / 9,
     audio: true,
   },
   {
     path: 'emilkowalski/ui-research',
-    note: 'Researches what to build before building it, from real products.',
+    note: 'Researches how real products solve a UI problem.',
     video: 'ui-research',
     ratio: 16 / 10,
     audio: false,
   },
   {
     path: 'benjitaylor/stageshow',
-    note: 'Faux product UI that passes for the real thing, cursor and all.',
+    note: 'Builds mock product UI, as stills or animated demos.',
     video: 'stageshow',
     ratio: 1280 / 894,
     audio: false,
   },
   {
     path: 'pasqualevitiello/plotter',
-    note: 'Blueprint line drawings that explain one idea each, as editable SVG.',
+    note: 'Draws blueprint-style illustrations as editable SVG.',
     video: 'plotter',
     ratio: 1280 / 822,
     audio: false,

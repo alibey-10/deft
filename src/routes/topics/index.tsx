@@ -17,10 +17,7 @@ function TopicsPage() {
 
   return (
     <>
-      <PageIntro
-        title="Topics"
-        description="Find design skills grouped by what they help an agent do, from accessibility and motion to framework-specific guidance."
-      />
+      <PageIntro title="Topics" />
       <div className="flex flex-col gap-14">
         {groups.map((group) => (
           <section key={group.title} className="flex flex-col gap-4">
@@ -37,8 +34,9 @@ function TopicsPage() {
                       <span className="text-base font-semibold tracking-[-0.01em] group-hover/entry:underline group-hover/entry:decoration-redline/60 group-hover/entry:underline-offset-4 group-focus-visible/entry:underline group-focus-visible/entry:decoration-redline">
                         {topic.label}
                       </span>
-                      <span className="text-muted-foreground tabular-nums">
-                        {topic.count} skills
+                      <span className="relative text-muted-foreground tabular-nums">
+                        {topic.count}
+                        <span className="sr-only">{topic.count === 1 ? ' skill' : ' skills'}</span>
                       </span>
                     </span>
                     <span className="leading-relaxed text-muted-foreground">

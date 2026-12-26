@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, Search01Icon, Tag01Icon } from '@hugeicons/core-free-icons'
+import { Search01Icon } from '@hugeicons/core-free-icons'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { HighlightedText } from '#/components/highlighted-text.tsx'
@@ -215,12 +215,11 @@ export function CommandPalette() {
                       No skills match “{trimmedSearch}”.
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Ask Deft searches by intent and synonyms instead.
+                      Describe what you need and Ask Deft will suggest skills.
                     </p>
                   </div>
                   <Button size="sm" onClick={askDeft}>
                     Ask Deft
-                    <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden />
                   </Button>
                 </div>
               ) : (
@@ -264,7 +263,6 @@ export function CommandPalette() {
                     go(() => navigate({ to: '/topics/$topic', params: { topic: topic.slug } }))
                   }
                 >
-                  <HugeiconsIcon icon={Tag01Icon} className="mt-0.5" aria-hidden />
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <div className="flex items-center gap-2">
                       <span className="truncate font-medium">{topic.label}</span>

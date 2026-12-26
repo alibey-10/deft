@@ -55,12 +55,11 @@ function BrandGuidesPage() {
       <div className="px-4 pt-10 pb-10 lg:px-6">
         <div className="mx-auto flex max-w-5xl flex-col gap-14">
           <PageIntro
-            title="Give your AI agent inspiration from top DESIGN.md examples"
+            title="DESIGN.md examples"
             description={
               <>
                 A DESIGN.md is a text file that tells your AI agent how your app should look and
-                sound. With one, your agent can stay consistent across sessions and follow your
-                taste and brand guidelines. Learn from these, then{' '}
+                sound. Read how these brands write theirs, then{' '}
                 <Link
                   to="."
                   hash="write-your-own"

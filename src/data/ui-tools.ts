@@ -4,7 +4,7 @@ export const uiTools = [
     name: 'Shoogle.dev',
     href: 'https://shoogle.dev',
     logo: '/ui-tools/shoogle.png',
-    description: 'Search UI blocks, and templates across shadcn registries.',
+    description: 'Search UI blocks and templates across shadcn registries.',
   },
   {
     name: 'Shadtionary.com',

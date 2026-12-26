@@ -43,13 +43,8 @@ function AdminLoginPage() {
   return (
     <div className="flex max-w-sm flex-col">
       <PageIntro
-        eyebrow="Admin"
         title="Sign in"
-        description={
-          isAdmin
-            ? "You're signed in as an admin. The assistant's model picker is unlocked."
-            : 'Enter the admin token to unlock admin features, like choosing the assistant model.'
-        }
+        description={isAdmin ? 'You’re signed in as an admin.' : undefined}
       />
       <form
         onSubmit={(event) => {
@@ -69,7 +64,7 @@ function AdminLoginPage() {
               aria-invalid={failed || undefined}
               onChange={(event) => setToken(event.target.value)}
             />
-            {failed && <FieldError>That token isn't right.</FieldError>}
+            {failed && <FieldError>That token isn’t right.</FieldError>}
           </Field>
           <Field orientation="horizontal">
             <Button type="submit" disabled={pending || !token}>

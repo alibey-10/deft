@@ -103,12 +103,12 @@ function McpPage() {
           </>
         }
       />
-      <Section title="Setup" description="Pick the app you use.">
+      <Section title="Setup">
         <ClientTabs url={url} />
       </Section>
       <Section
-        title="How to use it"
-        description="Ask in your own words, and say “Deft” so your agent knows where to look. Or copy one of these."
+        title="Example prompts"
+        description="Say “Deft” in your prompt so your agent knows where to look."
       >
         <div className="flex flex-col gap-10">
           {examples.map(({ title, prompts }) => (
@@ -125,31 +125,30 @@ function McpPage() {
           ))}
         </div>
       </Section>
-      <Section
-        title="Tools"
-        description="Your agent picks the right one. You don’t have to name them."
-      >
+      <Section title="Tools">
         <ToolList />
       </Section>
     </article>
   )
 }
 
-/** A heading with a line of help, beside its content where there's room. */
+/** A heading, with a line of help if it needs one, beside its content where there's room. */
 function Section({
   title,
   description,
   children,
 }: {
   title: string
-  description: string
+  description?: string
   children: React.ReactNode
 }) {
   return (
     <section className="grid items-baseline grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-5 border-t py-10 md:grid-cols-[14rem_minmax(0,1fr)]">
       <div className="flex flex-col gap-1.5">
         <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{title}</h2>
-        <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
+        {description && (
+          <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
+        )}
       </div>
       {children}
     </section>
@@ -302,10 +301,7 @@ function ClientTabs({ url }: { url: string }) {
       label: 'Other',
       body: (
         <>
-          <Note>
-            Any client that supports remote MCP servers over Streamable HTTP can connect. No headers
-            or auth are needed.
-          </Note>
+          <Note>Any client that supports remote MCP servers over Streamable HTTP can connect.</Note>
           <UrlField url={url} />
         </>
       ),

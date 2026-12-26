@@ -113,7 +113,7 @@ export function TableOfContents(props: { entries: TocEntry[]; title?: string }) 
   return <Contents key={props.entries.map((entry) => entry.id).join('|')} {...props} />
 }
 
-function Contents({ entries, title = 'On this skill' }: { entries: TocEntry[]; title?: string }) {
+function Contents({ entries, title = 'On this page' }: { entries: TocEntry[]; title?: string }) {
   const listId = useId()
   const n = entries.length
   const minDepth = Math.min(...entries.map((entry) => entry.depth))

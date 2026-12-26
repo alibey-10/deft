@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, type ErrorComponentProps } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowRight01Icon,
@@ -117,7 +117,7 @@ function BrandGuidePage() {
 
       {/* Sticks just under the header and its hairline, which is where it already sits. */}
       <aside className="sticky top-[3.5625rem] z-16 -mt-(--page-top) -mb-10 hidden max-h-[calc(100svh-3.5625rem)] w-56 shrink-0 self-start overflow-visible pt-4.75 pb-2 xl:flex xl:flex-col xl:gap-6">
-        {toc.length > 1 && <TableOfContents entries={toc} title="On this page" />}
+        {toc.length > 1 && <TableOfContents entries={toc} />}
         <a
           href={guide.href}
           target="_blank"
@@ -187,8 +187,7 @@ function KeyTakeaways({ guide, points }: { guide: BrandGuide; points: string[] }
           Key takeaways
         </h2>
         <p className="text-sm text-pretty text-muted-foreground">
-          What any brand can learn from this file. These are Deft’s words, not part of the{' '}
-          {brandGuideTitle(guide)}.
+          These aren’t part of the {brandGuideTitle(guide)}.
         </p>
       </div>
       <ol
@@ -364,9 +363,6 @@ function DesignTokens({ yaml }: { yaml: string }) {
           aria-hidden
         />
         Design tokens
-        <span className="ml-auto font-mono text-xs font-normal text-muted-foreground tabular-nums">
-          {yaml.split('\n').length} lines
-        </span>
       </CollapsibleTrigger>
       <CollapsibleContent>
         <div data-slot="skill-body" className="min-w-0 pt-2">
@@ -377,7 +373,7 @@ function DesignTokens({ yaml }: { yaml: string }) {
   )
 }
 
-function BrandGuideError({ error }: ErrorComponentProps) {
+function BrandGuideError() {
   const guide = getBrandGuide(Route.useParams().slug)
   return (
     <div className="flex">
@@ -385,9 +381,6 @@ function BrandGuideError({ error }: ErrorComponentProps) {
         {guide && <BrandGuideHeader guide={guide} />}
         <div className="rounded-lg border p-6 text-sm">
           <p className="font-medium">Couldn’t load this guide.</p>
-          <p className="mt-1 text-muted-foreground">
-            {error instanceof Error ? error.message : String(error)}
-          </p>
           {guide && (
             <a
               href={guide.href}

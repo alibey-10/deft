@@ -21,31 +21,31 @@ const STEPS: Array<{ path: string; name: string; rule: string; result: string }>
     path: 'nutlope/hallmark',
     name: 'hallmark',
     rule: 'Never a purple-to-blue gradient, a card inside a card, an emoji as an icon…',
-    result: 'The gradient goes, and the rocket with it. One green is left.',
+    result: 'The gradients and emoji are gone. Green is the only accent left.',
   },
   {
     path: 'pbakaus/typeset',
     name: 'typeset',
     rule: 'Use the fewest roles and families that make the hierarchy unmistakable.',
-    result: 'The restaurant is the title now. Everything else steps back.',
+    result: 'The restaurant’s name is now the largest text on the form.',
   },
   {
     path: 'jakubkrehel/better-layout',
     name: 'better-layout',
     rule: 'The gap between groups is at least 2× the gap within one…',
-    result: 'The pile is now three groups: date, guests and time.',
+    result: 'Date, guests and time are now three separate groups.',
   },
   {
     path: 'addyosmani/accessibility-engineering',
     name: 'accessibility-engineering',
     rule: 'Verify color contrast (4.5:1 text, 3:1 large text, 3:1 UI components).',
-    result: 'The times are dark enough to read now, and big enough for a thumb.',
+    result: 'The times are now dark enough to read and large enough to tap.',
   },
   {
     path: 'emilkowalski/emil-design-eng',
     name: 'emil-design-eng',
     rule: 'Buttons must feel responsive to press.',
-    result: 'The buttons answer when you press them. Go on, pick a time.',
+    result: 'The buttons now respond when you press them. Try picking a time.',
   },
 ]
 
@@ -139,9 +139,7 @@ export function FiveRules() {
                   No skill.
                 </h3>
                 <div data-slot="rule-note">
-                  <p data-slot="rule-result">
-                    A booking form, as agents tend to draw one. Nobody asked for the rocket.
-                  </p>
+                  <p data-slot="rule-result">A booking form the way agents tend to build one.</p>
                 </div>
               </li>
               {STEPS.map((step, index) => {

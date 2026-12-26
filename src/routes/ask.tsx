@@ -291,12 +291,12 @@ function Welcome({ onAsk }: { onAsk: (text: string) => void }) {
       <PageIntro
         hero
         className="pt-0 pb-0"
-        title="Not sure which skills to pick?"
-        description="Tell Deft what you’re building or what looks off, and it’ll suggest what fits."
+        title="Ask Deft which skills to use"
+        description="Describe what you’re building or what looks off."
       />
       <section aria-labelledby="ask-examples" className="flex flex-col gap-3">
         <h2 id="ask-examples" className="text-sm text-muted-foreground">
-          Try one of these, or write your own below
+          Examples
         </h2>
         <ul className="grid gap-x-10 sm:grid-cols-2">
           {suggestions.map((text) => (
@@ -330,8 +330,7 @@ function AgentNote({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="font-medium text-foreground">Connected to Deft MCP?</span> Mention Deft to
-      your agent to use your own frontier model instead.{' '}
+      You can also ask from your own coding agent.{' '}
       <Link
         to="/docs/mcp"
         className={cn(

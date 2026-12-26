@@ -58,7 +58,6 @@ function ReportPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Admin"
         title="Skills discovery report"
         description="Every 2 days, skills.sh/trending is crawled and every GitHub repo on it is read. A DeepSeek model judges each new SKILL.md, and UI skills are added to the directory right away when the repo has 50+ stars or the skill has 100+ installs; the rest are listed here so you can see what was passed over."
       />
@@ -106,22 +105,16 @@ function RunSummary({ run, isLatest }: { run: Run; isLatest: boolean }) {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-        <Badge
-          variant={
-            run.status === 'failed'
-              ? 'destructive'
-              : run.status === 'running'
-                ? 'secondary'
-                : 'outline'
-          }
-        >
-          {statusLabel[run.status]}
-        </Badge>
+        {run.status !== 'done' && (
+          <Badge variant={run.status === 'failed' ? 'destructive' : 'secondary'}>
+            {statusLabel[run.status]}
+          </Badge>
+        )}
         <span>
           {isLatest ? 'Latest run' : 'Run'} started {formatDate(run.startedAt)}
           {run.finishedAt && `, took ${formatDuration(run.finishedAt - run.startedAt)}`}
         </span>
-        <span>· {run.trigger === 'cron' ? 'Scheduled' : 'Manual'}</span>
+        <span>{run.trigger === 'cron' ? 'Scheduled' : 'Manual'}</span>
         {run.pages.map((page) => (
           <a
             key={page}
@@ -130,15 +123,15 @@ function RunSummary({ run, isLatest }: { run: Run; isLatest: boolean }) {
             rel="noreferrer"
             className="hover:text-foreground hover:underline"
           >
-            · {page.replace(/^https:\/\//, '')}
+            {page.replace(/^https:\/\//, '')}
           </a>
         ))}
       </div>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4 lg:grid-cols-8">
+      <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col gap-1 bg-background p-4">
-            <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-            <dd className="text-2xl font-semibold tabular-nums">{stat.value}</dd>
+          <div key={stat.label} className="flex gap-1.5">
+            <dt className="text-muted-foreground">{stat.label}</dt>
+            <dd className="font-medium tabular-nums">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -347,7 +340,7 @@ function RunHistory({ runs, selectedId }: { runs: Report['runs']; selectedId: Ru
                     : 'Manual'}
               </span>
               <span className="ml-auto text-muted-foreground tabular-nums">
-                +{r.added} added · {r.notUi} not UI · {r.alreadyKnown} known
+                {r.added} added, {r.notUi} not UI, {r.alreadyKnown} known
               </span>
             </Link>
           </li>

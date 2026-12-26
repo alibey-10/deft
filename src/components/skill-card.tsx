@@ -1,8 +1,6 @@
 import { cn } from 'cn'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon } from '@hugeicons/core-free-icons'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { HighlightedText } from '#/components/highlighted-text.tsx'
@@ -24,7 +22,7 @@ const authorLinkClass =
   'relative z-10 inline-flex max-w-[8rem] shrink-0 items-baseline font-normal text-muted-foreground transition-colors hover:text-foreground'
 
 /**
- * What the card shows besides name and description. `source` (author + publish date + GitHub
+ * What the card shows besides name and description. `source` (author + date added + GitHub
  * stars) suits directory and topic listings; `topics` suits an author's page, where the author
  * is already known.
  */
@@ -37,8 +35,7 @@ const columnTracks: Record<SkillCardMeta, string> = {
 }
 
 /**
- * One row in the skill ledger: avatar + author/skill name, a two-line summary, and publish
- * date / stars (or topic links). The skill link stretches over the row; inner links sit above it
+ * One row in the skill ledger: avatar + author/skill name, a two-line summary, and date added / stars (or topic links). The skill link stretches over the row; inner links sit above it
  * on `z-10`.
  */
 export function SkillCard({
@@ -53,7 +50,6 @@ export function SkillCard({
   const author = useDirectory().getAuthor(skill.sourceKey)
   const hasQuery = Boolean(query?.trim())
   const visibleTopics = skill.topics.slice(0, 2)
-  const extraTopics = skill.topics.length - visibleTopics.length
   // The author tooltip opens over the avatar itself, or while the skill name is hovered or focused.
   const [nameActive, setNameActive] = useState(false)
   const [avatarActive, setAvatarActive] = useState(false)
@@ -140,29 +136,23 @@ export function SkillCard({
       </p>
 
       {meta === 'topics' ? (
-        <div className="order-2 flex min-w-0 items-center justify-end gap-1.5 text-[0.8125rem] text-muted-foreground md:order-none">
+        <div className="order-2 flex min-w-0 items-center justify-end gap-3 text-[0.8125rem] text-muted-foreground md:order-none">
           {visibleTopics.map((topic) => (
             <Link
               key={topic}
               to="/topics/$topic"
               params={{ topic }}
-              className="relative z-10 min-w-0 truncate rounded-md bg-muted/70 px-2 py-0.5 transition-colors hover:bg-muted hover:text-foreground"
+              className="relative z-10 min-w-0 truncate transition-colors hover:text-foreground"
             >
               {topicLabel(topic)}
             </Link>
           ))}
-          {extraTopics > 0 && (
-            <span className="shrink-0 pl-0.5 text-muted-foreground/80 tabular-nums">
-              +{extraTopics}
-            </span>
-          )}
         </div>
       ) : (
         <>
           <div className="hidden items-center md:flex">
             <time
               dateTime={new Date(skill.addedAt).toISOString()}
-              title="First seen in the directory"
               className="truncate text-[0.8125rem] text-muted-foreground tabular-nums"
             >
               {dateFormat.format(skill.addedAt)}
@@ -198,12 +188,11 @@ export function SkillGrid({
         <div className="flex max-w-sm flex-col gap-1">
           <p className="text-sm font-medium text-foreground">No skills match “{trimmed}”.</p>
           <p className="text-sm text-muted-foreground">
-            Ask Deft searches by intent and synonyms instead.
+            Describe what you need and Ask Deft will suggest skills.
           </p>
         </div>
         <Link to="/ask" search={{ q: trimmed }} className={buttonVariants({ variant: 'default' })}>
           Ask Deft
-          <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden />
         </Link>
       </div>
     )
@@ -224,7 +213,7 @@ export function SkillGrid({
           <span className="text-right">Topics</span>
         ) : (
           <>
-            <span>Published</span>
+            <span>Added</span>
             <span className="text-right">Stars</span>
           </>
         )}
