@@ -91,9 +91,13 @@ function BrandGuidePage() {
 
         {takeaways.length > 0 && <KeyTakeaways guide={guide} points={takeaways} />}
 
-        <UseGuide key={guide.slug} guide={guide} text={joinBrandGuide({ frontmatter, body })} />
+        <UseGuide
+          key={`use-${guide.slug}`}
+          guide={guide}
+          text={joinBrandGuide({ frontmatter, body })}
+        />
 
-        {frontmatter && <FrontMatter key={guide.slug} yaml={frontmatter} />}
+        {frontmatter && <FrontMatter key={`front-matter-${guide.slug}`} yaml={frontmatter} />}
 
         <div data-slot="skill-body" className="min-w-0">
           <SourceMarkdown
@@ -105,7 +109,8 @@ function BrandGuidePage() {
         <RelatedGuides guide={guide} />
       </ReadingSheet>
 
-      <aside className="sticky top-14 z-16 -my-10 hidden max-h-[calc(100svh-3.5rem)] w-56 shrink-0 self-start overflow-visible pt-12 pb-2 xl:flex xl:flex-col xl:gap-6">
+      {/* Sticks just under the header and its hairline, which is where it already sits. */}
+      <aside className="sticky top-[3.5625rem] z-16 -my-10 hidden max-h-[calc(100svh-3.5625rem)] w-56 shrink-0 self-start overflow-visible pt-12 pb-2 xl:flex xl:flex-col xl:gap-6">
         {toc.length > 1 && <TableOfContents entries={toc} title="On this page" />}
         <a
           href={guide.href}

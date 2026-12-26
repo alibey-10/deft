@@ -1,17 +1,21 @@
-import type { ReactNode } from 'react'
+import { createContext, use, type ReactNode } from 'react'
 import { code } from '@streamdown/code'
 import { defaultComponents, Streamdown, type Components } from 'streamdown'
 
-import { nodeText, slugify } from '#/lib/skill-content.ts'
+import { headingIds, nodeText, slugify } from '#/lib/skill-content.ts'
 
 /** True for paths that only make sense next to the file they're written in. */
 export const isRelative = (url: string) => !/^([a-z][a-z\d+.-]*:|\/\/|#|\/)/i.test(url)
 
+const HeadingIds = createContext<ReadonlyMap<number, string>>(new Map())
+
 const withAnchor = (Tag: 'h2' | 'h3' | 'h4') => {
   const Base = defaultComponents[Tag]
-  const Heading: NonNullable<Components[typeof Tag]> = (props) => (
-    <Base {...props} id={slugify(nodeText(props.children))} className="scroll-mt-32" />
-  )
+  const Heading: NonNullable<Components[typeof Tag]> = (props) => {
+    const line = props.node?.position?.start.line
+    const id = use(HeadingIds).get(line ?? 0) ?? slugify(nodeText(props.children))
+    return <Base {...props} id={id} className="scroll-mt-32" />
+  }
   return Heading
 }
 
@@ -79,16 +83,18 @@ export function SourceMarkdown({
   }
 
   return (
-    <Streamdown
-      mode="static"
-      plugins={{ code }}
-      components={components}
-      urlTransform={(url, key) => resolve(url, key)}
-      linkSafety={{ enabled: false }}
-      codeBlockMaxHeight={0}
-      tableMaxHeight={0}
-    >
-      {markdown}
-    </Streamdown>
+    <HeadingIds value={headingIds(markdown)}>
+      <Streamdown
+        mode="static"
+        plugins={{ code }}
+        components={components}
+        urlTransform={(url, key) => resolve(url, key)}
+        linkSafety={{ enabled: false }}
+        codeBlockMaxHeight={0}
+        tableMaxHeight={0}
+      >
+        {markdown}
+      </Streamdown>
+    </HeadingIds>
   )
 }

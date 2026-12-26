@@ -793,6 +793,16 @@ body {
     0 0 0 0.5px var(--sheet-rim),
     0 1px 2px var(--sheet-shade),
     0 4px 14px var(--sheet-shade);
+  transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* It lifts a little while the list is held. */
+[data-slot='toc-current'][data-held] {
+  box-shadow:
+    inset 0 0.5px 0 var(--sheet-rim-lit),
+    0 0 0 0.5px var(--sheet-rim),
+    0 2px 4px var(--sheet-shade),
+    0 8px 22px var(--sheet-shade);
 }
 
 /* The header stays live through a page transition, so its colour eases along with the page. */
