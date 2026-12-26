@@ -147,10 +147,8 @@ function MobileMenu({
     close()
   }
 
-  const item = cn(
-    buttonVariants({ variant: 'ghost' }),
-    '-mx-2 h-12 justify-start px-2 text-lg font-normal data-[status=active]:font-medium',
-  )
+  // Every link in the drawer, whether it opens a page, a dialog or another site.
+  const item = cn(buttonVariants({ variant: 'ghost' }), '-mx-2 h-11 justify-start px-2 text-xl')
 
   return (
     <Drawer
@@ -171,54 +169,26 @@ function MobileMenu({
       <DrawerContent>
         <div
           className={cn(
-            'relative flex flex-col gap-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
+            'flex flex-col gap-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
             margin,
           )}
         >
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col">
             <DrawerTitle className="sr-only">Menu</DrawerTitle>
             <DrawerClose
               aria-label="Close menu"
-              className={cn(
-                buttonVariants({ variant: 'ghost' }),
-                'absolute top-1.5 right-1 z-1 size-11',
-              )}
+              className={cn(buttonVariants({ variant: 'ghost' }), '-mr-3 size-11 self-end')}
             >
               <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-5" />
             </DrawerClose>
             <nav aria-label="Sections" className="flex flex-col">
               {nav.map((section) => (
-                <Link
-                  key={section.to}
-                  to={section.to}
-                  onClick={close}
-                  className={cn(item, 'h-14 text-[2rem] font-medium tracking-[-0.035em]')}
-                >
+                <Link key={section.to} to={section.to} onClick={close} className={item}>
                   {section.label}
                 </Link>
               ))}
             </nav>
-            <section aria-labelledby="menu-ui-tools" className="flex flex-col border-t pt-4">
-              <h3 id="menu-ui-tools" className="pb-1 text-sm text-muted-foreground">
-                UI Tools
-              </h3>
-              <ul className="-mx-2 flex flex-col">
-                {uiTools.map((tool) => (
-                  <li key={tool.href}>
-                    <a
-                      href={tool.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={close}
-                      className="group/tool flex items-center gap-3 rounded-lg p-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-                    >
-                      <UiTool tool={tool} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <div className="flex flex-col border-t pt-4">
+            <div className="flex flex-col">
               <Link to="/ask" onClick={close} className={item}>
                 Ask Deft
               </Link>
@@ -227,6 +197,27 @@ function MobileMenu({
               </button>
             </div>
           </div>
+          <section aria-labelledby="menu-ui-tools" className="flex flex-col border-t pt-4">
+            <h3 id="menu-ui-tools" className="pb-1 text-sm text-muted-foreground">
+              UI Tools
+            </h3>
+            <ul className="flex flex-col">
+              {uiTools.map((tool) => (
+                <li key={tool.href} className="flex flex-col">
+                  <a
+                    href={tool.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={close}
+                    className={item}
+                  >
+                    {tool.name}
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className="-mx-3 flex items-center">
             <IconLinks className="size-11 [&_svg]:size-5" />
           </div>
@@ -236,18 +227,10 @@ function MobileMenu({
   )
 }
 
-/** What a link to a UI tool holds: its logo, its name over a description, and an "opens elsewhere" arrow. */
+/** A UI tool's row in the header's menu: its name over a description, and an "opens elsewhere" arrow. */
 function UiTool({ tool }: { tool: (typeof uiTools)[number] }) {
   return (
     <>
-      {/* The logos are light marks, so they sit on a dark tile in both themes. */}
-      <img
-        src={tool.logo}
-        alt=""
-        width={36}
-        height={36}
-        className="size-9 shrink-0 rounded-lg bg-[#111] ring-1 ring-foreground/10"
-      />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-sm font-medium">{tool.name}</span>
         <span className="text-[0.8125rem] leading-snug text-pretty text-reading">

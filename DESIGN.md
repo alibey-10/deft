@@ -339,8 +339,8 @@ The main unit of the directory. One 64px row from 48rem up: avatar, name, a desc
 
 - **Header links:** Graphite, turning Ink on hover. The active link is Ink at weight 500, and stays active on the pages under it.
 - **Text links:** underlined in Ink at 30%, 4px below the text, and full Ink on hover (`lib/link-class.ts`).
-- **UI Tools menu:** opens from the header on hover, click or Enter, as a frosted popover: 55% of the popover colour over a 12px blur, so shapes behind it still show. Each row is a link out: a 36px logo on a dark tile, the name over a short description, and an arrow at the right. The mobile menu lists the same rows.
-- **Mobile menu:** below 64rem, a drawer that rises from the bottom over a dimmed page, as tall as its links and at most 36rem wide. It has 16px top corners and a small handle, slides in over 300ms, and can be swiped down. The sections are at 2rem, the other pages at 1.125rem, and the icons are at the bottom.
+- **UI Tools menu:** opens from the header on hover, click or Enter, as a frosted popover: 55% of the popover colour over a 12px blur, so shapes behind it still show. Each row is a link out: the name over a short description, and an arrow at the right. There are no logos. The mobile menu lists only the names.
+- **Mobile menu:** below 64rem, a drawer that rises from the bottom over a dimmed page, as tall as its links and at most 36rem wide. It has 16px top corners and a small handle, slides in over 300ms, and can be swiped down. The close button has the top row to itself. Every link has one style, 1.25rem at weight 500: the sections, Ask Deft and Submit a skill in one list, then the UI Tools under the only hairline. The icons are at the bottom.
 - **Sidebar groups:** a title in ink at weight 600 and 0.8125rem, in sentence case, with 24px above it and no hairline. The only lines in the column are under the tabs and the filter.
 - **Sidebar row:** 30px high for topics and 48px for authors, who lead with a 32px avatar, with a mono count at the right. The active row gets the selection frame and a Redline Ink count.
 - **Tabs:** a Muted track with a raised thumb that slides in 150ms.
