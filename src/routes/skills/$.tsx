@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, type ErrorComponentProps } from '@tans
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowUpRight01Icon, GithubIcon, StarIcon } from '@hugeicons/core-free-icons'
 
+import { InlineCode } from '#/components/inline-code.tsx'
 import { InstallCommand } from '#/components/install-command.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { ReadingSheet } from '#/components/reading-sheet.tsx'
@@ -14,7 +15,11 @@ import { fetchSkillMarkdown } from '#/lib/fetch-skill.ts'
 import { buildInstallCommand } from '#/lib/install-command.ts'
 import { parseSkill } from '#/lib/skill-content.ts'
 
-const HIDDEN_FRONTMATTER = new Set(['name', 'description'])
+/** The frontmatter worth reading before installing. The rest is settings for the agent. */
+const SHOWN_FRONTMATTER = [
+  ['license', 'License'],
+  ['compatibility', 'Compatibility'],
+] as const
 /** Up to this many files (SKILL.md included) show as plain tabs; more get the file switcher. */
 const MAX_FILE_TABS = 3
 /** How long a loaded or preloaded skill is reused. The server caches the source for longer. */
@@ -56,9 +61,7 @@ function SkillPage() {
   const { pathSlug, file, url, frontmatter, body, toc } = Route.useLoaderData()
   const skill = useDirectory().getSkill(pathSlug)
   if (!skill) throw notFound()
-  const extraMeta = Object.entries(frontmatter).filter(
-    ([key, value]) => value && !HIDDEN_FRONTMATTER.has(key),
-  )
+  const extraMeta = SHOWN_FRONTMATTER.filter(([key]) => frontmatter[key])
 
   return (
     // As wide as the sheet, the gap and the contents. Spare width goes outside the pair, so the
@@ -71,15 +74,15 @@ function SkillPage() {
           <h2 id="install-heading" className="text-sm font-semibold">
             Install
           </h2>
-          <InstallCommand command={buildInstallCommand(skill)} className="rounded-[14px]" />
+          <InstallCommand command={buildInstallCommand(skill)} />
         </section>
 
         {extraMeta.length > 0 && (
           <dl className="mb-8 grid max-w-[72ch] gap-x-6 gap-y-1.5 text-sm leading-relaxed sm:grid-cols-[max-content_1fr]">
-            {extraMeta.map(([key, value]) => (
+            {extraMeta.map(([key, label]) => (
               <div key={key} className="contents">
-                <dt className="text-muted-foreground">{key}</dt>
-                <dd className="break-words">{value}</dd>
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="break-words">{frontmatter[key]}</dd>
               </div>
             ))}
           </dl>
@@ -125,7 +128,7 @@ function SkillHeader({ skill }: { skill: RegistrySkill }) {
           {skill.name}
         </span>
       }
-      description={skill.description}
+      description={<InlineCode text={skill.description} />}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Badge

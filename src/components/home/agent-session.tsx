@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { convexQuery } from '@convex-dev/react-query'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import { cn } from 'cn'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { StarIcon } from '@hugeicons/core-free-icons'
@@ -8,6 +9,7 @@ import { StarIcon } from '@hugeicons/core-free-icons'
 import { api } from '../../../convex/_generated/api'
 import { BookingCard } from '#/components/home/booking-card.tsx'
 import { InstallCommand } from '#/components/install-command.tsx'
+import { linkClass } from '#/lib/link-class.ts'
 
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 const MCP_URL = 'https://usedeft.dev/mcp'
@@ -83,10 +85,7 @@ export function AgentSession() {
             </p>
             <div className="flex flex-col gap-3">
               <InstallCommand command={`claude mcp add --transport http deft ${MCP_URL}`} />
-              <Link
-                to="/docs/mcp"
-                className="w-fit text-[0.9375rem] underline decoration-border underline-offset-4 hover:decoration-foreground"
-              >
+              <Link to="/docs/mcp" className={cn(linkClass, 'w-fit text-[0.9375rem]')}>
                 Set up Cursor, VS Code, Codex and others
               </Link>
             </div>

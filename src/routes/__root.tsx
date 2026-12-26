@@ -19,19 +19,28 @@ import { WebMcpTools } from '#/components/webmcp-tools.tsx'
 import { NavHotkeys } from '#/hooks/use-nav-hotkeys.ts'
 import { ThemeHotkey } from '#/hooks/use-theme.ts'
 import { directoryQuery } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
 import { SITE_URL } from '#/lib/page-head.ts'
 import { getTheme, type Theme } from '#/lib/theme.ts'
 import appCss from '../styles.css?url'
 
 const OG_IMAGE_URL = `${SITE_URL}/og.png`
-const SITE_TITLE = 'Deft - UI & design skills directory for coding agents'
+const SITE_TITLE = 'Deft - Design skills directory for coding agents'
 const SITE_DESCRIPTION =
-  'Browse design and UI skills for coding agents. Find SKILL.md guides for accessibility, motion, typography, and design systems by topic or author.'
+  'Browse design skills for coding agents. Find SKILL.md guides for accessibility, motion, typography, and design systems by topic or author.'
+
+/**
+ * Pages without the directory sidebar. Its topics and authors are for finding skills, which isn't
+ * what the DESIGN.md and MCP pages are about, and the topic and author lists would repeat it.
+ */
+const NO_SIDEBAR_ROUTES = ['/design-md/', '/design-md/$slug', '/docs/mcp', '/topics/', '/authors/']
 
 /** The pages that end in the footer. The homepage has its own, inside its closing section. */
 const FOOTER_ROUTES = [
   '/skills/$',
+  '/topics/',
   '/topics/$topic',
+  '/authors/',
   '/authors/$author',
   '/design-md/',
   '/design-md/$slug',
@@ -77,7 +86,7 @@ export const Route = createRootRouteWithContext<{
       { property: 'og:image:height', content: '630' },
       {
         property: 'og:image:alt',
-        content: 'Deft — UI Skills Directory with built-in AI assistant',
+        content: 'Deft: design skills directory with built-in AI assistant',
       },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: SITE_TITLE },
@@ -88,7 +97,7 @@ export const Route = createRootRouteWithContext<{
       { name: 'twitter:image', content: OG_IMAGE_URL },
       {
         name: 'twitter:image:alt',
-        content: 'Deft — UI Skills Directory with built-in AI assistant',
+        content: 'Deft: design skills directory with built-in AI assistant',
       },
     ],
     links: [
@@ -120,7 +129,7 @@ function NotFound() {
     <div className="flex flex-col items-center gap-3 py-24 text-center">
       <h1 className="text-2xl font-semibold">Not found</h1>
       <p className="text-muted-foreground">That topic, author, or page doesn’t exist.</p>
-      <Link to="/skills" className="text-sm underline underline-offset-4">
+      <Link to="/skills" className={cn('text-sm', linkClass)}>
         Back to all skills
       </Link>
     </div>
@@ -129,15 +138,12 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { theme } = useRouteContext({ from: '__root__' })
-  // The homepage and the DESIGN.md list run edge to edge. Every other page sits beside the directory
-  // sidebar, except a brand's DESIGN.md and the MCP page: the sidebar's topics and authors are for
-  // finding skills.
+  // The homepage and the DESIGN.md list run edge to edge.
   const isWide = useMatches({
     select: (matches) => ['/', '/design-md/'].includes(matches.at(-1)?.routeId ?? ''),
   })
   const hasSidebar = useMatches({
-    select: (matches) =>
-      !matches.some(({ routeId }) => routeId.startsWith('/design-md') || routeId === '/docs/mcp'),
+    select: (matches) => !NO_SIDEBAR_ROUTES.includes(matches.at(-1)?.routeId ?? ''),
   })
   const hasFooter = useMatches({
     select: (matches) => FOOTER_ROUTES.includes(matches.at(-1)?.routeId ?? ''),

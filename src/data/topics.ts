@@ -208,14 +208,14 @@ export const topicsBySlug = {
     slug: 'css',
     label: 'CSS',
     description:
-      'Agent skills for CSS: modern native CSS features, Tailwind CSS and UnoCSS, design tokens in custom properties, and visual effects like masks and gradient borders.',
+      'Design skills for CSS: modern native CSS features, Tailwind CSS and UnoCSS, design tokens in custom properties, and visual effects like masks and gradient borders.',
     isDesignCore: false,
   },
   frameworks: {
     slug: 'frameworks',
     label: 'Other frameworks',
     description:
-      'Agent skills for UI frameworks without their own topic, such as Svelte, Solid, and Angular.',
+      'Design skills for UI frameworks without their own topic, such as Svelte, Solid, and Angular.',
     isDesignCore: false,
   },
   'shadcn-ui-development': {

@@ -64,10 +64,7 @@ export function SiteHeader() {
             <NavigationMenuList>
               {nav.map((item) => (
                 <NavigationMenuItem key={item.to}>
-                  <NavigationMenuLink
-                    variant="bar"
-                    render={<Link to={item.to} activeOptions={{ exact: true }} />}
-                  >
+                  <NavigationMenuLink variant="bar" render={<Link to={item.to} />}>
                     {item.label}
                   </NavigationMenuLink>
                 </NavigationMenuItem>
@@ -102,7 +99,7 @@ export function SiteHeader() {
         <div className="hidden items-center gap-2 justify-self-end lg:flex">
           <SubmitSkillDialog open={submitting} onOpenChange={setSubmitting} />
           <Link to="/ask" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-            Ask AI
+            Ask Deft
           </Link>
           <Divider />
           <IconLinks />
@@ -195,7 +192,6 @@ function MobileMenu({
                   key={section.to}
                   to={section.to}
                   onClick={close}
-                  activeOptions={{ exact: true }}
                   className={cn(item, 'h-14 text-[2rem] font-medium tracking-[-0.035em]')}
                 >
                   {section.label}
@@ -224,7 +220,7 @@ function MobileMenu({
             </section>
             <div className="flex flex-col border-t pt-4">
               <Link to="/ask" onClick={close} className={item}>
-                Ask AI
+                Ask Deft
               </Link>
               <button type="button" onClick={() => closeThen(onSubmitSkill)} className={item}>
                 Submit a skill

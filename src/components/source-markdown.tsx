@@ -1,6 +1,6 @@
 import { createContext, use, type ReactNode } from 'react'
 import { code } from '@streamdown/code'
-import { defaultComponents, Streamdown, type Components } from 'streamdown'
+import { defaultComponents, defaultRehypePlugins, Streamdown, type Components } from 'streamdown'
 
 import { headingIds, nodeText, slugify } from '#/lib/skill-content.ts'
 
@@ -51,6 +51,13 @@ const headings = {
 }
 
 /**
+ * Streamdown's own list also ends in a link check (`harden`), which runs before `resolve`: it
+ * replaces `references/a.md` with "[blocked]" and turns `./a.md` into `/a.md`. Sanitizing already
+ * drops every link and image with an unsafe protocol, so the check is left out.
+ */
+const rehypePlugins = [defaultRehypePlugins.raw, defaultRehypePlugins.sanitize]
+
+/**
  * Renders a Markdown file fetched from its source, with headings the table of contents can link
  * to. Goes inside a `data-slot="skill-body"` element, which carries the reading styles.
  */
@@ -88,6 +95,7 @@ export function SourceMarkdown({
         mode="static"
         plugins={{ code }}
         components={components}
+        rehypePlugins={rehypePlugins}
         urlTransform={(url, key) => resolve(url, key)}
         linkSafety={{ enabled: false }}
         codeBlockMaxHeight={0}

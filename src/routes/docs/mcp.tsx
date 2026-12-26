@@ -11,13 +11,22 @@ import { InstallCommand } from '#/components/install-command.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
+import { linkClass } from '#/lib/link-class.ts'
 
 /** The MCP endpoint on whichever host served this page (prod, preview or localhost). */
 const getMcpUrl = createServerFn({ method: 'GET' }).handler(() =>
   new URL('/mcp', getRequestUrl()).toString(),
 )
 
+/** The apps with their own setup steps. The first is open unless `?app=` names another. */
+const APPS = ['claude-code', 'cursor', 'vscode', 'codex', 'windsurf', 'claude', 'other'] as const
+type App = (typeof APPS)[number]
+
+const isApp = (value: unknown): value is App => APPS.some((app) => app === value)
+
 export const Route = createFileRoute('/docs/mcp')({
+  validateSearch: (search: Record<string, unknown>): { app?: App } =>
+    isApp(search.app) && search.app !== APPS[0] ? { app: search.app } : {},
   head: () => ({
     meta: [
       { title: 'MCP - Deft' },
@@ -34,41 +43,21 @@ export const Route = createFileRoute('/docs/mcp')({
 
 const SERVER = 'deft'
 
-/** Things to ask, and what comes back. */
+/** Things to ask. */
 const examples = [
   {
     title: 'Skills',
     prompts: [
-      {
-        prompt: 'Find Deft skills that help me fix a janky animation, and compare the top three.',
-        result:
-          'You get a short list with what each skill is for, who wrote it and a link to read it.',
-      },
-      {
-        prompt: 'Review my homepage with the web design guidelines skill from Deft.',
-        result:
-          'Your agent reads the skill through Deft and follows it, so there’s nothing to install.',
-      },
-      {
-        prompt: 'Find the best accessibility audit skill in Deft and install it in this project.',
-        result:
-          'Deft gives your agent the install command, and the skill stays in your project for next time.',
-      },
+      'Find Deft skills that help me fix a janky animation, and compare the top three.',
+      'Review my homepage with the web design guidelines skill from Deft.',
+      'Find the best accessibility audit skill in Deft and install it in this project.',
     ],
   },
   {
     title: 'DESIGN.md',
     prompts: [
-      {
-        prompt: 'Which DESIGN.md files in Deft cover motion? Compare how they handle it.',
-        result: 'You get an answer from the brands’ own files, with a link to each one.',
-      },
-      {
-        prompt:
-          'Read Resend’s DESIGN.md from Deft as a reference, then help me write one for my app. Ask about my colors, type and tone first.',
-        result:
-          'You end up with a DESIGN.md of your own. Resend’s shows your agent what to cover, and your answers fill it in.',
-      },
+      'Which DESIGN.md files in Deft cover motion? Compare how they handle it.',
+      'Read Resend’s DESIGN.md from Deft as a reference, then help me write one for my app. Ask about my colors, type and tone first.',
     ],
   },
 ]
@@ -106,7 +95,7 @@ function McpPage() {
               href="https://modelcontextprotocol.io"
               target="_blank"
               rel="noreferrer"
-              className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
+              className={cn(linkClass, 'text-foreground')}
             >
               Model Context Protocol
             </a>
@@ -125,11 +114,10 @@ function McpPage() {
           {examples.map(({ title, prompts }) => (
             <div key={title} className="flex flex-col gap-4">
               <h3 className="font-medium tracking-[-0.011em]">{title}</h3>
-              <ul className="flex flex-col gap-6">
-                {prompts.map(({ prompt, result }) => (
-                  <li key={prompt} className="flex flex-col gap-2">
+              <ul className="flex flex-col gap-3">
+                {prompts.map((prompt) => (
+                  <li key={prompt}>
                     <CopyPrompt>{prompt}</CopyPrompt>
-                    <Note>{result}</Note>
                   </li>
                 ))}
               </ul>
@@ -205,6 +193,8 @@ function Note({ children }: { children: React.ReactNode }) {
 }
 
 function ClientTabs({ url }: { url: string }) {
+  const { app = APPS[0] } = Route.useSearch()
+  const navigate = Route.useNavigate()
   const cursorLink = `cursor://anysphere.cursor-deeplink/mcp/install?name=${SERVER}&config=${btoa(
     JSON.stringify({ url }),
   )}`
@@ -213,7 +203,7 @@ function ClientTabs({ url }: { url: string }) {
   const mcpServers = (key: 'url' | 'serverUrl') =>
     JSON.stringify({ mcpServers: { [SERVER]: { [key]: url } } }, null, 2)
 
-  const clients = [
+  const clients: { id: App; label: string; body: React.ReactNode }[] = [
     {
       id: 'claude-code',
       label: 'Claude Code',
@@ -323,7 +313,12 @@ function ClientTabs({ url }: { url: string }) {
   ]
 
   return (
-    <Tabs defaultValue="claude-code">
+    <Tabs
+      value={app}
+      onValueChange={(next) =>
+        isApp(next) && navigate({ search: { app: next }, replace: true, resetScroll: false })
+      }
+    >
       <TabsList
         variant="ghost"
         className="w-full flex-wrap justify-start gap-1 group-data-horizontal/tabs:h-auto"

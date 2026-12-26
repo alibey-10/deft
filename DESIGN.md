@@ -219,7 +219,7 @@ These values belong to exhibits. The homepage ones do not change with the theme.
 
 ### Named Rules
 
-**The Red Pen Rule.** Red points at something: a match, a selection, a focus, a prompt, an edge. It is never the fill of an ordinary button.
+**The Red Pen Rule.** Red points at something: a match, a selection, a focus, a prompt, an edge. It is never the fill of an ordinary button, or the underline of an ordinary link.
 
 **The Specimen Rule.** Colours inside `generic-hero`, `booking`, `vesper` and `vesper-backdrop` stay there. Never copy them into the site.
 
@@ -258,12 +258,12 @@ One sans does everything. Size and tight tracking carry the voice, not extra wei
 Directory pages sit in a 112rem container (`max-w-page`) with a side margin of 1rem, or 1.5rem from 64rem. The homepage has its own: a 100rem container with `--gutter`, `clamp(1rem, 2.8vw, 2.5rem)`. Its sections run edge to edge, but their text keeps to that container. The header lines up with whichever page is under it.
 
 - **Header:** sticky, 56px plus a hairline. It holds the same links on every page: Design Skills, DESIGN.md, MCP and UI Tools beside the wordmark, search in the middle of the page, and the actions on the right. Search shrinks to its icon and shortcut below 75rem. Below 64rem it holds only the wordmark and a menu button.
-- **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
+- **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. The lists of all topics and all authors have no sidebar, since it would repeat them, and use the full width in up to four columns. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
 - **Reading sheet and contents:** from 80rem the contents sit 40px from the sheet, growing to 64px past 90rem. That is always closer than the sidebar, since they belong to the sheet. The two are centered as a pair, so spare width falls outside them.
 - **Top line:** from 64rem, the columns of a page start on one line, 24px under the header: the top of the sidebar's tabs, the reading sheet's edge, the capitals of the page's title, and the capitals of the picks or contents heading. The sidebar stays put from page to page.
 - **DESIGN.md pages:** no sidebar, since its topics and authors are for finding skills. The list page opens on a scene that runs edge to edge, with its content centered at 80rem. The page title, the list, the notes and the brand guidelines follow at 64rem. A brand's page centers its sheet, together with the contents from 80rem.
 - **MCP page:** no sidebar, for the same reason. Its content is centered at 64rem, in three sections under hairlines: setup, prompts to copy, then the tools as rows. From 48rem each section's heading sits in a 14rem column on the left.
-- **Footer:** closes a skill, topic, author or brand's DESIGN.md page, the DESIGN.md list and the MCP page. It runs the full page width, under the sidebar as well as the content.
+- **Footer:** closes a skill, topic, author or brand's DESIGN.md page, the lists of topics, authors and DESIGN.md files, and the MCP page. It runs the full page width, under the sidebar as well as the content.
 - **Homepage:** no sidebar. The hero fills the screen under the header. The red line rests at 68%, with the crafted page on the left. The directory list sits under the generic page, from 68% to the margin. Below 48rem the line is horizontal.
 - **Five rules:** a sticky stage split 43 to 57 from 64rem. Below that, the form is above and the caption below.
 - **Agent section:** two equal columns from 64rem.
@@ -333,11 +333,12 @@ The one thing to copy, so it is the darkest thing on the page. A 48px slab with 
 
 ### Skill row
 
-The main unit of the directory. One 64px row from 48rem up: avatar, name, one-line description, date and stars. Inset hairlines separate rows. On hover or focus the row gains a Card fill, a hairline ring and a 2px Redline bar on the left, and the hairlines beside it fade.
+The main unit of the directory. One 64px row from 48rem up: avatar, name, a description of up to two lines, date and stars. The name column is 15rem, and 17rem from 80rem up, so the description gets the spare width. Topic and author pages show 30 rows, then a _Show more_ button. Inset hairlines separate rows. On hover or focus the row gains a Card fill, a hairline ring and a 2px Redline bar on the left, and the hairlines beside it fade.
 
 ### Navigation
 
-- **Header links:** Graphite, turning Ink on hover. The active link is Ink at weight 500.
+- **Header links:** Graphite, turning Ink on hover. The active link is Ink at weight 500, and stays active on the pages under it.
+- **Text links:** underlined in Ink at 30%, 4px below the text, and full Ink on hover (`lib/link-class.ts`).
 - **UI Tools menu:** opens from the header on hover, click or Enter, as a frosted popover: 55% of the popover colour over a 12px blur, so shapes behind it still show. Each row is a link out: a 36px logo on a dark tile, the name over a short description, and an arrow at the right. The mobile menu lists the same rows.
 - **Mobile menu:** below 64rem, a drawer that rises from the bottom over a dimmed page, as tall as its links and at most 36rem wide. It has 16px top corners and a small handle, slides in over 300ms, and can be swiped down. The sections are at 2rem, the other pages at 1.125rem, and the icons are at the bottom.
 - **Sidebar groups:** a title in ink at weight 600 and 0.8125rem, in sentence case, with 24px above it and no hairline. The only lines in the column are under the tabs and the filter.
@@ -392,7 +393,7 @@ A terminal-like panel on the slab, in mono, joined to the booking form it is fix
 
 ### Motion
 
-Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal, marquee and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them.
+Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. On `/skills` only the headline's last word moves by itself: the picks play while they're pointed at or focused. The intro folds away while a search is on. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them.
 
 ## Do's and Don'ts
 

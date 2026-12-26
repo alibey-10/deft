@@ -48,6 +48,7 @@ import {
 import { useCopyToClipboard } from '#/hooks/use-copy-to-clipboard.ts'
 import { getIsAdminServerFn } from '#/lib/admin.ts'
 import { toBlocks, type MessageBlock } from '#/lib/assistant/blocks.ts'
+import { linkClass } from '#/lib/link-class.ts'
 import { DEFAULT_MODEL, isPresetModel, MODEL_ID_PATTERN } from '#/lib/assistant/models.ts'
 
 export const Route = createFileRoute('/ask')({
@@ -58,8 +59,8 @@ export const Route = createFileRoute('/ask')({
   loader: async () => ({ isAdmin: await getIsAdminServerFn() }),
   head: () => ({
     meta: [
-      { title: 'Ask - Deft' },
-      { name: 'description', content: 'Ask an AI assistant which UI skills fit your task.' },
+      { title: 'Ask Deft' },
+      { name: 'description', content: 'Ask Deft which design skills fit your task.' },
     ],
   }),
   component: AskPage,
@@ -249,7 +250,7 @@ function AskPage() {
                   <MessageScrollerItem messageId="error">
                     <Alert variant="destructive">
                       <HugeiconsIcon icon={Alert02Icon} />
-                      <AlertTitle>The assistant couldn't answer</AlertTitle>
+                      <AlertTitle>Deft couldn’t answer</AlertTitle>
                       <AlertDescription>{serverError ?? error.message}</AlertDescription>
                       <AlertAction>
                         <Button variant="outline" size="xs" onClick={retry}>
@@ -333,7 +334,10 @@ function AgentNote({ className }: { className?: string }) {
       your agent to use your own frontier model instead.{' '}
       <Link
         to="/docs/mcp"
-        className="rounded-sm whitespace-nowrap text-foreground underline decoration-redline/60 underline-offset-4 outline-none hover:decoration-redline focus-visible:ring-2 focus-visible:ring-redline focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className={cn(
+          linkClass,
+          'rounded-sm whitespace-nowrap text-foreground outline-none focus-visible:ring-2 focus-visible:ring-redline focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        )}
       >
         Set up Deft MCP
       </Link>
@@ -510,7 +514,7 @@ function PromptForm({
       <InputGroup variant="prompt">
         <InputGroupTextarea
           ref={textareaRef}
-          aria-label="Ask about UI skills"
+          aria-label="Ask about design skills"
           placeholder={placeholder}
           value={value}
           rows={1}

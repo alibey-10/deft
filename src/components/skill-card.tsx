@@ -2,17 +2,16 @@ import { cn } from 'cn'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, SparklesIcon, StarIcon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon } from '@hugeicons/core-free-icons'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { HighlightedText } from '#/components/highlighted-text.tsx'
+import { RepoStars } from '#/components/repo-stars.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.tsx'
 import { topicLabel, useDirectory, type RegistrySkill } from '#/lib/directory.ts'
 import { formatSkillSummary } from '#/lib/skill-summary.ts'
 
-const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
-const full = new Intl.NumberFormat('en')
 // UTC so the server and the browser render the same day.
 const dateFormat = new Intl.DateTimeFormat('en', {
   month: 'short',
@@ -33,12 +32,12 @@ export type SkillCardMeta = 'source' | 'topics'
 
 const columnTracks: Record<SkillCardMeta, string> = {
   source:
-    'md:grid-cols-[17.5rem_minmax(0,1fr)_6.5rem_4.5rem] lg:grid-cols-[21rem_minmax(0,1fr)_6.5rem_4.5rem]',
-  topics: 'md:grid-cols-[15rem_minmax(0,1fr)_13.5rem] lg:grid-cols-[16.5rem_minmax(0,1fr)_16rem]',
+    'md:grid-cols-[15rem_minmax(0,1fr)_6.5rem_4.5rem] xl:grid-cols-[17rem_minmax(0,1fr)_6.5rem_4.5rem]',
+  topics: 'md:grid-cols-[14rem_minmax(0,1fr)_13rem] xl:grid-cols-[15rem_minmax(0,1fr)_15rem]',
 }
 
 /**
- * One row in the skill ledger: avatar + author/skill name, a single-line summary, and publish
+ * One row in the skill ledger: avatar + author/skill name, a two-line summary, and publish
  * date / stars (or topic links). The skill link stretches over the row; inner links sit above it
  * on `z-10`.
  */
@@ -127,9 +126,14 @@ export function SkillCard({
         </div>
       </div>
 
-      <p className="order-3 col-span-2 min-w-0 truncate text-[0.875rem] leading-snug text-reading md:order-none md:col-span-1 md:text-[0.9375rem]">
+      <p className="order-3 col-span-2 line-clamp-2 min-w-0 text-[0.875rem] leading-snug text-reading md:order-none md:col-span-1 md:text-[0.9375rem]">
         {hasQuery ? (
-          <HighlightedText text={skill.description} query={query} windowAfter={44} leadChars={18} />
+          <HighlightedText
+            text={skill.description.replaceAll('`', '')}
+            query={query}
+            windowAfter={60}
+            leadChars={18}
+          />
         ) : (
           formatSkillSummary(skill.description)
         )}
@@ -166,17 +170,7 @@ export function SkillCard({
           </div>
           <div className="order-2 flex items-center justify-end text-[0.8125rem] text-muted-foreground md:order-none">
             {skill.stars !== undefined && (
-              <a
-                href={`https://github.com/${skill.user}/${skill.repo}`}
-                target="_blank"
-                rel="noreferrer"
-                title={`${full.format(skill.stars)} stars on ${skill.user}/${skill.repo}`}
-                aria-label={`${full.format(skill.stars)} GitHub stars`}
-                className="relative z-10 inline-flex shrink-0 items-center gap-1 font-mono text-[0.8125rem] tabular-nums transition-colors hover:text-foreground"
-              >
-                <HugeiconsIcon icon={StarIcon} aria-hidden className="size-3.5" />
-                {compact.format(skill.stars)}
-              </a>
+              <RepoStars user={skill.user} repo={skill.repo} stars={skill.stars} />
             )}
           </div>
         </>
@@ -208,7 +202,6 @@ export function SkillGrid({
           </p>
         </div>
         <Link to="/ask" search={{ q: trimmed }} className={buttonVariants({ variant: 'default' })}>
-          <HugeiconsIcon icon={SparklesIcon} data-icon="inline-start" aria-hidden />
           Ask Deft
           <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden />
         </Link>

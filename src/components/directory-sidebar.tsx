@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from 'react'
+import { cn } from 'cn'
 import { Link, useLocation } from '@tanstack/react-router'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
@@ -15,6 +16,7 @@ import { ScrollArea } from '#/components/ui/scroll-area.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
 import { SIDEBAR_FILTER_ID } from '#/hooks/use-nav-hotkeys.ts'
 import { useDirectory } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
 
 type SidebarTab = 'topics' | 'authors'
 
@@ -329,7 +331,10 @@ function EmptyFilter({ query, onClear }: { query: string; onClear: () => void })
       <button
         type="button"
         onClick={onClear}
-        className="rounded-sm px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/40 focus-visible:ring-1 focus-visible:ring-ring/60 focus-visible:outline-none"
+        className={cn(
+          linkClass,
+          'rounded-sm px-1.5 py-0.5 text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring/60 focus-visible:outline-none',
+        )}
       >
         Clear filter
       </button>

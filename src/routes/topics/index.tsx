@@ -19,13 +19,13 @@ function TopicsPage() {
     <>
       <PageIntro
         title="Topics"
-        description="Find UI skills grouped by what they help an agent do, from accessibility and motion to framework-specific guidance."
+        description="Find design skills grouped by what they help an agent do, from accessibility and motion to framework-specific guidance."
       />
       <div className="flex flex-col gap-14">
         {groups.map((group) => (
           <section key={group.title} className="flex flex-col gap-4">
             <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{group.title}</h2>
-            <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {group.items.map((topic) => (
                 <li key={topic.slug}>
                   <Link

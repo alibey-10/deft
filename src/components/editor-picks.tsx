@@ -275,7 +275,11 @@ export function EditorPicks() {
   const [viewer, setViewer] = useState<{ index: number; morph: boolean } | null>(null)
   const [muted, setMuted] = useState(true)
   // The card loops pause while the lightbox plays its own copy.
-  const playing = usePlayback(stage, reduceMotion) && !viewer
+  const canPlay = usePlayback(stage, reduceMotion) && !viewer
+  // Clips wait for the pointer or the keyboard, so the deck doesn't move beside what's being read.
+  const [pointed, setPointed] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const playing = canPlay && (pointed || focused)
 
   // `flushSync` commits the new order before `x` moves, so no frame shows the old front card snap back.
   const commit = (next: number) => flushSync(() => setIndex(((next % n) + n) % n))
@@ -355,20 +359,24 @@ export function EditorPicks() {
 
   return (
     <section aria-labelledby="editor-picks" aria-roledescription="carousel" onKeyDown={onKeyDown}>
-      <h2
-        id="editor-picks"
-        className="flex items-center gap-2 pb-2 font-mono text-[0.65625rem] tracking-[0.08em] text-muted-foreground/80 uppercase"
-      >
-        <span>Editor’s picks</span>
-        <span aria-hidden className="h-px flex-1 bg-border" />
+      <h2 id="editor-picks" className="pb-1 text-sm leading-5 font-medium">
+        Editor’s picks
       </h2>
 
       <motion.div
         ref={stage}
         className="relative mt-2"
         style={{ height: `calc(${CARD_HEIGHT} + ${(DECK.visible - 1) * DECK.offset}px)` }}
-        onHoverStart={() => !reduceMotion && animate(spread, DECK.hoverSpread, SETTLE)}
-        onHoverEnd={() => animate(spread, 0, SETTLE)}
+        onHoverStart={() => {
+          setPointed(true)
+          if (!reduceMotion) animate(spread, DECK.hoverSpread, SETTLE)
+        }}
+        onHoverEnd={() => {
+          setPointed(false)
+          animate(spread, 0, SETTLE)
+        }}
+        onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
+        onBlur={() => setFocused(false)}
       >
         {picks.map((pick, i) => (
           <DeckCard
@@ -376,6 +384,7 @@ export function EditorPicks() {
             pick={pick}
             depth={(i - index + n) % n}
             playing={playing}
+            warm={canPlay}
             onOpen={() => open(i)}
             total={n}
             x={x}
@@ -458,6 +467,7 @@ function DeckCard({
   pick,
   depth,
   playing,
+  warm,
   onOpen,
   total,
   x,
@@ -471,6 +481,8 @@ function DeckCard({
   pick: Pick
   depth: number
   playing: boolean
+  /** The front card's clip may load, so it starts at once when it's pointed at. */
+  warm: boolean
   onOpen: () => void
   total: number
   x: MotionValue<number>
@@ -624,7 +636,11 @@ function DeckCard({
           aria-haspopup="dialog"
           className="group/media relative z-10 aspect-[16/10] shrink-0 cursor-zoom-in overflow-hidden rounded-lg bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
         >
-          <PickVideo name={pick.video} active={isFront && playing} warm={depth === 1 && playing} />
+          <PickVideo
+            name={pick.video}
+            active={isFront && playing}
+            warm={isFront ? warm : depth === 1 && playing}
+          />
           <span
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-black/[0.06] ring-inset dark:ring-foreground/[0.06]"
@@ -685,8 +701,9 @@ function DeckCard({
 }
 
 /**
- * A pick's muted loop. Only the front card plays, and it restarts from the top each time it comes
- * forward so the clip reads in order; the next card preloads, the rest load only their poster.
+ * A pick's muted loop. Only the front card plays, while the deck is pointed at or focused, and it
+ * restarts from the top each time so the clip reads in order. It and the next card preload; the
+ * rest load only their poster.
  * Paused cards rewind to the first frame, which is also the poster, so nothing jumps either way.
  */
 function PickVideo({ name, active, warm }: { name: string; active: boolean; warm: boolean }) {
@@ -797,10 +814,7 @@ function PickLightbox({
         pick && (
           <p className="truncate text-[0.8125rem] text-muted-foreground">
             <span className="text-foreground">{pick.author?.name ?? pick.user}</span>
-            <span aria-hidden className="px-1.5 text-muted-foreground/50">
-              /
-            </span>
-            {pick.note}
+            <span className="ml-3">{pick.note}</span>
           </p>
         )
       }

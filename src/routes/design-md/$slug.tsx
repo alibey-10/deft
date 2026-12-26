@@ -37,6 +37,7 @@ import {
 } from '#/data/brand-guides.ts'
 import { useCopyToClipboard } from '#/hooks/use-copy-to-clipboard.ts'
 import { fetchBrandGuide } from '#/lib/fetch-brand-guide.ts'
+import { linkClass } from '#/lib/link-class.ts'
 import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 import { joinBrandGuide, parseBrandGuide } from '#/lib/skill-content.ts'
 
@@ -44,6 +45,9 @@ import { joinBrandGuide, parseBrandGuide } from '#/lib/skill-content.ts'
 const FRESH_MS = 5 * 60 * 1000
 
 export const Route = createFileRoute('/design-md/$slug')({
+  /** `?use=manual` opens the second way to use the file; the prompt stays out of the URL. */
+  validateSearch: (search: Record<string, unknown>): { use?: 'manual' } =>
+    search.use === 'manual' ? { use: 'manual' } : {},
   loader: async ({ params }) => {
     const guide = getBrandGuide(params.slug)
     if (!guide) throw notFound()
@@ -97,7 +101,9 @@ function BrandGuidePage() {
           text={joinBrandGuide({ frontmatter, body })}
         />
 
-        {frontmatter && <FrontMatter key={`front-matter-${guide.slug}`} yaml={frontmatter} />}
+        {hasTokens(frontmatter) && (
+          <DesignTokens key={`design-tokens-${guide.slug}`} yaml={frontmatter} />
+        )}
 
         <div data-slot="skill-body" className="min-w-0">
           <SourceMarkdown
@@ -210,9 +216,21 @@ function KeyTakeaways({ guide, points }: { guide: BrandGuide; points: string[] }
 /** The two ways to use a guide: one prompt that does it all, or by hand. */
 function UseGuide({ guide, text }: { guide: BrandGuide; text: string }) {
   const { caution } = getBrandGuideGroup(guide)
+  const { use = 'prompt' } = Route.useSearch()
+  const navigate = Route.useNavigate()
 
   return (
-    <Tabs defaultValue="prompt" className="mb-10">
+    <Tabs
+      value={use}
+      onValueChange={(next) =>
+        navigate({
+          search: next === 'manual' ? { use: 'manual' } : {},
+          replace: true,
+          resetScroll: false,
+        })
+      }
+      className="mb-10"
+    >
       <TabsList aria-label="Ways to use this file" className="w-36">
         <TabsTrigger value="prompt">Prompt</TabsTrigger>
         <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -327,12 +345,14 @@ function RelatedGuides({ guide }: { guide: BrandGuide }) {
   )
 }
 
+/** Whether the YAML at the top of a guide holds design tokens, not just its name and version. */
+const hasTokens = (yaml: string) => /^(colors|typography|spacing|rounded|components):/m.test(yaml)
+
 /**
- * The YAML at the top of the guide. In a DESIGN.md it holds the design tokens, often hundreds of
- * lines of them, so it starts closed and is only rendered once opened.
+ * The design tokens in the YAML at the top of the guide. There are often hundreds of lines of them,
+ * so they start closed and are only rendered once opened.
  */
-function FrontMatter({ yaml }: { yaml: string }) {
-  const hasTokens = /^(colors|typography|spacing|rounded|components):/m.test(yaml)
+function DesignTokens({ yaml }: { yaml: string }) {
   return (
     <Collapsible className="mb-10">
       <CollapsibleTrigger
@@ -343,7 +363,7 @@ function FrontMatter({ yaml }: { yaml: string }) {
           className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-data-panel-open/button:rotate-90 motion-reduce:transition-none"
           aria-hidden
         />
-        {hasTokens ? 'Design tokens' : 'Front matter'}
+        Design tokens
         <span className="ml-auto font-mono text-xs font-normal text-muted-foreground tabular-nums">
           {yaml.split('\n').length} lines
         </span>
@@ -373,7 +393,7 @@ function BrandGuideError({ error }: ErrorComponentProps) {
               href={guide.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-block underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
+              className={cn(linkClass, 'mt-3 inline-block')}
             >
               Read it on {guide.brand}’s site
             </a>

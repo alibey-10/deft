@@ -1,7 +1,6 @@
 import { useState } from 'react'
+import { cn } from 'cn'
 import { Link } from '@tanstack/react-router'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Tick02Icon } from '@hugeicons/core-free-icons'
 
 import { Alert, AlertDescription, AlertTitle } from '#/components/ui/alert.tsx'
 import { Button } from '#/components/ui/button.tsx'
@@ -18,6 +17,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from '#/components/ui/field
 import { Input } from '#/components/ui/input.tsx'
 import { Spinner } from '#/components/ui/spinner.tsx'
 import { topicBySlug } from '#/data/topics.ts'
+import { linkClass } from '#/lib/link-class.ts'
 import { submitSkillServerFn } from '#/lib/submissions.ts'
 
 type Result = Awaited<ReturnType<typeof submitSkillServerFn>>
@@ -33,7 +33,7 @@ const urlErrors: Partial<Record<Failure['error'], string>> = {
     'That SKILL.md needs a name and description in its frontmatter before it can be listed.',
 }
 
-/** The header's "Submit" button and the dialog it opens. The mobile menu opens the same dialog. */
+/** The header's "Submit a skill" button and the dialog it opens. The mobile menu opens the same dialog. */
 export function SubmitSkillDialog({
   open,
   onOpenChange: setOpen,
@@ -67,12 +67,7 @@ export function SubmitSkillDialog({
   }
 
   const urlError = failure && failure !== 'unexpected' ? urlErrors[failure.error] : undefined
-  // Everything at the link is already known; editing the link clears this.
-  const alreadySubmitted =
-    failure !== null &&
-    failure !== 'unexpected' &&
-    (failure.error === 'exists' ||
-      (failure.error === 'nothing-new' && failure.skipped.every((s) => s.reason === 'exists')))
+  const known = knownSkills(failure)
 
   return (
     <Dialog
@@ -87,7 +82,7 @@ export function SubmitSkillDialog({
     >
       {/* Not a DialogTrigger: focus would go back to it on phones too, where it is hidden. */}
       <Button variant="ghost" size="sm" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        Submit
+        Submit a skill
       </Button>
 
       <DialogContent className="sm:max-w-md">
@@ -97,7 +92,7 @@ export function SubmitSkillDialog({
             {submitted.skipped.length > 0 && <SkippedList skipped={submitted.skipped} />}
             <DialogFooter>
               <Button variant="outline" onClick={reset}>
-                Submit another
+                Submit another skill
               </Button>
               <DialogClose render={<Button />}>Done</DialogClose>
             </DialogFooter>
@@ -146,16 +141,9 @@ export function SubmitSkillDialog({
               <DialogClose render={<Button variant="outline" disabled={pending} />}>
                 Cancel
               </DialogClose>
-              <Button type="submit" disabled={pending || alreadySubmitted || !url.trim()}>
+              <Button type="submit" disabled={pending || known.length > 0 || !url.trim()}>
                 {pending && <Spinner data-icon="inline-start" />}
-                {alreadySubmitted && (
-                  <HugeiconsIcon icon={Tick02Icon} data-icon="inline-start" aria-hidden />
-                )}
-                {pending
-                  ? 'Reading the skill…'
-                  : alreadySubmitted
-                    ? 'Successfully submitted'
-                    : 'Submit'}
+                {pending ? 'Reading the skill…' : known.length ? knownLabel(known) : 'Submit skill'}
               </Button>
             </DialogFooter>
           </form>
@@ -164,6 +152,24 @@ export function SubmitSkillDialog({
     </Dialog>
   )
 }
+
+type Existing = Extract<Failure, { error: 'exists' }>['existing']
+
+const isListed = (skill: Existing) =>
+  (skill.status === 'approved' || skill.status === 'missing') && Boolean(skill.pathSlug)
+
+/** The skills at the link, when Deft already has every one of them. Editing the link clears this. */
+function knownSkills(failure: Failure | 'unexpected' | null): Existing[] {
+  if (failure === null || failure === 'unexpected') return []
+  if (failure.error === 'exists') return [failure.existing]
+  if (failure.error !== 'nothing-new') return []
+  const existing = failure.skipped.flatMap((s) => (s.existing ? [s.existing] : []))
+  return existing.length === failure.skipped.length ? existing : []
+}
+
+/** Not every known skill is listed: some wait for review, and some were turned down. */
+const knownLabel = (skills: Existing[]) =>
+  skills.every(isListed) ? 'Already in Deft' : 'Already submitted'
 
 /** Failures that aren't about the link field itself. */
 function SubmitAlert({
@@ -200,7 +206,7 @@ function SubmitAlert({
   if (failure.error === 'not-ui')
     return (
       <Alert>
-        <AlertTitle>Doesn’t look like a UI skill</AlertTitle>
+        <AlertTitle>Doesn’t look like a design skill</AlertTitle>
         <AlertDescription>
           This directory lists skills for designing and building interfaces, and this one seems to
           be about something else.
@@ -219,22 +225,20 @@ function SubmitAlert({
   if (failure.error !== 'exists') return null
 
   const { existing } = failure
-  const listed =
-    (existing.status === 'approved' || existing.status === 'missing') && existing.pathSlug
   const what =
     existing.match === 'copy' ? 'A skill with the same name and description' : 'This skill'
   return (
     <Alert>
-      <AlertTitle>Already in the directory</AlertTitle>
+      <AlertTitle>{knownLabel([existing])}</AlertTitle>
       <AlertDescription>
-        {listed ? (
+        {isListed(existing) ? (
           <>
             {what} is already listed as{' '}
             <Link
               to="/skills/$"
               params={{ _splat: existing.pathSlug }}
               onClick={onNavigate}
-              className="font-medium text-foreground underline underline-offset-4"
+              className={cn(linkClass, 'font-medium text-foreground')}
             >
               {existing.name}
             </Link>
@@ -301,11 +305,10 @@ function SubmittedSummary({ added, onNavigate }: { added: Added[]; onNavigate: (
   )
 }
 
-/** The topics the classifier picked, after a skill's name. */
+/** The topics the classifier picked, under a skill's name. */
 function TopicNames({ topics }: { topics: Added['topics'] }) {
   return (
-    <span className="text-muted-foreground">
-      {' · '}
+    <span className="block text-muted-foreground">
       {topics.map((slug) => topicBySlug.get(slug)?.label ?? slug).join(', ')}
     </span>
   )
@@ -315,32 +318,32 @@ function SkillNames({ label, children }: { label: string; children: React.ReactN
   return (
     <div className="flex flex-col gap-1.5 text-sm">
       <div className="text-muted-foreground">{label}</div>
-      <ul className="flex flex-col gap-1">{children}</ul>
+      <ul className="flex flex-col gap-2">{children}</ul>
     </div>
   )
 }
 
 const skipReason = (skip: Skipped) =>
   skip.reason === 'no-frontmatter'
-    ? 'no name or description in its frontmatter'
+    ? 'No name or description in its frontmatter'
     : skip.reason === 'not-ui'
-      ? 'doesn’t look like a UI skill'
+      ? 'Doesn’t look like a design skill'
       : skip.existing?.status === 'pending'
-        ? 'already waiting for review'
+        ? 'Already waiting for review'
         : skip.existing?.status === 'rejected'
-          ? 'already reviewed'
-          : 'already listed'
+          ? 'Already reviewed'
+          : 'Already in Deft'
 
 /** Skills from a folder link that weren't submitted, and why. */
 function SkippedList({ skipped }: { skipped: Skipped[] }) {
   return (
     <div className="flex flex-col gap-1.5 text-sm">
       <div className="text-muted-foreground">Skipped</div>
-      <ul className="flex flex-col gap-1">
+      <ul className="flex flex-col gap-2">
         {skipped.map((skip) => (
           <li key={skip.name}>
             <span className="font-medium">{skip.name}</span>
-            <span className="text-muted-foreground"> · {skipReason(skip)}</span>
+            <span className="block text-muted-foreground">{skipReason(skip)}</span>
           </li>
         ))}
       </ul>
