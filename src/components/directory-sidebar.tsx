@@ -26,9 +26,9 @@ const TABS = [
 ] as const
 
 /*
- * Two edges run down the column: rows (their hover fill and selection frame) and the filter's
- * icon and clear button sit 4px in (`px-1`); labels and counts sit 12px in (list `px-1` + row
- * `px-2`). The tabs' line and the filter's rule span the whole column.
+ * Two edges run down the panel: rows (their hover fill and selection frame) sit 8px in (`px-2`);
+ * labels and counts sit 16px in (list `px-2` + row `px-2`), as do the filter's icon and key. The
+ * filter's rule spans the whole panel.
  */
 const rowClass =
   'group/row relative flex h-[30px] items-center gap-2 rounded-sm px-2 text-[0.84375rem] text-muted-foreground outline-none transition-colors duration-150 hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:text-foreground focus-visible:ring-1 focus-visible:ring-ring/60 data-[status=active]:font-medium data-[status=active]:text-foreground data-[status=active]:hover:bg-transparent'
@@ -236,78 +236,91 @@ export function DirectorySidebar() {
                 if (event.pointerType === 'mouse') setHovered(index === 0 ? 0 : 1)
               }}
               onPointerLeave={() => setHovered(undefined)}
+              // Reached with the keyboard, a closed tab answers as it does to the pointer.
+              onFocus={(event) => {
+                if (event.currentTarget.matches(':focus-visible')) setHovered(index === 0 ? 0 : 1)
+              }}
+              onBlur={() => setHovered(undefined)}
             >
-              <span className="rounded-sm px-1.5 group-focus-visible/tab:ring-1 group-focus-visible/tab:ring-ring/60">
+              {/* The margin centers the label in its tab, which runs out to the panel's side. */}
+              <span
+                className={cn(
+                  'px-1.5 group-focus-visible/tab:text-foreground',
+                  index === 0 ? 'mr-2.5' : 'ml-2.5',
+                )}
+              >
                 {label}
               </span>
             </TabsTrigger>
           ))}
         </TabsList>
 
-        <SkillSearch
-          id={SIDEBAR_FILTER_ID}
-          value={query}
-          onChange={setQuery}
-          size="sm"
-          variant="underline"
-          className="px-1"
-          placeholder={tab === 'topics' ? 'Filter topics…' : 'Filter authors…'}
-          hotkey="T"
-        />
+        <div className="tab-panel -mt-2 flex min-h-0 flex-1 flex-col">
+          <SkillSearch
+            id={SIDEBAR_FILTER_ID}
+            value={query}
+            onChange={setQuery}
+            size="sm"
+            variant="underline"
+            className="h-10 px-4"
+            placeholder={tab === 'topics' ? 'Filter topics…' : 'Filter authors…'}
+            hotkey="T"
+          />
 
-        <TabsContent value="topics" className="min-h-0">
-          <ScrollArea className="h-full">
-            <div ref={topicsList} className="relative px-1 pt-2 pb-12">
-              {filteredGroups.map((group) => (
-                <div key={group.title} className="flex flex-col first:[&_h3]:pt-1">
-                  <SectionLabel title={group.title} />
-                  {group.items.map((topic) => (
-                    <Link
-                      key={topic.slug}
-                      to="/topics/$topic"
-                      params={{ topic: topic.slug }}
-                      className={rowClass}
-                    >
-                      {({ isActive }) => (
-                        <>
-                          {isActive && <SelectionFrame memory={topicsFrame} />}
-                          <Label text={topic.label} needle={needle} />
-                          <Count value={topic.count} />
-                        </>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-              {filteredGroups.length === 0 && <EmptyFilter query={query} onClear={clear} />}
-            </div>
-          </ScrollArea>
-        </TabsContent>
+          <TabsContent value="topics" className="min-h-0">
+            <ScrollArea className="h-full">
+              <div ref={topicsList} className="relative px-2 pt-2 pb-4">
+                {filteredGroups.map((group) => (
+                  <div key={group.title} className="flex flex-col first:[&_h3]:pt-1">
+                    <SectionLabel title={group.title} />
+                    {group.items.map((topic) => (
+                      <Link
+                        key={topic.slug}
+                        to="/topics/$topic"
+                        params={{ topic: topic.slug }}
+                        className={rowClass}
+                      >
+                        {({ isActive }) => (
+                          <>
+                            {isActive && <SelectionFrame memory={topicsFrame} />}
+                            <Label text={topic.label} needle={needle} />
+                            <Count value={topic.count} />
+                          </>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+                {filteredGroups.length === 0 && <EmptyFilter query={query} onClear={clear} />}
+              </div>
+            </ScrollArea>
+          </TabsContent>
 
-        <TabsContent value="authors" className="min-h-0">
-          <ScrollArea className="h-full">
-            <div ref={authorsList} className="relative flex flex-col px-1 pt-2 pb-12">
-              {filteredAuthors.map((author) => (
-                <Link
-                  key={author.key}
-                  to="/authors/$author"
-                  params={{ author: author.key }}
-                  className={authorRowClass}
-                >
-                  {({ isActive }) => (
-                    <>
-                      {isActive && <SelectionFrame memory={authorsFrame} />}
-                      <AuthorAvatar author={author} size="md" />
-                      <Label text={author.name} needle={needle} />
-                      <Count value={author.skills.length} />
-                    </>
-                  )}
-                </Link>
-              ))}
-              {filteredAuthors.length === 0 && <EmptyFilter query={query} onClear={clear} />}
-            </div>
-          </ScrollArea>
-        </TabsContent>
+          <TabsContent value="authors" className="min-h-0">
+            <ScrollArea className="h-full">
+              <div ref={authorsList} className="relative flex flex-col px-2 pt-2 pb-4">
+                {filteredAuthors.map((author) => (
+                  <Link
+                    key={author.key}
+                    to="/authors/$author"
+                    params={{ author: author.key }}
+                    className={authorRowClass}
+                  >
+                    {({ isActive }) => (
+                      <>
+                        {isActive && <SelectionFrame memory={authorsFrame} />}
+                        <AuthorAvatar author={author} size="md" />
+                        <Label text={author.name} needle={needle} />
+                        <Count value={author.skills.length} />
+                      </>
+                    )}
+                  </Link>
+                ))}
+                {filteredAuthors.length === 0 && <EmptyFilter query={query} onClear={clear} />}
+              </div>
+            </ScrollArea>
+          </TabsContent>
+        </div>
       </Tabs>
     </div>
   )

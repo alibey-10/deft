@@ -1,30 +1,41 @@
 import { useEffect, useId } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 
-/* Drawn in the sidebar's own units: 256 by 32, two tabs of 128. */
+/* Drawn in the sidebar's own units, 256 wide: a 32 high row of tabs, and the panel's shoulders. */
 const BASE = 31.5
-const RADIUS = 6.5
-/** How high the line stands over the open tab, and how far it lifts to answer the pointer. */
+/** Where the panel's own border (`.tab-panel` in styles.css) takes over from the drawing. */
+const FOOT = 44
+const RADIUS = 10
+const [LEFT, RIGHT] = [0.5, 255.5]
+/**
+ * The sides of the two tabs that face each other, two corners apart so their curves can meet
+ * halfway through a switch. The outer sides are the panel's own edges.
+ */
+const INNER = [118, 138] as const
+/** How high the panel's top edge stands over the open tab, and how far it lifts for the pointer. */
 const OPEN = 31
 const HOVER = 3.5
-/** The left and right sides of each tab's step. */
-const STEPS = [
-  [7, 121],
-  [135, 249],
-] as const
 
 const round = (n: number) => Math.round(n * 100) / 100
 
-/** The line across one tab, stepping up by `height`. A low step gets long, shallow corners. */
-function step([left, right]: (typeof STEPS)[number], height: number) {
-  if (height < 0.15) return ''
+/** Where a tab steps down to the panel's top edge. A low step keeps long, shallow corners. */
+function step(height: number) {
   const top = round(BASE - height)
-  const rise = Math.min(RADIUS, height / 2)
-  const run = round(height < 8 ? 6 + ((RADIUS - 6) * height) / 8 : rise)
-  const [low, high] = [round(BASE - rise), round(top + rise)]
+  const rise = round(Math.min(RADIUS, height / 2))
+  return { top, rise, high: round(top + rise), low: round(BASE - rise) }
+}
+
+/** The top of the block: up the left edge, over both tabs, and down the right edge. */
+function outline(first: number, second: number) {
+  const a = step(first)
+  const b = step(second)
+  const r = RADIUS
+  const [left, right] = INNER
   return (
-    `H${left - run}Q${left} ${BASE} ${left} ${low}V${high}Q${left} ${top} ${left + run} ${top}` +
-    `H${right - run}Q${right} ${top} ${right} ${high}V${low}Q${right} ${BASE} ${right + run} ${BASE}`
+    `M${LEFT} ${FOOT}V${a.top + r}A${r} ${r} 0 0 1 ${LEFT + r} ${a.top}` +
+    `H${left - r}A${r} ${a.rise} 0 0 1 ${left} ${a.high}V${a.low}A${r} ${a.rise} 0 0 0 ${left + r} ${BASE}` +
+    `H${right - r}A${r} ${b.rise} 0 0 0 ${right} ${b.low}V${b.high}A${r} ${b.rise} 0 0 1 ${right + r} ${b.top}` +
+    `H${RIGHT - r}A${r} ${r} 0 0 1 ${RIGHT} ${b.top + r}V${FOOT}`
   )
 }
 
@@ -51,62 +62,30 @@ function useHeight(target: number) {
 }
 
 /**
- * The mark under a pair of tabs: one line that steps up and over the open one. Switching hands the
- * step over, so the line lies down under one label while it rises over the other. It breaks around
- * the labels as it passes them.
- *
- * Light comes from above, as on the reading sheet: the open tab is a shade deeper along its top
- * edge, and the line is strongest there. Both fade on the way down, so the tab opens into the
- * column and the line under it stays quiet.
+ * The top of the tabs' panel. The open tab and the panel are one shape inside one border: the panel's top edge simply stands higher over the open tab, flush with the panel's side.
+ * Switching hands that height over, so the edge comes down on one side while it rises on the other.
+ * It breaks around the labels as it passes them.
  */
 export function TabLine({ active, hovered }: { active: 0 | 1; hovered?: 0 | 1 }) {
   const target = (tab: 0 | 1) => (tab === active ? OPEN : tab === hovered ? HOVER : 0)
   const id = useId()
   const first = useHeight(target(0))
   const second = useHeight(target(1))
-  const d = useTransform(
-    [first, second],
-    ([a, b]: number[]) => `M0 ${BASE}${step(STEPS[0], a)}${step(STEPS[1], b)}H256`,
-  )
+  const d = useTransform([first, second], ([a, b]: number[]) => outline(a, b))
 
   return (
     <svg
       aria-hidden
       data-slot="tab-line"
-      viewBox="0 0 256 32"
+      viewBox="0 0 256 44"
       fill="none"
-      className="pointer-events-none absolute inset-0 -z-1 size-full"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-1 h-11 w-full"
     >
-      <defs>
-        <linearGradient
-          id={`${id}-fill`}
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1="0"
-          x2="0"
-          y2="32"
-        >
-          <stop stopColor="var(--tint)" className="[stop-opacity:0.045] dark:[stop-opacity:0.11]" />
-          <stop offset="1" stopColor="var(--tint)" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient
-          id={`${id}-line`}
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1="0"
-          x2="0"
-          y2="32"
-        >
-          <stop stopColor="var(--foreground)" stopOpacity="0.55" />
-          <stop offset="1" stopColor="var(--foreground)" stopOpacity="0.24" />
-        </linearGradient>
-        <clipPath id={`${id}-labels`}>
-          {/* Everything but a box around each label. */}
-          <path clipRule="evenodd" d="M0 0H256V32H0ZM34 6H94V26H34ZM162 6H222V26H162Z" />
-        </clipPath>
-      </defs>
-      <motion.path d={d} fill={`url(#${id}-fill)`} />
-      <motion.path d={d} stroke={`url(#${id}-line)`} clipPath={`url(#${id}-labels)`} />
+      <clipPath id={`${id}-labels`}>
+        {/* Everything but a box around each label. */}
+        <path clipRule="evenodd" d="M0 0H256V44H0ZM29 6H89V26H29ZM167 6H227V26H167Z" />
+      </clipPath>
+      <motion.path d={d} stroke="var(--panel-line)" clipPath={`url(#${id}-labels)`} />
     </svg>
   )
 }

@@ -513,6 +513,35 @@ body {
 }
 
 /*
+ * The directory sidebar's tabs and the panel they open, drawn as one block. The open tab and the
+ * panel's top corners are an SVG (tab-line.tsx), 0.75rem deeper than the row of tabs. From there down
+ * the panel carries on with the same border. Neither has a fill: they sit on the page itself.
+ */
+.directory-scroll {
+  --panel-line: color-mix(in oklab, var(--tint) 13%, transparent);
+}
+
+.dark .directory-scroll {
+  --panel-line: color-mix(in oklab, var(--tint) 14%, transparent);
+}
+
+.tab-panel {
+  position: relative;
+  isolation: isolate;
+  padding: 0 1px 1px;
+}
+
+.tab-panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0.75rem 0 0;
+  border: solid var(--panel-line);
+  border-width: 0 1px 1px;
+  border-radius: 0 0 10px 10px;
+}
+
+/*
  * The directory sidebar's lists. The fades grow with how much is hidden past each edge, so the
  * top one only appears once you've scrolled, and the scrollbar only shows while it's in use.
  */
@@ -529,11 +558,11 @@ body {
 }
 
 .directory-scroll [data-slot='scroll-area'] > [data-slot='scroll-area-scrollbar'] {
-  width: 0.375rem;
+  width: 0.25rem;
   padding: 0;
   border: 0;
-  /* Out into the gutter, clear of the counts and the selection frame's handles. */
-  translate: 0.625rem 0;
+  /* Between the selection frame's handles and the panel's border. */
+  translate: -1px 0;
   opacity: 0;
   transition: opacity 200ms ease-out;
 }
