@@ -160,14 +160,15 @@ function BrandGuideHeader({ guide }: { guide: BrandGuide }) {
 /**
  * What the guide teaches that works for any brand, for a reader who won't open all of it. Deft
  * wrote it, and the rest of the sheet is the brand's, so it's set as red markup on top of the page.
+ * The red is mixed into the paper, so the box is still Deft's but doesn't outshine the brand's file.
  */
 function KeyTakeaways({ guide, points }: { guide: BrandGuide; points: string[] }) {
   return (
     <section
       aria-labelledby="takeaways-heading"
-      className="relative mt-7 mb-12 flex flex-col gap-5 border-[1.5px] border-redline-field bg-redline/4 p-5 sm:p-6"
+      className="relative mt-7 mb-12 flex flex-col gap-5 border-[1.5px] border-(--mark) bg-redline/4 p-5 [--mark:color-mix(in_oklab,var(--redline-field)_40%,var(--background))] sm:p-6"
     >
-      <p className="absolute bottom-full -left-[1.5px] bg-redline-field px-2 py-1.5 text-[0.8125rem] leading-none font-medium text-white">
+      <p className="absolute bottom-full -left-[1.5px] bg-(--mark) px-2 py-1.5 text-[0.8125rem] leading-none font-medium">
         Added by Deft
       </p>
       <div className="flex flex-col gap-1">

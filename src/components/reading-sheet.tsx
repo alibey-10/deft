@@ -1,13 +1,14 @@
 import { ScrollFade } from '#/components/scroll-fade.tsx'
 
 /**
- * The sheet of paper a skill is read on. It runs from the header to the bottom of the window and
- * sits a step above the page, which turns darker around it while a sheet is on screen (styles.css,
- * "Reading sheet"). On phones it fills the width, since there are no sides to stand out from.
+ * The sheet of paper a skill is read on. It sits a step above the page, which turns darker while a
+ * sheet is on screen and shows on every side of it (styles.css, "Reading sheet"). On phones it
+ * fills the width, so the page only shows above and below.
  */
 export function ReadingSheet({ children }: { children: React.ReactNode }) {
   return (
-    <div className="@container -my-10 min-w-0 flex-1 max-md:-mx-4">
+    // The negative margins cancel the page's own padding, leaving just the sheet's gaps.
+    <div className="@container -mt-[calc(2.5rem-var(--sheet-gap-top))] -mb-[calc(2.5rem-var(--sheet-gap-bottom))] min-w-0 flex-1 max-md:-mx-4">
       <article data-slot="reading-sheet">
         <ScrollFade />
         {children}

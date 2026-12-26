@@ -367,7 +367,7 @@ The top of `/design-md` is one full-width scene that compares working without an
 
 A brand's page under `/design-md` opens with what its file can teach any brand, for people who won't read all of it. Ten lines at most, one short sentence each. A line never names the brand, its colors or its typefaces: "Choose one accent color and stop there", not "Green is the only accent".
 
-The rest of the sheet is the brand's, so these lines are set as Deft's markup on top of it, like the badges on the homepage's booking form: a square 1.5px Redline Field outline, a 4% red fill, and a badge on its top left corner that says "Added by Deft". A line under the heading says the words aren't part of the file. Text is Row size, with the numbers in small mono Redline Ink. More than four lines split into two columns when the sheet is at least 42rem wide.
+The rest of the sheet is the brand's, so these lines are set as Deft's markup on top of it, like the badges on the homepage's booking form: a square 1.5px outline, a 4% red fill, and a badge on its top left corner that says "Added by Deft". The outline and badge are quieter than the homepage's: Redline Field at 40%, mixed into the sheet, with the badge's text in Ink, so the brand's file stays the main thing on the page. A line under the heading says the words aren't part of the file. Text is Row size, with the numbers in small mono Redline Ink. More than four lines split into two columns when the sheet is at least 42rem wide.
 
 ### Using a file
 
