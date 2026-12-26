@@ -85,7 +85,7 @@ function BrandGuidePage() {
 
   return (
     // As wide as the sheet, the gap and the contents, so the pair is centered on the page.
-    <div className="mx-auto flex max-w-[72.5rem] gap-10">
+    <div className="mx-auto flex max-w-[calc(70rem+var(--sheet-gap-contents))] gap-(--sheet-gap-contents)">
       <ReadingSheet>
         <BrandGuideHeader guide={guide} />
 

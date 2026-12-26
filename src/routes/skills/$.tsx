@@ -61,7 +61,9 @@ function SkillPage() {
   )
 
   return (
-    <div className="flex gap-10">
+    // As wide as the sheet, the gap and the contents. Spare width goes outside the pair, so the
+    // contents stay closer to the sheet than the sidebar is.
+    <div className="mx-auto flex max-w-[calc(70rem+var(--sheet-gap-contents))] gap-(--sheet-gap-contents)">
       <ReadingSheet>
         <SkillHeader skill={skill} />
 
