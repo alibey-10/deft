@@ -333,7 +333,7 @@ export function PageIntro({
   children?: React.ReactNode
   /** Set the intro in the skill body's reading style: mono eyebrow, lighter title, larger text. */
   reading?: boolean
-  /** A page that opens on its title (`/skills`, `/ask`): display size at weight 500, with more air. */
+  /** A page that opens on its title (`/skills`, `/topics`, `/authors`, `/ask`): display size at weight 500, with more air. */
   hero?: boolean
   className?: string
 }) {
