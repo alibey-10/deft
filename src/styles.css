@@ -650,6 +650,10 @@ body {
  * background moves away from the paper colour (`--desk`) and the sheet moves toward the light.
  * `--depth` is how far apart they go, from 0 (flat) to 1. The page shows above and below the sheet
  * too (`--sheet-gap-*`), so it lies on the page instead of running through it.
+ *
+ * Light comes from above: the sheet's top edge catches it (`--sheet-rim-lit`), and the paper just
+ * below changes tone and settles (`--sheet-top`). Dark paper glows there; light paper is already
+ * near white, so it dims a little instead, which is what makes its white edge show.
  */
 :root {
   --depth: 0.65;
@@ -660,7 +664,8 @@ body {
   --sheet-grain: url('./assets/cotton-light.webp');
   --sheet-shade: rgb(34 33 31 / calc(0.075 * var(--depth)));
   --sheet-rim: rgb(34 33 31 / calc(0.1 * var(--depth)));
-  --sheet-rim-lit: transparent;
+  --sheet-rim-lit: #fff;
+  --sheet-top: rgb(34 33 31 / calc(0.03 * var(--depth)));
   --sheet-code: color-mix(in oklab, var(--tint) 2%, transparent);
 }
 
@@ -671,6 +676,7 @@ body {
   --sheet-shade: rgb(0 0 0 / calc(0.5 * var(--depth)));
   --sheet-rim: color-mix(in oklab, var(--tint) calc(9% * var(--depth)), transparent);
   --sheet-rim-lit: color-mix(in oklab, var(--tint) calc(30% * var(--depth)), transparent);
+  --sheet-top: color-mix(in oklab, var(--tint) calc(7% * var(--depth)), transparent);
   --sheet-code: rgb(0 0 0 / 0.24);
 }
 
@@ -714,9 +720,12 @@ body {
   height: 100%;
   margin-inline: auto;
   padding: 4.25rem var(--sheet-margin) 4.5rem;
-  background: var(--sheet-grain) 0 0 / 256px 256px var(--sheet);
+  background:
+    linear-gradient(var(--sheet-top), transparent) 0 0 / 100% 7rem no-repeat,
+    var(--sheet-grain) 0 0 / 256px 256px var(--sheet);
   border-radius: 4px;
   box-shadow:
+    inset 0 1px 0 var(--sheet-rim-lit),
     0 0 0 1px var(--sheet-rim),
     0 0 14px var(--sheet-shade),
     0 0 48px var(--sheet-shade);
