@@ -1,4 +1,4 @@
-/** Other people's tools worth a visit, for the header's menu and the homepage footer. */
+/** Other people's tools worth a visit, for the header's menu and the footer. */
 export const uiTools = [
   {
     name: 'Shoogle.dev',

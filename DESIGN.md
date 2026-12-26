@@ -260,7 +260,8 @@ Directory pages sit in a 112rem container (`max-w-page`) with a side margin of 1
 - **Header:** sticky, 56px plus a hairline. It holds the same links on every page: Design Skills, DESIGN.md, MCP and UI Tools beside the wordmark, search in the middle of the page, and the actions on the right. Search shrinks to its icon and shortcut below 75rem. Below 64rem it holds only the wordmark and a menu button.
 - **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
 - **DESIGN.md pages:** no sidebar, since its topics and authors are for finding skills. The list page opens on a scene that runs edge to edge, with its content centered at 80rem. The page title, the list, the notes and the brand guidelines follow at 64rem. A brand's page centers its sheet, together with the contents from 80rem.
-- **MCP page:** no sidebar, for the same reason. Its content is centered at 64rem, in three sections under hairlines: setup, prompts to copy, then the tools as rows. The footer follows at the full page width. From 48rem each section's heading sits in a 14rem column on the left.
+- **MCP page:** no sidebar, for the same reason. Its content is centered at 64rem, in three sections under hairlines: setup, prompts to copy, then the tools as rows. From 48rem each section's heading sits in a 14rem column on the left.
+- **Footer:** closes a skill, topic, author or brand's DESIGN.md page, the DESIGN.md list and the MCP page. It runs the full page width, under the sidebar as well as the content.
 - **Homepage:** no sidebar. The hero fills the screen under the header. The red line rests at 68%, with the crafted page on the left. The directory list sits under the generic page, from 68% to the margin. Below 48rem the line is horizontal.
 - **Five rules:** a sticky stage split 43 to 57 from 64rem. Below that, the form is above and the caption below.
 - **Agent section:** two equal columns from 64rem.
@@ -343,7 +344,7 @@ The main unit of the directory. One 64px row from 48rem up: avatar, name, one-li
 
 ### Footer
 
-The wordmark at up to 8rem, with the site's links and the UI tools beside it, or under it on phones. It takes the color of the text around it: white on the homepage's red closing section, ink on paper under a hairline on the MCP page. Links are underlined at 45%, and fully on hover.
+The wordmark at up to 8rem, with three short columns of links at the right, or under it on phones: _Browse_ (the directory), _Deft_ (Ask Deft, MCP, GitHub) and _UI Tools_. Headings are weight 600 and links 400, at Row size, or 0.875rem on phones, 28px apart. It takes the color of the text around it: white on the homepage's red closing section, ink under a hairline on every other page that has it. Links are underlined only on hover and focus.
 
 ### Selection frame
 

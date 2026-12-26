@@ -1258,6 +1258,8 @@
 /*
  * The question, in ink on paper with the same thing in white on red on top. Pinned, the red starts
  * as the line and opens through the words. Unpinned, only the red one is drawn.
+ * It pins only where the question and the footer both fit on one screen, hence the heights below:
+ * wider screens set the question larger.
  */
 [data-slot='close-stage'] {
   display: grid;
@@ -1282,8 +1284,9 @@
   color: var(--close-ink);
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 45rem),
-  (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 36rem) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 49rem),
+  (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 44rem),
+  (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (max-width: 80rem) and (min-height: 41rem) {
   @supports (animation-timeline: view()) {
     [data-slot='home-close'] {
       height: 190svh;
