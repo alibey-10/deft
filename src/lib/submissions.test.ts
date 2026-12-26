@@ -2,6 +2,7 @@ import { ConvexError } from 'convex/values'
 import { describe, expect, it, vi } from 'vite-plus/test'
 
 import { extractClientIp, hashClientIp } from '#/lib/client-ip.ts'
+import { findListedSkill } from '#/lib/submissions.server.ts'
 import {
   AUTO_APPROVE_STARS,
   assertSubmitSecret,
@@ -222,5 +223,52 @@ describe('checkSubmitRateLimits', () => {
     const allowed = await checkSubmitRateLimits(limitFn, 'hashed-ip')
     expect(allowed).toBe(false)
     expect(limitFn).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('findListedSkill', () => {
+  const rawUrl =
+    'https://raw.githubusercontent.com/expo/skills/main/plugins/expo-experiments/skills/expo-mascot/SKILL.md'
+  const folderUrl =
+    'https://github.com/expo/skills/tree/main/plugins/expo-experiments/skills/expo-mascot'
+  const directory = (pages: Record<string, string>) =>
+    vi.fn(async (pathSlug: string) =>
+      pages[pathSlug] ? { name: 'expo-mascot', rawUrl: pages[pathSlug] } : null,
+    )
+
+  it.each([
+    folderUrl,
+    `${folderUrl}/`,
+    `${folderUrl.replace('/tree/', '/blob/')}/SKILL.md`,
+    rawUrl,
+    folderUrl.replace('/main/', '/next/').replace('expo/skills', 'Expo/Skills'),
+  ])('finds the listed skill from %s', async (url) => {
+    expect(await findListedSkill(url, directory({ 'expo/expo-mascot': rawUrl }))).toEqual({
+      name: 'expo-mascot',
+      pathSlug: 'expo/expo-mascot',
+    })
+  })
+
+  it('finds a skill whose page path includes the repo', async () => {
+    const getSource = directory({
+      'expo/expo-mascot': 'https://raw.githubusercontent.com/expo/other/main/expo-mascot/SKILL.md',
+      'expo/skills/expo-mascot': rawUrl,
+    })
+    expect(await findListedSkill(folderUrl, getSource)).toEqual({
+      name: 'expo-mascot',
+      pathSlug: 'expo/skills/expo-mascot',
+    })
+  })
+
+  it('ignores a different file with the same page path, and unknown skills', async () => {
+    const other = 'https://raw.githubusercontent.com/expo/other/main/expo-mascot/SKILL.md'
+    expect(await findListedSkill(folderUrl, directory({ 'expo/expo-mascot': other }))).toBeNull()
+    expect(await findListedSkill(folderUrl, directory({}))).toBeNull()
+  })
+
+  it('skips the lookup for links it cannot parse', async () => {
+    const getSource = directory({})
+    expect(await findListedSkill('https://example.com/skill', getSource)).toBeNull()
+    expect(getSource).not.toHaveBeenCalled()
   })
 })
