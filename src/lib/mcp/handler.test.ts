@@ -34,13 +34,16 @@ beforeEach(() => {
 })
 
 describe('get_skill', () => {
-  // The name to install isn't always the end of the slug.
-  const listed = { pathSlug: 'acme/forms', name: 'acme-forms', user: 'acme', repo: 'skills' }
-  const source = { url: 'https://acme.test/SKILL.md', text: '# Forms', files: ['tips.md'] }
-
   it('returns the skill with its install command', async () => {
-    query.mockResolvedValue({ skills: [{ ...listed, pathSlug: 'acme/other' }, listed] })
-    vi.mocked(loadSkillMarkdown).mockResolvedValue(source)
+    vi.mocked(loadSkillMarkdown).mockResolvedValue({
+      url: 'https://acme.test/SKILL.md',
+      text: '# Forms',
+      files: ['tips.md'],
+      user: 'acme',
+      repo: 'skills',
+      // Not always the end of the slug.
+      name: 'acme-forms',
+    })
     const { output } = await call('get_skill', { pathSlug: 'acme/forms' })
     expect(output).toMatchObject({
       markdown: '# Forms',
@@ -50,7 +53,6 @@ describe('get_skill', () => {
   })
 
   it('points to search_skills when there’s no such skill', async () => {
-    query.mockResolvedValue({ skills: [listed] })
     vi.mocked(loadSkillMarkdown).mockResolvedValue(null)
     expect((await call('get_skill', { pathSlug: 'acme/nope' })).error).toContain('search_skills')
   })

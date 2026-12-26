@@ -109,12 +109,8 @@ export const mcpTools = {
       }),
     }),
     handler: async ({ pathSlug, file }, { origin }) => {
-      const [skill, { skills }] = await Promise.all([
-        loadSkillMarkdown(pathSlug, file),
-        getConvex().query(api.directory.get, {}),
-      ])
-      const listed = skills.find((s) => s.pathSlug === pathSlug)
-      if (!skill || !listed) {
+      const skill = await loadSkillMarkdown(pathSlug, file)
+      if (!skill) {
         throw new ToolError(
           file
             ? `"${file}" is not one of this skill's files. Call get_skill without \`file\` to see the list.`
@@ -127,7 +123,7 @@ export const mcpTools = {
         file: file ?? 'SKILL.md',
         url: `${origin}/skills/${pathSlug}`,
         sourceUrl: skill.url,
-        install: buildInstallCommand(listed),
+        install: buildInstallCommand(skill),
         files: skill.files,
         markdown: truncated ? skill.text.slice(0, MAX_MARKDOWN_CHARS) : skill.text,
         truncated,

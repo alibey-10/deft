@@ -20,13 +20,14 @@ export async function loadSkillMarkdown(pathSlug: string, file?: string) {
   if (!skill) return null
   if (file && !skill.files.includes(file)) return null
 
-  const url = file ? new URL(file, skill.rawUrl).toString() : skill.rawUrl
+  const { rawUrl, ...listed } = skill
+  const url = file ? new URL(file, rawUrl).toString() : rawUrl
   const cached = cache.get(url)
-  if (cached && cached.expires > Date.now()) return { url, text: cached.text, files: skill.files }
+  if (cached && cached.expires > Date.now()) return { ...listed, url, text: cached.text }
 
   const response = await fetch(url, { headers: { Accept: 'text/plain' } })
   if (!response.ok) throw new Error(`Could not load skill content (${response.status})`)
   const text = await response.text()
   cache.set(url, { text, expires: Date.now() + TTL_MS })
-  return { url, text, files: skill.files }
+  return { ...listed, url, text }
 }

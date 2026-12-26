@@ -113,7 +113,7 @@ export const get = query({
   },
 })
 
-/** Where to fetch an approved skill's markdown from. Used by the `fetchSkillMarkdown` server fn. */
+/** Where to fetch an approved skill's markdown from, and what its install command needs. */
 export const getSkillSource = query({
   args: { pathSlug: v.string() },
   handler: async (ctx, { pathSlug }) => {
@@ -122,6 +122,7 @@ export const getSkillSource = query({
       .withIndex('by_pathSlug', (q) => q.eq('pathSlug', pathSlug))
       .unique()
     if (!skill || skill.status !== 'approved') return null
-    return { rawUrl: skill.rawUrl, files: skill.files ?? [] }
+    const { rawUrl, files = [], user, repo, name } = skill
+    return { rawUrl, files, user, repo, name }
   },
 })
