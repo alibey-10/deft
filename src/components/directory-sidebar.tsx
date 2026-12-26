@@ -33,6 +33,9 @@ const TABS = [
 const rowClass =
   'group/row relative flex h-[30px] items-center gap-2 rounded-sm px-2 text-[0.84375rem] text-muted-foreground outline-none transition-colors duration-150 hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:text-foreground focus-visible:ring-1 focus-visible:ring-ring/60 data-[status=active]:font-medium data-[status=active]:text-foreground data-[status=active]:hover:bg-transparent'
 
+/** Author rows stand taller than topic rows, so the avatars have air between them. */
+const authorRowClass = cn(rowClass, 'h-12 gap-2.5')
+
 function Count({ value }: { value: number }) {
   return (
     <span className="ml-auto shrink-0 font-mono text-[0.6875rem] text-muted-foreground/70 tabular-nums transition-colors group-hover/row:text-muted-foreground group-data-[status=active]/row:text-redline-ink">
@@ -202,7 +205,6 @@ export function DirectorySidebar() {
       if (inFilter) focusRow(activeList.current, 'first')
       else focusRow(activeList.current, event.key === 'ArrowDown' ? 1 : -1)
     } else if (event.key === 'Enter' && inFilter && needle) {
-      // The "All" row is hidden while filtering, so the first row is the first match.
       const first = activeList.current?.querySelector<HTMLAnchorElement>('a[href]')
       if (first) {
         event.preventDefault()
@@ -285,28 +287,17 @@ export function DirectorySidebar() {
         <TabsContent value="authors" className="min-h-0">
           <ScrollArea className="h-full">
             <div ref={authorsList} className="relative flex flex-col px-1 pt-2 pb-12">
-              {!needle && (
-                <Link to="/authors" activeOptions={{ exact: true }} className={rowClass}>
-                  {({ isActive }) => (
-                    <>
-                      {isActive && <SelectionFrame memory={authorsFrame} />}
-                      <span className="truncate">All authors</span>
-                      <Count value={authors.length} />
-                    </>
-                  )}
-                </Link>
-              )}
               {filteredAuthors.map((author) => (
                 <Link
                   key={author.key}
                   to="/authors/$author"
                   params={{ author: author.key }}
-                  className={rowClass}
+                  className={authorRowClass}
                 >
                   {({ isActive }) => (
                     <>
                       {isActive && <SelectionFrame memory={authorsFrame} />}
-                      <AuthorAvatar author={author} size="xs" />
+                      <AuthorAvatar author={author} size="md" />
                       <Label text={author.name} needle={needle} />
                       <Count value={author.skills.length} />
                     </>
