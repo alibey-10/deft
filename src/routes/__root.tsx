@@ -13,6 +13,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import { DirectorySidebar } from '#/components/directory-sidebar.tsx'
 import { ScrollFade } from '#/components/scroll-fade.tsx'
+import { SiteFooter } from '#/components/site-footer.tsx'
 import { SiteHeader } from '#/components/site-header.tsx'
 import { WebMcpTools } from '#/components/webmcp-tools.tsx'
 import { NavHotkeys } from '#/hooks/use-nav-hotkeys.ts'
@@ -26,6 +27,16 @@ const OG_IMAGE_URL = `${SITE_URL}/og.png`
 const SITE_TITLE = 'Deft - UI & design skills directory for coding agents'
 const SITE_DESCRIPTION =
   'Browse design and UI skills for coding agents. Find SKILL.md guides for accessibility, motion, typography, and design systems by topic or author.'
+
+/** The pages that end in the footer. The homepage has its own, inside its closing section. */
+const FOOTER_ROUTES = [
+  '/skills/$',
+  '/topics/$topic',
+  '/authors/$author',
+  '/design-md/',
+  '/design-md/$slug',
+  '/docs/mcp',
+]
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
@@ -128,6 +139,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     select: (matches) =>
       !matches.some(({ routeId }) => routeId.startsWith('/design-md') || routeId === '/docs/mcp'),
   })
+  const hasFooter = useMatches({
+    select: (matches) => FOOTER_ROUTES.includes(matches.at(-1)?.routeId ?? ''),
+  })
 
   return (
     <html
@@ -157,10 +171,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 <DirectorySidebar />
               </aside>
             )}
-            <main tabIndex={-1} className="min-w-0 flex-1 py-10 outline-none">
+            <main tabIndex={-1} className="min-w-0 flex-1 pt-(--page-top) pb-10 outline-none">
               <ScrollFade />
               {children}
             </main>
+          </div>
+        )}
+        {hasFooter && (
+          // Under the sidebar as well as the content, so the sidebar scrolls away before it.
+          <div className="mx-auto mt-6 max-w-page px-4 lg:px-6">
+            <SiteFooter className="border-t py-10" />
           </div>
         )}
         <TanStackDevtools

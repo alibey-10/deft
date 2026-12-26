@@ -10,6 +10,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { SkillSearch } from '#/components/skill-search.tsx'
+import { TabLine } from '#/components/tab-line.tsx'
 import { ScrollArea } from '#/components/ui/scroll-area.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
 import { SIDEBAR_FILTER_ID } from '#/hooks/use-nav-hotkeys.ts'
@@ -17,10 +18,15 @@ import { useDirectory } from '#/lib/directory.ts'
 
 type SidebarTab = 'topics' | 'authors'
 
+const TABS = [
+  { value: 'topics', label: 'Topics' },
+  { value: 'authors', label: 'Authors' },
+] as const
+
 /*
  * Two edges run down the column: rows (their hover fill and selection frame) and the filter's
  * icon and clear button sit 4px in (`px-1`); labels and counts sit 12px in (list `px-1` + row
- * `px-2`).
+ * `px-2`). The tabs' line and the filter's rule span the whole column.
  */
 const rowClass =
   'group/row relative flex h-[30px] items-center gap-2 rounded-sm px-2 text-[0.84375rem] text-muted-foreground outline-none transition-colors duration-150 hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:text-foreground focus-visible:ring-1 focus-visible:ring-ring/60 data-[status=active]:font-medium data-[status=active]:text-foreground data-[status=active]:hover:bg-transparent'
@@ -115,13 +121,10 @@ function SelectionFrame({ memory }: { memory: RefObject<FrameMemory | null> }) {
   )
 }
 
-/** A section label with a hairline running out to the count column. */
+/** A group's title. Weight and space set it apart: the column has enough hairlines above. */
 function SectionLabel({ title }: { title: string }) {
   return (
-    <h3 className="flex items-center gap-2 px-2 pt-5 pb-1.5 font-mono text-[0.65625rem] tracking-[0.08em] text-muted-foreground/80 uppercase">
-      <span>{title}</span>
-      <span aria-hidden className="h-px flex-1 bg-border" />
-    </h3>
+    <h3 className="px-2 pt-6 pb-1.5 text-[0.8125rem] font-semibold text-foreground">{title}</h3>
   )
 }
 
@@ -153,6 +156,7 @@ export function DirectorySidebar() {
   const pathname = useLocation({ select: (location) => location.pathname })
   const routeTab: SidebarTab = pathname.startsWith('/authors') ? 'authors' : 'topics'
   const [tab, setTab] = useState<SidebarTab>(routeTab)
+  const [hovered, setHovered] = useState<0 | 1>()
   const [query, setQuery] = useState('')
   const { authors, topicsWithSkills } = useDirectory()
   const topicGroups = [
@@ -217,9 +221,23 @@ export function DirectorySidebar() {
         onValueChange={(value) => setTab(value as SidebarTab)}
         className="min-h-0 flex-1"
       >
-        <TabsList className="w-full">
-          <TabsTrigger value="topics">Topics</TabsTrigger>
-          <TabsTrigger value="authors">Authors</TabsTrigger>
+        <TabsList variant="plain" aria-label="Browse by" className="w-full">
+          <TabLine active={tab === 'topics' ? 0 : 1} hovered={hovered} />
+          {TABS.map(({ value, label }, index) => (
+            <TabsTrigger
+              key={value}
+              value={value}
+              // Only a mouse hovers: a tap would leave the line lifted after it.
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse') setHovered(index === 0 ? 0 : 1)
+              }}
+              onPointerLeave={() => setHovered(undefined)}
+            >
+              <span className="rounded-sm px-1.5 group-focus-visible/tab:ring-1 group-focus-visible/tab:ring-ring/60">
+                {label}
+              </span>
+            </TabsTrigger>
+          ))}
         </TabsList>
 
         <SkillSearch

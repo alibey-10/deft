@@ -8,7 +8,6 @@ import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
 import { CodeBlock } from '#/components/code-block.tsx'
 import { CopyPrompt } from '#/components/copy-prompt.tsx'
 import { InstallCommand } from '#/components/install-command.tsx'
-import { SiteFooter } from '#/components/site-footer.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
@@ -97,57 +96,54 @@ function McpPage() {
   const { url } = Route.useLoaderData()
 
   return (
-    <>
-      <article className="mx-auto max-w-5xl">
-        <PageIntro
-          title="Deft MCP"
-          description={
-            <>
-              Let your coding agent search and read every skill and DESIGN.md in Deft through the{' '}
-              <a
-                href="https://modelcontextprotocol.io"
-                target="_blank"
-                rel="noreferrer"
-                className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
-              >
-                Model Context Protocol
-              </a>
-              . It’s free and read-only, with no account or API key.
-            </>
-          }
-        />
-        <Section title="Setup" description="Pick the app you use.">
-          <ClientTabs url={url} />
-        </Section>
-        <Section
-          title="How to use it"
-          description="Ask in your own words, and say “Deft” so your agent knows where to look. Or copy one of these."
-        >
-          <div className="flex flex-col gap-10">
-            {examples.map(({ title, prompts }) => (
-              <div key={title} className="flex flex-col gap-4">
-                <h3 className="font-medium tracking-[-0.011em]">{title}</h3>
-                <ul className="flex flex-col gap-6">
-                  {prompts.map(({ prompt, result }) => (
-                    <li key={prompt} className="flex flex-col gap-2">
-                      <CopyPrompt>{prompt}</CopyPrompt>
-                      <Note>{result}</Note>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </Section>
-        <Section
-          title="Tools"
-          description="Your agent picks the right one. You don’t have to name them."
-        >
-          <ToolList />
-        </Section>
-      </article>
-      <SiteFooter className="mt-16 border-t pt-10" />
-    </>
+    <article className="mx-auto max-w-5xl">
+      <PageIntro
+        title="Deft MCP"
+        description={
+          <>
+            Let your coding agent search and read every skill and DESIGN.md in Deft through the{' '}
+            <a
+              href="https://modelcontextprotocol.io"
+              target="_blank"
+              rel="noreferrer"
+              className="text-foreground underline decoration-redline/60 underline-offset-4 hover:decoration-redline"
+            >
+              Model Context Protocol
+            </a>
+            . It’s free and read-only, with no account or API key.
+          </>
+        }
+      />
+      <Section title="Setup" description="Pick the app you use.">
+        <ClientTabs url={url} />
+      </Section>
+      <Section
+        title="How to use it"
+        description="Ask in your own words, and say “Deft” so your agent knows where to look. Or copy one of these."
+      >
+        <div className="flex flex-col gap-10">
+          {examples.map(({ title, prompts }) => (
+            <div key={title} className="flex flex-col gap-4">
+              <h3 className="font-medium tracking-[-0.011em]">{title}</h3>
+              <ul className="flex flex-col gap-6">
+                {prompts.map(({ prompt, result }) => (
+                  <li key={prompt} className="flex flex-col gap-2">
+                    <CopyPrompt>{prompt}</CopyPrompt>
+                    <Note>{result}</Note>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section
+        title="Tools"
+        description="Your agent picks the right one. You don’t have to name them."
+      >
+        <ToolList />
+      </Section>
+    </article>
   )
 }
 

@@ -5,64 +5,68 @@ import { Link } from '@tanstack/react-router'
 import { DeftLogo } from '#/components/site-header.tsx'
 import { uiTools } from '#/data/ui-tools.ts'
 
-const links = [
-  { to: '/skills', label: 'Design Skills' },
-  { to: '/design-md', label: 'DESIGN.md' },
-  { to: '/topics', label: 'Topics' },
-  { to: '/authors', label: 'Authors' },
-  { to: '/ask', label: 'Ask Deft' },
-  { to: '/docs/mcp', label: 'MCP' },
+const groups = [
+  {
+    title: 'Browse',
+    links: [
+      { to: '/skills', label: 'Design Skills' },
+      { to: '/topics', label: 'Topics' },
+      { to: '/authors', label: 'Authors' },
+      { to: '/design-md', label: 'DESIGN.md' },
+    ],
+  },
+  {
+    title: 'Deft',
+    links: [
+      { to: '/ask', label: 'Ask Deft' },
+      { to: '/docs/mcp', label: 'MCP' },
+      { href: 'https://github.com/alibey-10/deft', label: 'GitHub' },
+    ],
+  },
+  {
+    title: 'UI Tools',
+    links: uiTools.map(({ href, name }) => ({ href, label: name })),
+  },
 ] as const
 
 const linkClass =
-  'rounded-sm underline decoration-current/45 underline-offset-[0.3em] outline-offset-3 transition-[text-decoration-color] duration-150 ease-out hover:decoration-current focus-visible:decoration-current focus-visible:outline-2 focus-visible:outline-ring'
+  'inline-block rounded-sm py-1 underline decoration-transparent underline-offset-[0.3em] outline-offset-3 transition-[text-decoration-color] duration-150 ease-out hover:decoration-current focus-visible:decoration-current focus-visible:outline-2 focus-visible:outline-ring'
 
-/** The wordmark and the site's links, in the color of the text around it. */
+/** The wordmark and the site's links in three groups, in the color of the text around it. */
 export function SiteFooter({ className }: { className?: string }) {
-  const toolsId = useId()
+  const id = useId()
 
   return (
-    <footer
-      className={cn('flex flex-col gap-8 md:flex-row md:items-end md:justify-between', className)}
-    >
+    <footer className={cn('flex flex-col gap-8 md:flex-row md:justify-between', className)}>
       <DeftLogo className="h-[clamp(3.5rem,9vw,8rem)] w-auto shrink-0 self-start" />
-      <div className="flex flex-col gap-4 text-[0.9375rem] sm:text-[1.0625rem] md:items-end">
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3">
-            {links.map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <a
-                href="https://github.com/alibey-10/deft"
-                target="_blank"
-                rel="noreferrer"
-                className={linkClass}
-              >
-                GitHub
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <div className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-6">
-          <p id={toolsId} className="font-medium">
-            UI Tools
-          </p>
-          <ul aria-labelledby={toolsId} className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-6">
-            {uiTools.map((tool) => (
-              <li key={tool.href}>
-                <a href={tool.href} target="_blank" rel="noreferrer" className={linkClass}>
-                  {tool.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <nav
+        aria-label="Footer"
+        className="flex justify-between gap-x-4 text-sm leading-5 sm:justify-start sm:gap-x-16 sm:text-[0.9375rem] md:gap-x-12 lg:gap-x-20"
+      >
+        {groups.map(({ title, links }, index) => (
+          <div key={title} className="flex flex-col gap-2">
+            <p id={`${id}-${index}`} className="font-semibold">
+              {title}
+            </p>
+            <ul aria-labelledby={`${id}-${index}`} className="flex flex-col">
+              {links.map((link) => (
+                <li key={link.label}>
+                  {'to' in link ? (
+                    <Link to={link.to} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>
+                      {link.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
     </footer>
   )
 }
