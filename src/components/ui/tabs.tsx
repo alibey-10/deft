@@ -20,7 +20,7 @@ const tabsListVariants = cva(
       variant: {
         // A segmented control: the active tab sits on a raised thumb that slides between tabs.
         default: 'relative bg-muted',
-        // Labels only, for a caller that draws its own mark and focus ring (see tab-line.tsx).
+        // Labels only, for a caller that draws its own mark and focus state (see tab-line.tsx).
         plain: 'relative isolate rounded-none bg-transparent p-0',
         ghost: 'gap-1 bg-transparent p-0',
       },
