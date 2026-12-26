@@ -91,9 +91,13 @@ function BrandGuidePage() {
 
         {takeaways.length > 0 && <KeyTakeaways guide={guide} points={takeaways} />}
 
-        <UseGuide key={guide.slug} guide={guide} text={joinBrandGuide({ frontmatter, body })} />
+        <UseGuide
+          key={`use-${guide.slug}`}
+          guide={guide}
+          text={joinBrandGuide({ frontmatter, body })}
+        />
 
-        {frontmatter && <FrontMatter key={guide.slug} yaml={frontmatter} />}
+        {frontmatter && <FrontMatter key={`front-matter-${guide.slug}`} yaml={frontmatter} />}
 
         <div data-slot="skill-body" className="min-w-0">
           <SourceMarkdown
