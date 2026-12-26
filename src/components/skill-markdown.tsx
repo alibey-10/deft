@@ -1,21 +1,8 @@
 import { Link } from '@tanstack/react-router'
-import { code } from '@streamdown/code'
-import { defaultComponents, Streamdown, type Components } from 'streamdown'
 
-import { dirOf, nodeText, slugify } from '#/lib/skill-content.ts'
+import { isRelative, SourceMarkdown } from '#/components/source-markdown.tsx'
+import { dirOf } from '#/lib/skill-content.ts'
 import type { RegistrySkill } from '#/lib/directory.ts'
-
-const isRelative = (url: string) => !/^([a-z][a-z\d+.-]*:|\/\/|#|\/)/i.test(url)
-
-const withAnchor = (Tag: 'h2' | 'h3' | 'h4') => {
-  const Base = defaultComponents[Tag]
-  const Heading: NonNullable<Components[typeof Tag]> = (props) => (
-    <Base {...props} id={slugify(nodeText(props.children))} className="scroll-mt-32" />
-  )
-  return Heading
-}
-
-const headings = { h2: withAnchor('h2'), h3: withAnchor('h3'), h4: withAnchor('h4') }
 
 /**
  * Renders skill markdown. Relative links to the skill's own reference files stay in-app;
@@ -46,21 +33,15 @@ export function SkillMarkdown({
       : absoluteRaw
   }
 
-  const components: Components = {
-    ...headings,
-    a: (props) => {
-      const href = typeof props.href === 'string' ? props.href : ''
-      if (href.startsWith('#')) {
-        return (
-          <a href={href} className="font-medium text-primary underline underline-offset-4">
-            {props.children}
-          </a>
-        )
-      }
-      const relative = href.startsWith(githubDir)
-        ? href.slice(githubDir.length).split('#')[0]
-        : null
-      if (relative && (relative === 'SKILL.md' || skill.files?.includes(relative))) {
+  return (
+    <SourceMarkdown
+      markdown={markdown}
+      resolve={resolve}
+      renderLink={(href, children) => {
+        const relative = href.startsWith(githubDir)
+          ? href.slice(githubDir.length).split('#')[0]
+          : null
+        if (!relative || (relative !== 'SKILL.md' && !skill.files?.includes(relative))) return null
         return (
           <Link
             to="/skills/$"
@@ -68,26 +49,10 @@ export function SkillMarkdown({
             search={relative === 'SKILL.md' ? {} : { file: relative }}
             className="font-medium text-primary underline underline-offset-4"
           >
-            {props.children}
+            {children}
           </Link>
         )
-      }
-      const Base = defaultComponents.a
-      return <Base {...props} />
-    },
-  }
-
-  return (
-    <Streamdown
-      mode="static"
-      plugins={{ code }}
-      components={components}
-      urlTransform={(url, key) => resolve(url, key)}
-      linkSafety={{ enabled: false }}
-      codeBlockMaxHeight={0}
-      tableMaxHeight={0}
-    >
-      {markdown}
-    </Streamdown>
+      }}
+    />
   )
 }

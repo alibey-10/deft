@@ -157,11 +157,12 @@ export function CommandPalette() {
         size="sm"
         onClick={() => setOpen(true)}
         aria-label="Search skills, authors and topics"
-        className="justify-start sm:w-56"
+        className="justify-start min-[75rem]:w-56"
       >
         <HugeiconsIcon icon={Search01Icon} data-icon="inline-start" aria-hidden />
-        <span className="hidden sm:inline">Search…</span>
-        <kbd className="ml-auto hidden rounded border border-border px-1 font-sans text-xs text-muted-foreground sm:inline">
+        {/* The header has no room for the word until 75rem. */}
+        <span className="hidden min-[75rem]:inline">Search…</span>
+        <kbd className="ml-auto rounded border border-border px-1 font-sans text-xs text-muted-foreground">
           ⌘K
         </kbd>
       </Button>

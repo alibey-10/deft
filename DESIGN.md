@@ -186,7 +186,7 @@ Neutral greys with a trace of warmth in light mode and a trace of the ink's blue
 
 - **Redline** (#e0245e, dark #fa4670): the markup pen. Used for the selection frame, the active bar, focus rings, search match highlights, the `$` prompt and the loading line.
 - **Redline Ink** (#c01d50, dark #ff748b): Redline for small text. It is 5.7:1 on paper. Redline itself is 4.4:1 there, just under the limit for body-size text.
-- **Redline Field** (#e0245e in both themes): red as a surface or a 3px line. Used on the homepage for the wipe line, its grip, the markup badges and the closing section. White on it is 4.58:1.
+- **Redline Field** (#e0245e in both themes): red as a surface or a 3px line. Used on the homepage for the wipe line, its grip, the markup badges and the closing section, and around the key takeaways on a brand's page. White on it is 4.58:1.
 
 ### Neutral
 
@@ -209,17 +209,19 @@ Neutral greys with a trace of warmth in light mode and a trace of the ink's blue
 
 ### Specimen colours: not part of the system
 
-These values belong to the exhibits on the homepage. They do not change with the theme. They are left out of the frontmatter on purpose.
+These values belong to exhibits. The homepage ones do not change with the theme. They are left out of the frontmatter on purpose.
 
 - **Generic hero** (`generic-hero`, and the first booking panel): the #4f46e5, #9333ea, #db2777 gradient, the cyan, violet and pink fills, glass panels, glow, emoji and Inter. It shows what a skill removes.
 - **Booking form** (`booking`): button green #17603f, text #16211c and #4a5560, edges #87918c, and the #e8ece9 panel behind it. It is a restaurant's form, not Deft's. Its paler greys (#a9b0bb, #b4bac4, #e4e7ec) are deliberate contrast failures.
 - **The exception:** the red outlines and badges drawn over the form are Deft's. They use Redline Field.
 
+- **Night train** (`vesper`): the three screens on `/design-md`: booking, ticket and on board. Undesigned, they have the gradients, emoji, mixed fonts and clashing blues an agent reaches for, and no two match. Designed, they share a night blue, sky strip and yellow. The scene behind them (`vesper-backdrop`) takes the same two looks. Neither set is Deft's.
+
 ### Named Rules
 
 **The Red Pen Rule.** Red points at something: a match, a selection, a focus, a prompt, an edge. It is never the fill of an ordinary button.
 
-**The Specimen Rule.** Colours inside `generic-hero` and `booking` stay there. Never copy them into the site.
+**The Specimen Rule.** Colours inside `generic-hero`, `booking`, `vesper` and `vesper-backdrop` stay there. Never copy them into the site.
 
 **The One Field Rule.** Red fills a whole section once, at the end of the homepage, as the red line opened out.
 
@@ -255,8 +257,10 @@ One sans does everything. Size and tight tracking carry the voice, not extra wei
 
 Directory pages sit in a 112rem container (`max-w-page`) with a side margin of 1rem, or 1.5rem from 64rem. The homepage has its own: a 100rem container with `--gutter`, `clamp(1rem, 2.8vw, 2.5rem)`. Its sections run edge to edge, but their text keeps to that container. The header lines up with whichever page is under it.
 
-- **Header:** sticky, 56px plus a hairline. It holds the same links on every page: Design Skills and UI Tools beside the wordmark, then search and the actions. Below 64rem it holds only the wordmark and a menu button.
+- **Header:** sticky, 56px plus a hairline. It holds the same links on every page: Design Skills, DESIGN.md, MCP and UI Tools beside the wordmark, search in the middle of the page, and the actions on the right. Search shrinks to its icon and shortcut below 75rem. Below 64rem it holds only the wordmark and a menu button.
 - **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
+- **DESIGN.md pages:** no sidebar, since its topics and authors are for finding skills. The list page opens on a scene that runs edge to edge, with its content centered at 80rem. The page title, the list, the notes and the brand guidelines follow at 64rem. A brand's page centers its sheet, together with the contents from 80rem.
+- **MCP page:** no sidebar, for the same reason. Its content is centered at 64rem, in three sections under hairlines: setup, prompts to copy, then the tools as rows. The footer follows at the full page width. From 48rem each section's heading sits in a 14rem column on the left.
 - **Homepage:** no sidebar. The hero fills the screen under the header. The red line rests at 68%, with the crafted page on the left. The directory list sits under the generic page, from 68% to the margin. Below 48rem the line is horizontal.
 - **Five rules:** a sticky stage split 43 to 57 from 64rem. Below that, the form is above and the caption below.
 - **Agent section:** two equal columns from 64rem.
@@ -337,18 +341,37 @@ The main unit of the directory. One 64px row from 48rem up: avatar, name, one-li
 - **Tabs:** a Muted track with a raised thumb that slides in 150ms.
 - **Tooltip:** ink fill, paper text, 6.4px radius.
 
+### Footer
+
+The wordmark at up to 8rem, with the site's links and the UI tools beside it, or under it on phones. It takes the color of the text around it: white on the homepage's red closing section, ink on paper under a hairline on the MCP page. Links are underlined at 45%, and fully on hover.
+
 ### Selection frame
 
 The signature. The active item is marked the way a design tool marks a selection: a red outline with square corner handles. The sidebar uses a 1px line, 5px hollow handles and a 6% red fill. The file wall uses a 2px line and 9px solid handles to pick out five sheets. The topic wall uses the same frame for keyboard focus. In the sidebar the frame slides from the old row to the new one.
 
 ### The red line
 
-One device joins the homepage. It is always 3px of Redline Field, and always the edge between generic and crafted.
+One device joins the homepage, and appears once more on `/design-md`. It is always 3px of Redline Field, and always the edge between generic and crafted.
 
 - **Hero wipe:** a slider with a round grip (64px, 56px on phones). It can be dragged or moved with arrow keys, Home and End. Once per visit the page loads as the generic one, holds for a second, then the line crosses it and leaves Deft behind. The line can be caught at any moment, stays under the pointer where it was grabbed, and carries on when thrown. From 48rem, scrolling pushes it the rest of the way, over the directory, and it fades out.
 - **Five-rule scan:** the line scans down the booking form as you scroll, and runs backwards too. A badge on the line names the skill at work. The five rules scroll beside the form like lyrics: the active one is ink, its neighbours fade back. After each scan, red outlines name what changed.
+- **DESIGN.md scan:** the same scan on `/design-md`, once for each rule in the example file.
 - **Agent fix:** the same scan, played once, when the agent in the terminal has read its skill.
 - **Closing field:** the section is pinned and drawn twice, in ink on paper and in white on red. The line opens at 68% through the words until the page is red, and the header joins it. Short screens and reduced motion get the red version alone.
+
+### Corrected text
+
+The top of `/design-md` is one full-width scene that compares working without and with a DESIGN.md. Its headline fills the column, up to 143px. The text is corrected in red pen, with strokes that look drawn by hand: one pass each, uneven in line and width, climbing a little, no two the same: striking "out" turns "Without" into "With", then each line loses its old ending and gains a new one, so both can be read at once. All of it is white; only the pen is red (#ff4d76 here, to read on both backdrops). The red line sweeps the whole scene four times, once for each rule in a small example DESIGN.md: layout, type, color and voice. The color sweep changes the backdrop with the screen, from a purple gradient to the train's night, with the hours of the trip as blocks along the bottom. Each pass also corrects one of the four lines, and a line loses its correction when its rule is crossed out. It plays once, when half of the screen is in view. The file is a sheet of the reading sheet's cotton paper, light in both themes. On phones it sits above the screen, so the file is seen going in. Its corner says that a rule can be crossed out. From 64rem it has room around every rule and stretches so that the button under it ends level with the screen. A white 48px button takes it away or puts it back, and clicking a rule crosses out that rule alone, with a plain straight line: the pen is only for the headline and the lines under it. A click while the line is moving waits for it to arrive. Under the screen, the three screens are stops on a line. A small train of three cars stands at the current one and follows a swipe to the next. All three follow the same rules. With reduced motion it opens without the file, and the button puts it in at once.
+
+### Key takeaways
+
+A brand's page under `/design-md` opens with what its file can teach any brand, for people who won't read all of it. Ten lines at most, one short sentence each. A line never names the brand, its colors or its typefaces: "Choose one accent color and stop there", not "Green is the only accent".
+
+The rest of the sheet is the brand's, so these lines are set as Deft's markup on top of it, like the badges on the homepage's booking form: a square 1.5px Redline Field outline, a 4% red fill, and a badge on its top left corner that says "Added by Deft". A line under the heading says the words aren't part of the file. Text is Row size, with the numbers in small mono Redline Ink. More than four lines split into two columns when the sheet is at least 42rem wide.
+
+### Using a file
+
+Under the takeaways, a brand's page says how to use the file, in two tabs at the left, 8px above their card. They need no heading. _Prompt_ comes first and holds one message that has the agent save the file and work from it. _Manual_ lists three ways to get the file yourself, as rows on one bordered card: copy the text, download it, or run a command. Each tab has one line of small text under it at most.
 
 ### File wall
 

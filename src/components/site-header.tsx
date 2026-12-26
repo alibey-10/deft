@@ -33,7 +33,11 @@ import { ThemeToggle } from '#/components/ui/theme-toggle.tsx'
 import { uiTools } from '#/data/ui-tools.ts'
 import { useTheme } from '#/hooks/use-theme.ts'
 
-const nav = [{ to: '/skills', label: 'Design Skills' }] as const
+const nav = [
+  { to: '/skills', label: 'Design Skills' },
+  { to: '/design-md', label: 'DESIGN.md' },
+  { to: '/docs/mcp', label: 'MCP' },
+] as const
 
 const iconLinks = [
   { href: 'https://github.com/alibey-10/deft', label: 'Deft on GitHub', icon: GithubIcon },
@@ -45,7 +49,7 @@ export function SiteHeader() {
   const isHome = useMatch({ from: '/', shouldThrow: false }) !== undefined
   // Lines up with whatever is under it: the homepage's sections or the directory's columns.
   const row = cn(
-    'mx-auto flex h-14 items-center justify-between gap-4',
+    'mx-auto flex h-14 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]',
     isHome ? 'max-w-[100rem] px-(--gutter)' : 'max-w-page px-4 lg:px-6',
   )
 
@@ -91,13 +95,11 @@ export function SiteHeader() {
             </NavigationMenuList>
           </NavigationMenu>
         </div>
-        {/* Three groups: find, contribute, then the quiet utilities. */}
-        <div className="hidden items-center gap-2 lg:flex">
+        {/* Equal columns either side keep search in the middle of the page. */}
+        <div className="hidden lg:block">
           <CommandPalette />
-          <Divider />
-          <Link to="/docs/mcp" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-            MCP
-          </Link>
+        </div>
+        <div className="hidden items-center gap-2 justify-self-end lg:flex">
           <SubmitSkillDialog open={submitting} onOpenChange={setSubmitting} />
           <Link to="/ask" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             Ask AI
@@ -223,9 +225,6 @@ function MobileMenu({
             <div className="flex flex-col border-t pt-4">
               <Link to="/ask" onClick={close} className={item}>
                 Ask AI
-              </Link>
-              <Link to="/docs/mcp" onClick={close} className={item}>
-                MCP
               </Link>
               <button type="button" onClick={() => closeThen(onSubmitSkill)} className={item}>
                 Submit a skill

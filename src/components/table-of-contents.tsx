@@ -94,7 +94,13 @@ const defocus = (turn: number) => {
  * the top and bottom roll over a short 3D curl. Tracks reading position with a detent and can
  * be dragged, flicked, wheeled, tapped, or keyed to scrub the skill.
  */
-export function TableOfContents({ entries }: { entries: TocEntry[] }) {
+export function TableOfContents({
+  entries,
+  title = 'On this skill',
+}: {
+  entries: TocEntry[]
+  title?: string
+}) {
   const toc = useToc(entries)
   const n = toc.sections.length
   const { display, spinning, nearest, hover, bind } = useTocSpin(toc, {
@@ -110,7 +116,7 @@ export function TableOfContents({ entries }: { entries: TocEntry[] }) {
 
   return (
     <nav aria-label="Table of contents" className="flex flex-col gap-3 select-none">
-      <h2 className="text-sm font-medium text-foreground">On this skill</h2>
+      <h2 className="text-sm font-medium text-foreground">{title}</h2>
 
       <div
         {...bind}

@@ -17,6 +17,7 @@
 @import './styles/home-file.css';
 @import './styles/home-topics.css';
 @import './styles/home-agent.css';
+@import './styles/design-md.css';
 
 @source '../node_modules/streamdown/dist/*.js';
 @source '../node_modules/@streamdown/code/dist/*.js';
@@ -43,6 +44,8 @@
   --redline: #e0245e;
   /* Redline dark enough to read as small text on paper (4.5:1+). */
   --redline-ink: #c01d50;
+  /* The markup red as a line or a ground: white text on it is 4.58:1. The same in both themes. */
+  --redline-field: #e0245e;
   /* The install command's surface: ink in both themes, so the one thing to copy always stands out. */
   --slab: var(--ink);
   --slab-foreground: var(--paper);
@@ -130,6 +133,7 @@
   --color-reading: var(--reading-text);
   --color-redline: var(--redline);
   --color-redline-ink: var(--redline-ink);
+  --color-redline-field: var(--redline-field);
   --color-thumb: var(--thumb);
   --color-slab: var(--slab);
   --color-slab-foreground: var(--slab-foreground);
@@ -483,10 +487,10 @@ body {
 }
 
 /*
- * Precision ledger rows on index, topic, and author pages: inset hairline rules between items
+ * Precision ledger rows on index, topic, author and DESIGN.md pages: inset hairline rules between items
  * that fade out above and below the hovered or focused row so the active surface reads cleanly.
  */
-[data-slot='skill-ledger-item'] + [data-slot='skill-ledger-item']::before {
+[data-slot$='ledger-item'] + [data-slot$='ledger-item']::before {
   content: '';
   position: absolute;
   inset-inline: 0.5rem;
@@ -498,14 +502,13 @@ body {
 }
 
 @media (min-width: 768px) {
-  [data-slot='skill-ledger-item'] + [data-slot='skill-ledger-item']::before {
+  [data-slot$='ledger-item'] + [data-slot$='ledger-item']::before {
     inset-inline: 0.75rem;
   }
 }
 
-[data-slot='skill-ledger-item']:is(:hover, :focus-within)::before,
-[data-slot='skill-ledger-item']:is(:hover, :focus-within)
-  + [data-slot='skill-ledger-item']::before {
+[data-slot$='ledger-item']:is(:hover, :focus-within)::before,
+[data-slot$='ledger-item']:is(:hover, :focus-within) + [data-slot$='ledger-item']::before {
   opacity: 0;
 }
 

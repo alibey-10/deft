@@ -13,4 +13,7 @@ crons.interval('discover UI skills on skills.sh', { hours: 48 }, internal.skillD
   trigger: 'cron',
 })
 
+// Every 5 days: load every listed DESIGN.md again. An interval also runs once when it's first deployed.
+crons.interval('refresh DESIGN.md files', { hours: 120 }, internal.designMdSync.sync, {})
+
 export default crons

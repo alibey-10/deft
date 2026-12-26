@@ -1,0 +1,326 @@
+/**
+ * How a site serves its guide. Most answer any request with Markdown; a few only do so when asked
+ * for it (`accept`), and some turn curl's own user agent away (`user-agent`).
+ */
+type Serving = 'accept' | 'user-agent'
+
+export type BrandGuide = {
+  slug: string
+  brand: string
+  /** GitHub organization, for the logo. */
+  github: string
+  /** Logo to use when the organization's is another brand's, or too detailed for a small circle. */
+  logo?: string
+  /** One line for lists. */
+  description: string
+  /** Short list of what's in the guide, for the page title. */
+  covers: string
+  /** What the guide holds, in Deft's words. Also the page's search description. */
+  summary: string
+  /** The page a person opens. */
+  href: string
+  /** The Markdown itself, when `href` is a page around it (GitHub). */
+  rawUrl?: string
+  serving?: Serving
+}
+
+/** Name of the saved guide. It carries the brand, so it never overwrites a project's own `DESIGN.md`. */
+export const savedAs = (guide: Pick<BrandGuide, 'slug'>) =>
+  getBrandGuideGroup(guide).kind === 'design-md'
+    ? `${guide.slug}-design.md`
+    : `${guide.slug}-brand-guidelines.md`
+
+export type BrandGuideGroup = {
+  /** A whole design system to learn from, or rules for using a brand's name and logo. */
+  kind: 'design-md' | 'guidelines'
+  /** Introduces the group's table. The first group follows the page's own intro and needs none. */
+  heading?: { title: string; description: string }
+  /** What to tell an agent once the guide is saved. */
+  prompt: (guide: BrandGuide) => string
+  /** Said under the ways to use it, when there's something to watch out for. */
+  caution?: (guide: BrandGuide) => string
+  guides: BrandGuide[]
+}
+
+/** Learn from a guide without ending up with a copy of the brand. */
+export const referencePrompt = (guide: Pick<BrandGuide, 'slug'>) =>
+  `Read ${savedAs(guide)} as a reference, then help me write a DESIGN.md for my app. Ask about my colors, type and tone first.`
+
+/**
+ * Brand guides written and published by the brands themselves. Guides that others have recreated
+ * from a brand's website don't belong here.
+ */
+export const brandGuideGroups: BrandGuideGroup[] = [
+  {
+    kind: 'design-md',
+    prompt: referencePrompt,
+    caution: ({ brand }) =>
+      `Use it as a model for your own. If your agent follows it to the letter, your app will look like ${brand}.`,
+    guides: [
+      {
+        slug: 'atlassian',
+        brand: 'Atlassian',
+        github: 'atlassian',
+        description: 'The system behind Jira and Bitbucket: color roles, type, layout and voice.',
+        covers: 'color, type and layout rules',
+        summary:
+          'Atlassian’s official DESIGN.md, the system behind Jira and Bitbucket. It covers color roles, type scales, elevation, components, motion and voice.',
+        href: 'https://atlassian.design/DESIGN.md',
+      },
+      {
+        slug: 'composio',
+        brand: 'Composio',
+        github: 'ComposioHQ',
+        description: 'One identity on two surfaces: light for consumers, dark for developers.',
+        covers: 'brand guidelines and colors',
+        summary:
+          'Composio’s official brand guidelines. One blue accent, two typefaces and two surfaces, light for consumers and dark for developers, plus logo and voice.',
+        href: 'https://brand.composio.dev/guidelines.md',
+      },
+      {
+        slug: 'langchain-macaw',
+        brand: 'LangChain Macaw',
+        github: 'langchain-ai',
+        description: 'Component library rules, from chat and tables to tokens and spacing.',
+        covers: 'chat and UI rules',
+        summary:
+          'The official DESIGN.md for Macaw, LangChain’s component library. It has rules for chat, data tables, tabs and popovers, plus tokens, icons and spacing.',
+        href: 'https://github.com/langchain-ai/macaw-design-system/blob/main/packages/components/docs/DESIGN.md',
+        rawUrl:
+          'https://raw.githubusercontent.com/langchain-ai/macaw-design-system/main/packages/components/docs/DESIGN.md',
+      },
+      {
+        slug: 'mintlify',
+        brand: 'Mintlify',
+        github: 'mintlify',
+        description: 'Marketing site tokens, components, motion and brand voice.',
+        covers: 'tokens, motion and voice',
+        summary:
+          'Mintlify’s official design.md for its marketing site: light and dark color tokens, type roles, motion, components, charts and the voice it writes in.',
+        href: 'https://www.mintlify.com/design.md',
+      },
+      {
+        slug: 'mixpanel',
+        brand: 'Mixpanel',
+        github: 'mixpanel',
+        description: 'Full brand guide written as an agent skill, voice included.',
+        covers: 'brand guidelines and voice',
+        summary:
+          'Mixpanel’s official brand guidelines, written as an agent skill. Color, type, grid and logo rules, plus the words it bans and the terms it prefers.',
+        href: 'https://brand.mixpanel.com/skill.md',
+      },
+      {
+        slug: 'nuxt',
+        brand: 'Nuxt',
+        github: 'nuxt',
+        description: 'How to build an official Nuxt page, with a review checklist.',
+        covers: 'colors, fonts and logos',
+        summary:
+          'The official DESIGN.md for Nuxt pages. Green is the only accent, headings use Outfit, and there are logo downloads and a checklist to run before shipping.',
+        href: 'https://nuxt.com/design.md',
+      },
+      {
+        slug: 'nvidia-elements',
+        brand: 'NVIDIA Elements',
+        github: 'NVIDIA',
+        logo: '/brands/nvidia.svg',
+        description: 'The design language for NVIDIA Elements interfaces.',
+        covers: 'tokens and rules',
+        summary:
+          'The official DESIGN.md for NVIDIA Elements, a web component system for AI, robotics and vehicle tools. Color tokens, type, layout and component rules.',
+        href: 'https://github.com/NVIDIA/elements/blob/main/DESIGN.md',
+        rawUrl: 'https://raw.githubusercontent.com/NVIDIA/elements/main/DESIGN.md',
+      },
+      {
+        slug: 'prisma',
+        brand: 'Prisma',
+        github: 'prisma',
+        description: 'Type, color scales, spacing, buttons and badges.',
+        covers: 'brand guidelines and type',
+        summary:
+          'Prisma’s official brand guidelines: Sora and Inter type scales, brand color scales, spacing, corner radius, icons, buttons, badges and logos to download.',
+        href: 'https://www.prisma.io/brand.md',
+        serving: 'user-agent',
+      },
+      {
+        slug: 'resend',
+        brand: 'Resend',
+        github: 'resend',
+        description: 'A short brand system: color, type, logo, gradients and textures.',
+        covers: 'colors, type and textures',
+        summary:
+          'Resend’s official design.md. Core and semantic colors, type rules, logo spacing and minimum size, the cube element, gradients and background textures.',
+        href: 'https://resend.com/design.md',
+      },
+      {
+        slug: 'vercel',
+        brand: 'Vercel',
+        github: 'vercel',
+        description: 'Reports, launch pages, slide decks and social cards in the Vercel style.',
+        covers: 'pages, decks and reports',
+        summary:
+          'Vercel’s official DESIGN.md for reports, launch pages, slide decks and social cards. It says how to plan each one and which AI-looking habits to drop.',
+        href: 'https://vercel.com/design.md',
+      },
+      {
+        slug: 'voltagent',
+        brand: 'VoltAgent',
+        github: 'VoltAgent',
+        description: 'Square cells, hairlines, black panels and one volt green.',
+        covers: 'colors, type and components',
+        summary:
+          'VoltAgent’s official DESIGN.md. Square cells, hairlines, black panels and one green accent, with specs for buttons, navigation, pricing pages and docs.',
+        href: 'https://github.com/VoltAgent/voltagent/blob/main/DESIGN.md',
+        rawUrl: 'https://raw.githubusercontent.com/VoltAgent/voltagent/main/DESIGN.md',
+      },
+    ],
+  },
+  {
+    kind: 'guidelines',
+    heading: {
+      title: 'Brand guidelines',
+      description:
+        'Rules for using a brand’s name, logo and colors. Good to have when your app shows or mentions one, but not a design system to learn from.',
+    },
+    prompt: (guide) => `Follow ${savedAs(guide)} wherever the ${guide.brand} name or logo appears.`,
+    guides: [
+      {
+        slug: 'cal',
+        brand: 'Cal.com',
+        github: 'calcom',
+        logo: 'https://cal.com/apple-touch-icon.png',
+        description: 'Brand kit download and an index of its UI components.',
+        covers: 'brand kit and icons',
+        summary:
+          'Cal.com’s official brand guidelines: a brand kit to download, the Lucide icons it uses and a list of its coss.com UI components with what each one does.',
+        href: 'https://cal.com/brand.md',
+      },
+      {
+        slug: 'elevenlabs',
+        brand: 'ElevenLabs',
+        github: 'elevenlabs',
+        description: 'Logo, symbol, clearance and what to avoid.',
+        covers: 'logo and what to avoid',
+        summary:
+          'ElevenLabs’ official brand guidelines and press kit. Logo downloads, the 11 symbol, how much clear space to leave, what to avoid and a logo per product.',
+        href: 'https://elevenlabs.io/brand',
+        serving: 'accept',
+      },
+      {
+        slug: 'framer',
+        brand: 'Framer',
+        github: 'framer',
+        description: 'Trademark rules, product shots and logo pairing.',
+        covers: 'logo, colors and press',
+        summary:
+          'Framer’s official brand and trademark guidelines. Logo and app icon, the two brand blues, product shots for press and how to pair its logo with yours.',
+        href: 'https://www.framer.com/brand',
+        serving: 'accept',
+      },
+      {
+        slug: 'linear',
+        brand: 'Linear',
+        github: 'linear',
+        description: 'Naming, wordmark, logo and icon usage.',
+        covers: 'name, wordmark and icon',
+        summary:
+          'Linear’s official brand guidelines: how to write the name, when to use the wordmark, the logo or the icon, and a download with every brand asset.',
+        href: 'https://linear.app/brand.md',
+      },
+      {
+        slug: 'opencode',
+        brand: 'OpenCode',
+        github: 'anomalyco',
+        logo: 'https://opencode.ai/apple-touch-icon-v3.png',
+        description: 'Naming, wordmarks, colors, clear space and partner lockups.',
+        covers: 'logo, colors and naming',
+        summary:
+          'OpenCode’s official brand guidelines. Logos and wordmarks to download, light and dark colors, minimum sizes, and how to name a project that works with it.',
+        href: 'https://opencode.ai/brand.md',
+      },
+      {
+        slug: 'planetscale',
+        brand: 'PlanetScale',
+        github: 'planetscale',
+        description: 'Logos, brand colors and typefaces.',
+        covers: 'logo, colors and fonts',
+        summary:
+          'PlanetScale’s official brand assets. The full logo and the mark as SVG, PNG and EPS, exact values for black, white and orange, and its two typefaces.',
+        href: 'https://planetscale.com/brand',
+        serving: 'accept',
+      },
+      {
+        slug: 'supabase',
+        brand: 'Supabase',
+        github: 'supabase',
+        description: 'Which logo to use where, plus brand colors.',
+        covers: 'logos and colors',
+        summary:
+          'Supabase’s official brand guidelines: which logo suits which background, exact values for its green and grays, downloads and how to write the name.',
+        href: 'https://supabase.com/brand.md',
+      },
+      {
+        slug: 'together-ai',
+        brand: 'Together AI',
+        github: 'togethercomputer',
+        description: 'Logo, colors and typography.',
+        covers: 'logo, colors and font',
+        summary:
+          'Together AI’s official brand guidelines. The logo package to download, and the story of The Future, the typeface it uses for headlines and body text.',
+        href: 'https://www.together.ai/brand',
+        serving: 'accept',
+      },
+    ],
+  },
+]
+
+export const brandGuides = brandGuideGroups.flatMap((group) => group.guides)
+
+export const getBrandGuide = (slug: string) => brandGuides.find((guide) => guide.slug === slug)
+
+export const getBrandGuideGroup = (guide: Pick<BrandGuide, 'slug'>) =>
+  brandGuideGroups.find((group) => group.guides.some((f) => f.slug === guide.slug))!
+
+/** Guides to read next: the ones after this in its group, starting over at the end. */
+export function relatedBrandGuides(guide: BrandGuide, count = 4): BrandGuide[] {
+  const { guides } = getBrandGuideGroup(guide)
+  const index = guides.findIndex((f) => f.slug === guide.slug)
+  return [...guides.slice(index + 1), ...guides.slice(0, index)].slice(0, count)
+}
+
+/** What a guide is called: a DESIGN.md, or brand guidelines when it's only about name and logo. */
+export const brandGuideTitle = (guide: BrandGuide) =>
+  `${guide.brand} ${getBrandGuideGroup(guide).kind === 'design-md' ? 'DESIGN.md' : 'brand guidelines'}`
+
+const curlFlags: Record<Serving, string> = {
+  accept: `-H 'Accept: text/markdown' `,
+  'user-agent': '-A Mozilla/5.0 ',
+}
+
+/** Shell command that saves the guide. */
+export function downloadCommand({ slug, href, rawUrl, serving }: BrandGuide): string {
+  return `curl -fsSL ${serving ? curlFlags[serving] : ''}${rawUrl ?? href} -o ${savedAs({ slug })}`
+}
+
+/** One message that has an agent save the guide and put it to use. */
+export const setupPrompt = (guide: BrandGuide) =>
+  `Run this in my project folder:\n${downloadCommand(guide)}\n\n${getBrandGuideGroup(guide).prompt(guide)}`
+
+/** Where the guide lives, short enough for a list: `vercel.com/design.md`, `github.com/NVIDIA/elements`. */
+export function sourceLabel({ href }: BrandGuide): string {
+  const { hostname, pathname } = new URL(href)
+  const host = hostname.replace(/^www\./, '')
+  return host === 'github.com'
+    ? `${host}${pathname.split('/').slice(0, 3).join('/')}`
+    : `${host}${pathname}`
+}
+
+/**
+ * Makes a link (`href`) or image (`src`) inside the guide absolute, against the brand's site.
+ * Anchors stay on the page, in the lower case its heading ids use.
+ */
+export function resolveGuideUrl({ href, rawUrl }: BrandGuide, url: string, key: string): string {
+  if (url.startsWith('#')) return url.toLowerCase()
+  const base = key === 'src' ? (rawUrl ?? href) : href
+  return URL.canParse(url, base) ? new URL(url, base).toString() : url
+}

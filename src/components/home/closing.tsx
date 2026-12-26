@@ -1,17 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { useInView, useReducedMotion } from 'motion/react'
 
-import { DeftLogo } from '#/components/site-header.tsx'
-import { uiTools } from '#/data/ui-tools.ts'
-
-const links = [
-  { to: '/skills', label: 'Design Skills' },
-  { to: '/topics', label: 'Topics' },
-  { to: '/authors', label: 'Authors' },
-  { to: '/ask', label: 'Ask Deft' },
-  { to: '/docs/mcp', label: 'MCP' },
-] as const
+import { SiteFooter } from '#/components/site-footer.tsx'
 
 /** Things people build, one at a time in the empty field. Each needs a different kind of help. */
 const EXAMPLES = [
@@ -191,49 +182,7 @@ function Question({
         </div>
       </form>
 
-      <footer className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <DeftLogo className="h-[clamp(3.5rem,9vw,8rem)] w-auto self-start" />
-        <div className="flex flex-col gap-4 text-[0.9375rem] sm:text-[1.0625rem] md:items-end">
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-3">
-              {links.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} data-slot="close-link">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a
-                  href="https://github.com/alibey-10/deft"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-slot="close-link"
-                >
-                  GitHub
-                </a>
-              </li>
-            </ul>
-          </nav>
-          <div className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-6">
-            <p id={`${id}-tools`} className="font-medium">
-              UI Tools
-            </p>
-            <ul
-              aria-labelledby={`${id}-tools`}
-              className="flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-6"
-            >
-              {uiTools.map((tool) => (
-                <li key={tool.href}>
-                  <a href={tool.href} target="_blank" rel="noreferrer" data-slot="close-link">
-                    {tool.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
