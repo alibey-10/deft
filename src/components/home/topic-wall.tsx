@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { cn } from 'cn'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useInView, useReducedMotion } from 'motion/react'
 
 import { TopicWord } from '#/components/home/topic-word.tsx'
 import { SkillSearch } from '#/components/skill-search.tsx'
 import { useDirectory, type TopicSlug } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
 
 /** The topics that answer the question, in the order that fills the lines best. */
 const SHOWN: TopicSlug[] = [
@@ -105,10 +107,7 @@ export function TopicWall() {
         </ul>
         <div data-slot="topic-foot">
           <p key={described?.slug}>{described?.description}</p>
-          <Link
-            to="/topics"
-            className="w-fit shrink-0 text-[1.0625rem] underline decoration-border underline-offset-4 hover:decoration-foreground"
-          >
+          <Link to="/topics" className={cn(linkClass, 'w-fit shrink-0 text-[1.0625rem]')}>
             All topics
           </Link>
         </div>

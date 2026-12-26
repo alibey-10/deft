@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { cn } from 'cn'
 import { convexQuery } from '@convex-dev/react-query'
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
@@ -13,9 +14,9 @@ import { SkillGrid } from '#/components/skill-card.tsx'
 import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
 import { SKILLS_SEARCH_ID, useSkillsSearchHotkey } from '#/hooks/use-nav-hotkeys.ts'
 import { useDirectory, type Author, type RegistrySkill, type TopicSlug } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
 
 const PAGE_SIZE = 20
-const count = new Intl.NumberFormat('en')
 
 /** The first page, fetched in the loader so the server can render it. */
 const firstPageQuery = (q: string) =>
@@ -28,11 +29,11 @@ export const Route = createFileRoute('/skills/')({
   validateSearch: validateSkillSearch,
   head: () => ({
     meta: [
-      { title: 'All UI & design skills - Deft' },
+      { title: 'All design skills - Deft' },
       {
         name: 'description',
         content:
-          'Search every UI and design skill for coding agents on Deft. Read each SKILL.md in full, see who wrote it, and copy its install command.',
+          'Search every design skill for coding agents on Deft. Read each SKILL.md in full, see who wrote it, and copy its install command.',
       },
     ],
   }),
@@ -93,9 +94,28 @@ function SkillsPage() {
 
   return (
     <PageWithPicks>
-      <Intro />
+      {/* Folds away while a search is on, so its results start under the field. */}
+      <div
+        inert={Boolean(q)}
+        className={cn(
+          'grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out motion-reduce:transition-none',
+          q ? 'invisible grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr]',
+        )}
+      >
+        <div className="min-h-0 overflow-clip [overflow-clip-margin:0.25rem]">
+          <Intro />
+        </div>
+      </div>
+      {q && <h1 className="sr-only">Design skills matching “{q}”</h1>}
 
-      <section aria-label="All skills" className="flex flex-col gap-6">
+      {/* Without the intro, the field takes the page's top line. */}
+      <section
+        aria-label="All skills"
+        className={cn(
+          'flex flex-col gap-6 transition-[padding] duration-200 ease-out motion-reduce:transition-none',
+          q && 'lg:pt-2',
+        )}
+      >
         <SkillSearch
           id={SKILLS_SEARCH_ID}
           value={q}
@@ -116,7 +136,7 @@ function SkillsPage() {
   )
 }
 
-const FEATURED_AUTHORS = 20
+const FEATURED_AUTHORS = 7
 /** Always shown in the intro's author row, after the most-starred authors. */
 const PINNED_AUTHORS = ['emilkowalski']
 /** Never shown in the intro's author row, whatever their stars. */
@@ -141,44 +161,25 @@ function Intro() {
       hero
       title={
         <>
-          Agent skills for <HeadlineTopics />
+          Design skills for <HeadlineTopics />
         </>
       }
-      description="End AI slop with design skills that teach your agent interface craft."
+      description="End AI slop with skills that teach your agent interface craft."
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4">
-        <div
-          data-slot="featured-authors"
-          className="w-72 max-w-full overflow-hidden py-1"
-          style={{ '--count': featured.length } as CSSProperties}
-        >
-          {/* Two identical lists side by side; the track slides by one list's width and loops. */}
-          <div data-slot="featured-authors-track" className="flex w-max">
-            {[0, 1].map((copy) => (
-              <ul
-                key={copy}
-                aria-label={copy === 0 ? 'Featured authors' : undefined}
-                aria-hidden={copy === 1 || undefined}
-                inert={copy === 1}
-                className="flex shrink-0 items-center gap-4.5 pr-4.5"
-              >
-                {featured.map((author) => (
-                  <li key={author.key}>
-                    <AuthorHoverLink author={author} className="block rounded-full">
-                      <AuthorAvatar author={author} size="md" />
-                      <span className="sr-only">{author.name}</span>
-                    </AuthorHoverLink>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-        <Link
-          to="/authors"
-          className="text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-        >
-          {count.format(authors.length - featured.length)} more
+        <ul aria-label="Featured authors" className="flex items-center gap-4.5">
+          {featured.map((author) => (
+            // A phone drops two of them, so the link stays on the same line.
+            <li key={author.key} className="max-sm:nth-4:hidden max-sm:nth-5:hidden">
+              <AuthorHoverLink author={author} className="block rounded-full">
+                <AuthorAvatar author={author} size="md" />
+                <span className="sr-only">{author.name}</span>
+              </AuthorHoverLink>
+            </li>
+          ))}
+        </ul>
+        <Link to="/authors" className={cn(linkClass, 'text-sm text-foreground')}>
+          All authors
         </Link>
       </div>
     </PageIntro>
@@ -187,7 +188,7 @@ function Intro() {
 
 /**
  * The headline's last word, in the order it cycles: craft first, then platforms. Worded to finish
- * "Agent skills for …"; a topic only shows while it has skills.
+ * "Design skills for …"; a topic only shows while it has skills.
  */
 const HEADLINE_TOPICS: Array<[TopicSlug, string]> = [
   ['motion', 'motion'],
@@ -198,7 +199,6 @@ const HEADLINE_TOPICS: Array<[TopicSlug, string]> = [
   ['color', 'color'],
   ['illustrations', 'illustrations'],
   ['interaction', 'interaction'],
-  ['systems', 'design systems'],
   ['performance', 'performance'],
   ['3d', '3D'],
 ]

@@ -27,6 +27,12 @@ describe('formatSkillSummary', () => {
     ).toBe('Create device-framed screenshots, product images, videos, or live UI mockups.')
   })
 
+  it('leaves out code marks', () => {
+    expect(formatSkillSummary('Run `/hallmark audit` on a page.')).toBe(
+      'Run /hallmark audit on a page.',
+    )
+  })
+
   it('preserves descriptions that begin with routing phrases', () => {
     const uiSkillsRoot =
       'Use before UI-related work to select the smallest useful UI Skills context through the ui-skills CLI.'

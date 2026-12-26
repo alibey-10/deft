@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, Search01Icon, SparklesIcon, Tag01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, Search01Icon, Tag01Icon } from '@hugeicons/core-free-icons'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { HighlightedText } from '#/components/highlighted-text.tsx'
@@ -50,7 +50,7 @@ export function CommandPalette() {
   const [tab, setTab] = useState<Tab>('skills')
   const skipFinalFocus = useRef(false)
   const navigate = useNavigate()
-  const { allSkills, authors, topicsWithSkills } = useDirectory()
+  const { allSkills, authors, topicsWithSkills, getAuthor } = useDirectory()
 
   useEffect(() => {
     if (open) skipFinalFocus.current = false
@@ -104,30 +104,33 @@ export function CommandPalette() {
     topics: topicResults.length,
   }
 
-  const skillRows = (searching ? skillResults : recentSkills).map((skill) => (
-    <CommandItem
-      key={skill.pathSlug}
-      value={`skill ${skill.pathSlug}`}
-      className="items-start"
-      onSelect={() => go(() => navigate({ to: '/skills/$', params: { _splat: skill.pathSlug } }))}
-    >
-      <HugeiconsIcon icon={SparklesIcon} className="mt-0.5" aria-hidden />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <div className="flex items-center gap-2">
-          <span className="truncate font-medium">{skill.name}</span>
-          <CommandShortcut variant="meta">{skill.user}</CommandShortcut>
+  const skillRows = (searching ? skillResults : recentSkills).map((skill) => {
+    const author = getAuthor(skill.sourceKey)
+    return (
+      <CommandItem
+        key={skill.pathSlug}
+        value={`skill ${skill.pathSlug}`}
+        className="items-start"
+        onSelect={() => go(() => navigate({ to: '/skills/$', params: { _splat: skill.pathSlug } }))}
+      >
+        {author && <AuthorAvatar author={author} size="sm" />}
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div className="flex items-center gap-2">
+            <span className="truncate font-medium">{skill.name}</span>
+            <CommandShortcut variant="meta">{skill.user}</CommandShortcut>
+          </div>
+          <p className="line-clamp-1 text-xs text-muted-foreground">
+            <HighlightedText
+              text={skill.description.replaceAll('`', '')}
+              query={trimmedSearch}
+              windowAfter={45}
+              leadChars={22}
+            />
+          </p>
         </div>
-        <p className="line-clamp-1 text-xs text-muted-foreground">
-          <HighlightedText
-            text={skill.description}
-            query={trimmedSearch}
-            windowAfter={45}
-            leadChars={22}
-          />
-        </p>
-      </div>
-    </CommandItem>
-  ))
+      </CommandItem>
+    )
+  })
 
   // Tab / Shift+Tab cycles the tabs without leaving the search field.
   // Enter on an empty Skills search hands the query off to Ask Deft.
@@ -192,9 +195,11 @@ export function CommandPalette() {
               {TABS.map((t) => (
                 <TabsTrigger key={t.value} value={t.value}>
                   {t.label}
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {counts[t.value]}
-                  </span>
+                  {searching && (
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {counts[t.value]}
+                    </span>
+                  )}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -214,7 +219,6 @@ export function CommandPalette() {
                     </p>
                   </div>
                   <Button size="sm" onClick={askDeft}>
-                    <HugeiconsIcon icon={SparklesIcon} data-icon="inline-start" aria-hidden />
                     Ask Deft
                     <HugeiconsIcon icon={ArrowRight02Icon} data-icon="inline-end" aria-hidden />
                   </Button>

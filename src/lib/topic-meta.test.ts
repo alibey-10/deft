@@ -30,10 +30,10 @@ describe('getTopicMeta', () => {
     expect(getTopicDescription(shadcn)).toContain('shadcn/ui')
   })
 
-  it('does not double-prefix descriptions starting with "Agent skills"', () => {
+  it('does not double-prefix descriptions starting with "Design skills"', () => {
     const frameworks = topicBySlug.get('frameworks')!
     const description = getTopicDescription(frameworks)
-    expect(description.startsWith('Agent skills for UI frameworks')).toBe(true)
+    expect(description.startsWith('Design skills for UI frameworks')).toBe(true)
     expect(description).not.toContain('Browse other frameworks skills')
   })
 

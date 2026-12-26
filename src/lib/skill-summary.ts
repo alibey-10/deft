@@ -3,10 +3,10 @@ const ROUTING_TAIL_PATTERN =
 
 /**
  * Distills a skill's raw frontmatter description for single-line directory rows by collapsing
- * whitespace and dropping trailing agent-routing boilerplate after a real opening sentence.
+ * whitespace, leaving out code marks and dropping trailing agent-routing boilerplate after a real opening sentence.
  */
 export function formatSkillSummary(description: string): string {
-  const normalized = description.replace(/\s+/g, ' ').trim()
+  const normalized = description.replaceAll('`', '').replace(/\s+/g, ' ').trim()
   if (!normalized) return ''
 
   const match = ROUTING_TAIL_PATTERN.exec(normalized)

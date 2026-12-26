@@ -7,19 +7,20 @@ import { cn } from 'cn'
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
-import { SkillGrid } from '#/components/skill-card.tsx'
-import { GithubRepoBadges } from '#/components/github-repo-badges.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#/components/ui/card.tsx'
+import { CappedSkillGrid, validateShowSearch } from '#/components/capped-skill-grid.tsx'
+import { RepoStars } from '#/components/repo-stars.tsx'
+import { Card, CardDescription, CardHeader, CardTitle } from '#/components/ui/card.tsx'
 import { loadDirectory, useDirectory } from '#/lib/directory.ts'
 
 export const Route = createFileRoute('/authors/$author')({
+  validateSearch: validateShowSearch,
   loader: async ({ params, context }) => {
     const author = (await loadDirectory(context.queryClient)).getAuthor(params.author)
     if (!author) throw notFound()
     return { authorKey: author.key, authorName: author.name }
   },
   head: ({ loaderData }) => ({
-    meta: loaderData ? [{ title: `UI skills by ${loaderData.authorName} - Deft` }] : [],
+    meta: loaderData ? [{ title: `Design skills by ${loaderData.authorName} - Deft` }] : [],
   }),
   component: AuthorPage,
 })
@@ -28,6 +29,8 @@ const formatCount = (n: number) =>
   new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n)
 
 function AuthorPage() {
+  const { show } = Route.useSearch()
+  const navigate = Route.useNavigate()
   const { authorKey } = Route.useLoaderData()
   const author = useDirectory().getAuthor(authorKey)
   if (!author) throw notFound()
@@ -35,12 +38,13 @@ function AuthorPage() {
   const displayName = profile?.name ?? author.name
   const repos = author.repos.map((repo) => {
     const skills = author.skills.filter((s) => s.repo === repo)
-    // Badges only make sense for repos hosted on GitHub.
+    // Some skills come from an author's own site, where there's no repo to link to.
     const onGithub = skills.some((s) => s.githubUrl.startsWith('https://github.com/'))
     return {
       repo,
       user: skills[0].user,
       onGithub,
+      stars: onGithub ? skills[0].stars : undefined,
       description: author.repoDescriptions.get(repo),
     }
   })
@@ -94,7 +98,7 @@ function AuthorPage() {
         aria-label={repos.length === 1 ? 'Repository' : 'Repositories'}
         className={cn('mb-10 grid gap-4', repos.length > 1 && 'md:grid-cols-2')}
       >
-        {repos.map(({ repo, user, onGithub, description }) => (
+        {repos.map(({ repo, user, onGithub, stars, description }) => (
           <Card key={repo}>
             <CardHeader>
               <CardTitle>
@@ -114,23 +118,28 @@ function AuthorPage() {
                       {user}/{repo}
                     </span>
                   )}
+                  {stars !== undefined && (
+                    <span className="ml-auto flex pl-2">
+                      <RepoStars user={user} repo={repo} stars={stars} />
+                    </span>
+                  )}
                 </div>
               </CardTitle>
               {description && <CardDescription>{description}</CardDescription>}
             </CardHeader>
-            {onGithub && (
-              <CardContent className="mt-auto">
-                <div className="flex flex-wrap items-center gap-2">
-                  <GithubRepoBadges user={user} repo={repo} />
-                </div>
-              </CardContent>
-            )}
           </Card>
         ))}
       </section>
 
       <section aria-label="Skills">
-        <SkillGrid skills={author.skills} meta="topics" />
+        <CappedSkillGrid
+          skills={author.skills}
+          meta="topics"
+          show={show}
+          onShowMore={(next) =>
+            navigate({ search: { show: next }, replace: true, resetScroll: false })
+          }
+        />
       </section>
     </PageWithPicks>
   )

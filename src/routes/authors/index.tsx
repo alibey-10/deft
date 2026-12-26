@@ -25,7 +25,7 @@ function AuthorsPage() {
     <>
       <PageIntro
         title="Authors"
-        description={`${authors.length} people and teams publishing UI skills for coding agents.`}
+        description="The people and teams publishing design skills for coding agents."
       >
         <SkillSearch
           value={query}
@@ -37,7 +37,7 @@ function AuthorsPage() {
       {results.length === 0 ? (
         <p className="py-12 text-center text-muted-foreground">No authors match your search.</p>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((author) => (
             <li key={author.key}>
               <Link

@@ -31,7 +31,7 @@ export function getTopicDescription(topic: Pick<Topic, 'label' | 'description'>)
   }
 
   const name = PROPER_CASE_LABELS.has(topic.label) ? topic.label : topic.label.toLowerCase()
-  const candidates = desc.startsWith('Agent skills ')
+  const candidates = desc.startsWith('Design skills ')
     ? [
         `${desc} Browse SKILL.md guides for AI coding agents on Deft.`,
         `${desc} Browse SKILL.md guides on Deft.`,

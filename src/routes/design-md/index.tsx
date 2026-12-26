@@ -13,6 +13,7 @@ import {
   type BrandGuide,
   type BrandGuideGroup,
 } from '#/data/brand-guides.ts'
+import { linkClass } from '#/lib/link-class.ts'
 import { breadcrumbs, pageHead, SITE_URL } from '#/lib/page-head.ts'
 
 const TITLE = 'DESIGN.md design system examples from Resend and Nuxt'
@@ -139,8 +140,6 @@ function BrandGuideTable({ label, guides }: { label: string; guides: BrandGuideG
   )
 }
 
-const linkClass = 'underline decoration-redline/60 underline-offset-4 hover:decoration-redline'
-
 const OWN_PROMPT =
   'Look through my app and list the colors, fonts, spacing and corners it uses. Where they clash, ask me which to keep. Ask how the app should look and sound, then write a DESIGN.md that says what each choice is for and what to avoid.'
 
@@ -158,29 +157,14 @@ const parts = [
 
 const notes: { id?: string; title: string; body: React.ReactNode }[] = [
   {
-    title: 'What a DESIGN.md is',
-    body: (
-      <p>
-        A text file with your design rules, kept in your project where your agent can read it. It
-        says which colors, fonts, spacing and corners to use and when, so the agent picks the right
-        blue instead of guessing. Some start with a list of exact values, called design tokens. The
-        “.md” stands for Markdown, plain text with simple marks for headings and lists.
-      </p>
-    ),
-  },
-  {
     title: 'How to use a DESIGN.md',
     body: (
       <>
-        <p>
-          Open one, then download it into your project folder or copy its text into your agent’s
-          chat. Then ask your agent to learn from it:
-        </p>
+        <p>Download one into your project folder, then ask your agent to learn from it:</p>
         <CopyPrompt>{referencePrompt({ slug: 'vercel' })}</CopyPrompt>
         <p>
-          Once you have your own, save it as DESIGN.md in your project. To have your agent look at
-          it in every chat, add “Read DESIGN.md before any design work” to your AGENTS.md, or to
-          your CLAUDE.md if you use Claude Code.
+          Save your own as DESIGN.md, and add “Read DESIGN.md before any design work” to your
+          AGENTS.md or CLAUDE.md.
         </p>
       </>
     ),
@@ -190,29 +174,28 @@ const notes: { id?: string; title: string; body: React.ReactNode }[] = [
     title: 'How to write your own',
     body: (
       <>
-        <p>You don’t have to start from a blank page. Paste this into your agent:</p>
+        <p>Paste this into your agent:</p>
         <CopyPrompt>{OWN_PROMPT}</CopyPrompt>
-        <p>These are the parts worth covering. Skip any you don’t need.</p>
-        <dl className="grid gap-x-5 gap-y-1.5 sm:grid-cols-[9rem_1fr]">
-          {parts.map(({ name, text }) => (
-            <div key={name} className="contents">
-              <dt className="font-medium text-foreground max-sm:mt-1.5">{name}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
         <p>
-          The names and their order follow{' '}
+          Cover the parts you need from{' '}
           <a
             href="https://github.com/google-labs-code/design.md"
             target="_blank"
             rel="noreferrer"
             className={linkClass}
           >
-            the open format from Google
+            Google’s open format
           </a>
-          .
+          :
         </p>
+        <dl className="grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+          {parts.map(({ name, text }) => (
+            <div key={name}>
+              <dt className="font-medium text-foreground">{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
       </>
     ),
   },
@@ -220,12 +203,10 @@ const notes: { id?: string; title: string; body: React.ReactNode }[] = [
     title: 'DESIGN.md or SKILL.md?',
     body: (
       <p>
-        A DESIGN.md describes one brand. A SKILL.md teaches a way of working, like motion or
-        accessibility, that fits any brand. They go well together:{' '}
+        A DESIGN.md describes one brand. A SKILL.md teaches a way of working that fits any brand.{' '}
         <Link to="/skills" className={linkClass}>
-          browse design skills
+          Browse design skills
         </Link>
-        .
       </p>
     ),
   },
@@ -233,9 +214,9 @@ const notes: { id?: string; title: string; body: React.ReactNode }[] = [
     title: 'Who writes these',
     body: (
       <p>
-        The brands do. Deft copies each one from the brand’s own site or GitHub, checks for changes
-        every 5 days and leaves the wording alone. Names and logos still belong to their owners, so
-        read a brand’s terms before you publish anything that uses them.
+        The brands do. Deft copies each file unchanged and checks for updates every 5 days. Names
+        and logos belong to their owners, so read a brand’s terms before you publish anything that
+        uses them.
       </p>
     ),
   },
@@ -248,10 +229,10 @@ function Notes() {
         <section
           key={title}
           id={id}
-          className="grid scroll-mt-14 gap-x-5 gap-y-1.5 py-6 md:grid-cols-[14rem_1fr]"
+          className="grid scroll-mt-14 gap-x-5 gap-y-1.5 py-6 md:grid-cols-[14rem_minmax(0,1fr)]"
         >
           <h2 className="font-medium tracking-[-0.011em]">{title}</h2>
-          <div className="flex max-w-[62ch] flex-col gap-3 text-[0.9375rem] leading-relaxed text-pretty text-reading">
+          <div className="flex min-w-0 flex-col gap-3 text-[0.9375rem] leading-relaxed text-pretty text-reading">
             {body}
           </div>
         </section>

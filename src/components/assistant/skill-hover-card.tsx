@@ -3,15 +3,16 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { BookOpen01Icon, Location01Icon, UserGroupIcon } from '@hugeicons/core-free-icons'
 
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
-import { GithubRepoBadges } from '#/components/github-repo-badges.tsx'
+import { InlineCode } from '#/components/inline-code.tsx'
+import { RepoStars } from '#/components/repo-stars.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '#/components/ui/hover-card.tsx'
 import { useDirectory } from '#/lib/directory.ts'
 
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 
 /**
- * A link to a skill that previews it on hover or focus: what it does, who wrote it, and how the
- * repo is doing (stars, last commit). Falls back to a plain link for skills not in the directory.
+ * A link to a skill that previews it on hover or focus: what it does, who wrote it, and how
+ * many stars the repo has. Falls back to a plain link for skills not in the directory.
  */
 export function SkillLink({
   pathSlug,
@@ -35,7 +36,6 @@ export function SkillLink({
 
   const profile = author.profile
   const displayName = profile?.name || author.name
-  const isGithub = author.profileUrl.startsWith('https://github.com/')
 
   return (
     <HoverCard>
@@ -45,15 +45,16 @@ export function SkillLink({
       <HoverCardContent side="top" align="start" className="w-80">
         <div className="flex flex-col gap-3 p-1.5">
           <div className="flex flex-col gap-1">
-            <p className="font-medium">{skill.name}</p>
-            <p className="line-clamp-3 text-muted-foreground">{skill.description}</p>
-          </div>
-
-          {isGithub && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <GithubRepoBadges user={skill.user} repo={skill.repo} />
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="min-w-0 truncate font-medium">{skill.name}</p>
+              {skill.stars !== undefined && (
+                <RepoStars user={skill.user} repo={skill.repo} stars={skill.stars} />
+              )}
             </div>
-          )}
+            <p className="line-clamp-3 text-muted-foreground">
+              <InlineCode text={skill.description} />
+            </p>
+          </div>
 
           <div className="flex flex-col gap-2 border-t pt-3">
             <Link
