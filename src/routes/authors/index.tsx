@@ -1,13 +1,23 @@
+import { cn } from 'cn'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
 import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { useDirectory } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
+import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 export const Route = createFileRoute('/authors/')({
   validateSearch: validateSkillSearch,
-  head: () => ({ meta: [{ title: 'Authors - Deft' }] }),
+  head: () =>
+    pageHead({
+      title: 'Design skills by author - Deft',
+      description:
+        'Find design skills for coding agents by who wrote them, from Anthropic and Figma to Emil Kowalski. Read every skill in full before you install it.',
+      path: '/authors',
+      structuredData: [breadcrumbs([{ name: 'Authors', path: '/authors' }])],
+    }),
   component: AuthorsPage,
 })
 
@@ -18,26 +28,42 @@ function AuthorsPage() {
   const needle = query.trim().toLowerCase()
   const results = needle
     ? authors.filter(
-        (a) => a.key.includes(needle) || a.repos.some((r) => r.toLowerCase().includes(needle)),
+        (a) =>
+          a.key.includes(needle) ||
+          a.profile?.name?.toLowerCase().includes(needle) ||
+          a.repos.some((r) => r.toLowerCase().includes(needle)),
       )
     : authors
 
   return (
-    <>
-      <PageIntro title="Authors">
-        <SkillSearch
-          value={query}
-          onChange={(value) =>
-            navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
-          }
-          placeholder="Search authors or repos…"
-          className="max-w-md"
-        />
-      </PageIntro>
+    <div className="mx-auto max-w-5xl">
+      <PageIntro
+        hero
+        title="Design skills by author"
+        description={
+          <>
+            The people and teams who write design skills for coding agents, from{' '}
+            <AuthorLink author="anthropics">Anthropic</AuthorLink> and{' '}
+            <AuthorLink author="figma">Figma</AuthorLink> to{' '}
+            <AuthorLink author="emilkowalski">Emil Kowalski</AuthorLink>. Read any skill before
+            installing.
+          </>
+        }
+        className="pb-10"
+      />
+      <SkillSearch
+        value={query}
+        onChange={(value) =>
+          navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
+        }
+        placeholder="Search authors or repos…"
+        className="mb-6"
+      />
       {results.length === 0 ? (
         <p className="py-12 text-center text-muted-foreground">No authors match your search.</p>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        // Rows are inset by their hover fill, so the list hangs out to line avatars up with the title.
+        <ul className="-mx-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((author) => (
             <li key={author.key}>
               <Link
@@ -63,6 +89,14 @@ function AuthorsPage() {
           ))}
         </ul>
       )}
-    </>
+    </div>
+  )
+}
+
+function AuthorLink({ author, children }: { author: string; children: string }) {
+  return (
+    <Link to="/authors/$author" params={{ author }} className={cn(linkClass, 'text-foreground')}>
+      {children}
+    </Link>
   )
 }

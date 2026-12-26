@@ -1,10 +1,20 @@
+import { cn } from 'cn'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { PageIntro } from '#/components/site-header.tsx'
-import { useDirectory } from '#/lib/directory.ts'
+import { useDirectory, type TopicSlug } from '#/lib/directory.ts'
+import { linkClass } from '#/lib/link-class.ts'
+import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 export const Route = createFileRoute('/topics/')({
-  head: () => ({ meta: [{ title: 'Topics - Deft' }] }),
+  head: () =>
+    pageHead({
+      title: 'Design skills by topic - Deft',
+      description:
+        'Browse design skills for coding agents by topic: motion, typography, color, accessibility and more, plus React, Next.js and SwiftUI.',
+      path: '/topics',
+      structuredData: [breadcrumbs([{ name: 'Topics', path: '/topics' }])],
+    }),
   component: TopicsPage,
 })
 
@@ -16,13 +26,25 @@ function TopicsPage() {
   ]
 
   return (
-    <>
-      <PageIntro title="Topics" />
+    <div className="mx-auto max-w-5xl">
+      <PageIntro
+        hero
+        title="Design skills by topic"
+        description={
+          <>
+            Find design skills for the part of the interface you’re working on, from{' '}
+            <TopicLink topic="motion">motion</TopicLink> and{' '}
+            <TopicLink topic="typography">typography</TopicLink> to{' '}
+            <TopicLink topic="accessibility">accessibility</TopicLink>, or for your framework.
+          </>
+        }
+        className="pb-14"
+      />
       <div className="flex flex-col gap-14">
         {groups.map((group) => (
           <section key={group.title} className="flex flex-col gap-4">
             <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{group.title}</h2>
-            <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((topic) => (
                 <li key={topic.slug}>
                   <Link
@@ -49,6 +71,14 @@ function TopicsPage() {
           </section>
         ))}
       </div>
-    </>
+    </div>
+  )
+}
+
+function TopicLink({ topic, children }: { topic: TopicSlug; children: string }) {
+  return (
+    <Link to="/topics/$topic" params={{ topic }} className={cn(linkClass, 'text-foreground')}>
+      {children}
+    </Link>
   )
 }
