@@ -37,4 +37,21 @@ describe('table of contents', () => {
     expect(texts('```md\n## Inside\n```js\n## Still inside\n```\n## Outside')).toEqual(['Outside'])
     expect(texts('<!--\n## Hidden\n-->\n## Shown')).toEqual(['Shown'])
   })
+
+  it('strips leading YAML frontmatter from body while keeping headings', () => {
+    const source = [
+      '---',
+      'name: example-skill',
+      'license: MIT',
+      'compatibility: Requires Expo SDK 54-58.',
+      '---',
+      '## Usage',
+      '',
+      'Run the skill.',
+    ].join('\n')
+    expect(parseSkill(source)).toEqual({
+      body: '## Usage\n\nRun the skill.',
+      toc: [{ id: 'usage', text: 'Usage', depth: 2 }],
+    })
+  })
 })
