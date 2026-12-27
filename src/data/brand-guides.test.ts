@@ -39,10 +39,10 @@ describe('brand guides', () => {
     const linked = new Set(guides.flatMap((f) => relatedBrandGuides(f).map((r) => r.slug)))
     expect(guides.filter((f) => !linked.has(f.slug))).toEqual([])
     expect(relatedBrandGuides(guide('voltagent')).map((f) => f.slug)).toEqual([
+      'ant-design',
+      'assistant-ui',
       'atlassian',
-      'composio',
-      'langchain-macaw',
-      'mintlify',
+      'clerk',
     ])
     for (const f of guides) expect(relatedBrandGuides(f)).not.toContain(f)
   })

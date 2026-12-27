@@ -58,6 +58,26 @@ export const brandGuideGroups: BrandGuideGroup[] = [
       `Use it as a model for your own. If your agent follows it to the letter, your app will look like ${brand}.`,
     guides: [
       {
+        slug: 'ant-design',
+        brand: 'Ant Design',
+        github: 'ant-design',
+        description: 'Enterprise console tokens, density, and one primary action per screen.',
+        covers: 'tokens and components',
+        summary:
+          'Ant Design’s official design.md for enterprise consoles. Seed tokens, 14px type, a 4px grid, components, and one primary action per screen.',
+        href: 'https://ant.design/design.md',
+      },
+      {
+        slug: 'assistant-ui',
+        brand: 'assistant-ui',
+        github: 'assistant-ui',
+        description: 'Every surface is a printed page: shape, ink, voice, line and motion.',
+        covers: 'shape, ink and type',
+        summary:
+          'assistant-ui’s official design.md. Pages stay square, rounding follows what you press, and a live accent appears only when something is live.',
+        href: 'https://www.assistant-ui.com/design.md',
+      },
+      {
         slug: 'atlassian',
         brand: 'Atlassian',
         github: 'atlassian',
@@ -66,6 +86,16 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         summary:
           'Atlassian’s official DESIGN.md, the system behind Jira and Bitbucket. It covers color roles, type scales, elevation, components, motion and voice.',
         href: 'https://atlassian.design/DESIGN.md',
+      },
+      {
+        slug: 'clerk',
+        brand: 'Clerk',
+        github: 'clerk',
+        description: 'Marketing tokens, type, motion, components and specific voice rules.',
+        covers: 'color, type and motion',
+        summary:
+          'Clerk’s official design.md for its marketing site. Color, type, spacing, layered shadows, motion, components, auth appearance and voice rules.',
+        href: 'https://clerk.com/design.md',
       },
       {
         slug: 'composio',
@@ -78,6 +108,26 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         href: 'https://brand.composio.dev/guidelines.md',
       },
       {
+        slug: 'firecrawl',
+        brand: 'Firecrawl',
+        github: 'firecrawl',
+        description: 'Light and dark tokens, one accent, type, motion and voice.',
+        covers: 'tokens, type and voice',
+        summary:
+          'Firecrawl’s official design.md. Semantic light and dark tokens, one brand accent, type roles, spacing, components, motion and copy rules.',
+        href: 'https://www.firecrawl.dev/design.md',
+      },
+      {
+        slug: 'infisical',
+        brand: 'Infisical',
+        github: 'Infisical',
+        description: 'Sharp corners, hairlines, one accent, and habits to reject.',
+        covers: 'tokens, type and voice',
+        summary:
+          'Infisical’s official design.md. Binary surfaces, hairlines, sharp corners, two type families, one accent, and habits that look generated to reject.',
+        href: 'https://infisical.com/design.md',
+      },
+      {
         slug: 'langchain-macaw',
         brand: 'LangChain Macaw',
         github: 'langchain-ai',
@@ -88,6 +138,26 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         href: 'https://github.com/langchain-ai/macaw-design-system/blob/main/packages/components/docs/DESIGN.md',
         rawUrl:
           'https://raw.githubusercontent.com/langchain-ai/macaw-design-system/main/packages/components/docs/DESIGN.md',
+      },
+      {
+        slug: 'liveblocks',
+        brand: 'Liveblocks',
+        github: 'liveblocks',
+        description: 'Agent rules: priority order, four passes, hard rejects and a ship check.',
+        covers: 'tokens, copy and checks',
+        summary:
+          'Liveblocks’ official design.md for product UI. Priority order, four work passes, semantic tokens, hard rejects, copy rules and a checklist before you ship.',
+        href: 'https://liveblocks.io/design.md',
+      },
+      {
+        slug: 'mastra',
+        brand: 'Mastra',
+        github: 'mastra-ai',
+        description: 'Near-black product UI where the accent shows state, not chrome.',
+        covers: 'tokens, type and layout',
+        summary:
+          'Mastra’s official DESIGN.md. Dark product surfaces, type roles, components, layout rules, and an accent reserved for state, focus and positive feedback.',
+        href: 'https://mastra.ai/design.md',
       },
       {
         slug: 'mintlify',
@@ -132,6 +202,28 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         rawUrl: 'https://raw.githubusercontent.com/NVIDIA/elements/main/DESIGN.md',
       },
       {
+        slug: 'openstatus',
+        brand: 'openstatus',
+        github: 'openstatusHQ',
+        description: 'Quiet hierarchy, hairlines, worst cases and checking by eye.',
+        covers: 'hierarchy, type and checks',
+        summary:
+          'openstatus’s official DESIGN.md. One loud level per page, hairline chrome, type, color, worst-case content, and a check that someone looks at the screen.',
+        href: 'https://github.com/openstatusHQ/openstatus/blob/main/docs/DESIGN.md',
+        rawUrl: 'https://raw.githubusercontent.com/openstatusHQ/openstatus/main/docs/DESIGN.md',
+      },
+      {
+        slug: 'oxide',
+        brand: 'Oxide',
+        github: 'oxidecomputer',
+        description: 'Dark-first tokens, visible grids, ASCII art and tight geometry.',
+        covers: 'tokens, type and ASCII',
+        summary:
+          'Oxide’s official design.md. Dark-first OKLCH tokens, semantic color roles, type, ASCII texture, layout, motion and rules for rationing the accent.',
+        href: 'https://github.com/oxidecomputer/design-system/blob/master/design.md',
+        rawUrl: 'https://raw.githubusercontent.com/oxidecomputer/design-system/master/design.md',
+      },
+      {
         slug: 'prisma',
         brand: 'Prisma',
         github: 'prisma',
@@ -151,6 +243,17 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         summary:
           'Resend’s official design.md. Core and semantic colors, type rules, logo spacing and minimum size, the cube element, gradients and background textures.',
         href: 'https://resend.com/design.md',
+      },
+      {
+        slug: 'twenty',
+        brand: 'Twenty',
+        github: 'twentyhq',
+        description: 'Dense, keyboard-first CRM rules, with reasons behind each one.',
+        covers: 'dense CRM UI rules',
+        summary:
+          'Twenty’s official DESIGN.md for its CRM. Dense 13px UI, a 4px grid, keyboard commands, reuse of sibling screens, copy rules and what not to invent.',
+        href: 'https://github.com/twentyhq/twenty/blob/main/DESIGN.md',
+        rawUrl: 'https://raw.githubusercontent.com/twentyhq/twenty/main/DESIGN.md',
       },
       {
         slug: 'vercel',

@@ -13,6 +13,36 @@
 export type Takeaways = { points: string[]; contentHash: string }
 
 export const designMdTakeaways: Record<string, Takeaways | undefined> = {
+  'ant-design': {
+    contentHash: 'ed8ca7e3692a1a05980b09af24669c9a97a23d7c4f3421cf33e3eaeed989f5a9',
+    points: [
+      'Follow conventions people already know.',
+      'Users should always know the current state.',
+      'Reserve visual emphasis for action.',
+      'Allow one primary button on each screen.',
+      'Use two font weights in product UI.',
+      'Snap spacing to the four-pixel grid.',
+      'Shadows belong only on surfaces that float.',
+      'Preset hues are for tags and charts.',
+      'Read surface roles from tokens, never hard-code fills.',
+      'When two options conflict, pick the clearer state.',
+    ],
+  },
+  'assistant-ui': {
+    contentHash: 'ae73fd9be3385b2e0377f77f7ce3a0e618f9963058b0d0d2b7e9bb7f994a3f70',
+    points: [
+      'Treat every surface as a printed page.',
+      'The page itself stays square.',
+      'Round only what you press or lift.',
+      'One knob sets the whole neutral palette.',
+      'The live accent appears only when something is live.',
+      'A hairline has to earn its place.',
+      'Rows breathe on rhythm, not on dividers.',
+      'Only a floating surface may cast a shadow.',
+      'Motion never gates reading.',
+      'Charts may keep their own palette as content.',
+    ],
+  },
   atlassian: {
     contentHash: '901814e438b40ba6ad94f41e7b478d6fb00b6db098bd01dd3763db2974f33712',
     points: [
@@ -65,6 +95,21 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Texture can make digital products feel more human.',
     ],
   },
+  clerk: {
+    contentHash: 'd3e48fe72c0f6755b88641421b25472c28dc2c5b1971ace6af4cf520b6b395e0',
+    points: [
+      'Use numbers instead of superlatives.',
+      'Lead with the problem, then the benefit.',
+      'Skip words like powerful, robust and seamless.',
+      'Keep headings in sentence case.',
+      'Stack shadows in layers, never a single drop.',
+      'Save the accent for calls to action.',
+      'Never suppress the focus outline.',
+      'Gate motion behind reduced-motion checks.',
+      'Keep tap targets at least 44 pixels.',
+      'Style embedded auth through its appearance API.',
+    ],
+  },
   framer: {
     contentHash: 'c0b62c3d3e707552df753de092b7fdfde69ab299d0233e1765d14990f8ff6d8d',
     points: [
@@ -78,6 +123,36 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Keep paired logos evenly sized.',
       'Don’t invent your own logo combinations.',
       'Offer real product shots for articles and press.',
+    ],
+  },
+  firecrawl: {
+    contentHash: '3a22293f56ee294aac61041702973062782a8d0ca1e526b69c92b2093c73ad06',
+    points: [
+      'Let one accent mark the most important action.',
+      'Rank information with gray and alpha scales.',
+      'Pick a surface by what the element is.',
+      'Keep to two font weights in one view.',
+      'Use type tokens instead of setting size by hand.',
+      'Pause looping animation when it is off screen.',
+      'Name actions with a verb and a noun.',
+      'Toasts name what changed and skip successfully.',
+      'Pair status color with an icon or label.',
+      'Keep one radius family in a single view.',
+    ],
+  },
+  infisical: {
+    contentHash: 'c43eb7c3fd102b2454ed0bde73e93717c63cdc0d0385b7783bfeb818002dc385',
+    points: [
+      'Keep facts, numbers and caveats exact.',
+      'Use only values that already have a token.',
+      'Hold two surfaces and one charged accent.',
+      'Keep interface corners sharp.',
+      'Draw structure with hairlines, not shadows.',
+      'Reject gradient text and glass chrome.',
+      'Skip fear-based copy and stock lock icons.',
+      'Never set type size by hand.',
+      'Add a missing token before using a one-off.',
+      'Check contrast, focus and reduced motion last.',
     ],
   },
   'langchain-macaw': {
@@ -108,6 +183,36 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Never suggest an endorsement you don’t have.',
       'Keep other brands’ logos out of your product’s name.',
       'Get written consent before combining logos.',
+    ],
+  },
+  liveblocks: {
+    contentHash: 'c1df2897b82998bb67a49ccf0a664263fd87351786fc2abacd4819b0262787eb',
+    points: [
+      'Protect product facts before visual polish.',
+      'Reuse a component before inventing a control.',
+      'Prefer semantic tokens over palette colors.',
+      'Earn every border, card and extra color.',
+      'Name actions with a verb and a noun.',
+      'Errors say what happened and what to do.',
+      'Default to stillness in product UI.',
+      'Skeletons match the layout they replace.',
+      'Ask only when billing or security is at stake.',
+      'Run the ship checklist before calling it done.',
+    ],
+  },
+  mastra: {
+    contentHash: '6ebc7c3c7e07baf8e46383f4b49f1d47847fe60955471a4e41a8983372daec46',
+    points: [
+      'Search existing exports before writing new UI.',
+      'Reach for a component before raw markup.',
+      'The accent is for state, not for chrome.',
+      'Hierarchy comes from type and space, not boxes.',
+      'Hide unusable buttons instead of disabling them.',
+      'Keep one primary action and few secondary ones.',
+      'Depth comes from surfaces, not drop shadows.',
+      'Put actions next to the thing they change.',
+      'Mark a missing system piece in a comment.',
+      'Never mix product and marketing accents on one surface.',
     ],
   },
   mintlify: {
@@ -170,6 +275,36 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Use a code font where every character counts.',
     ],
   },
+  openstatus: {
+    contentHash: 'ece8cae9efc94e3bfa7a65bc63b0440881de44f15de35d1b39a900cbc5047682',
+    points: [
+      'Give a page one loud level and one quiet.',
+      'Start from muted text and lift only what matters.',
+      'Compose a screen from existing primitives.',
+      'Authored messages are cards, events are rows.',
+      'Close a control from the same place you opened it.',
+      'Put status color on the smallest element that can carry it.',
+      'Same shape on every similar page beats a one-off.',
+      'Check muted text on muted fills in both themes.',
+      'Look at the screen, not only the tokens.',
+      'Empty states say what belongs here and why it is empty.',
+    ],
+  },
+  oxide: {
+    contentHash: 'b000e440e693bf181fb98cd15e886fa95ff2fda73aa7da9d5b919ce05ea71125',
+    points: [
+      'Start from the dark theme first.',
+      'Name a role, never a raw color step.',
+      'Let the underlying grid stay visible.',
+      'Keep ASCII on a one-character grid.',
+      'Hierarchy comes from tone, not heavier type.',
+      'Ration the accent to one or two objects.',
+      'Pair every status hue with a second cue.',
+      'Tighten related items and open space between groups.',
+      'Never swap font weight on hover or select.',
+      'Flat fills only, with no decorative gradients.',
+    ],
+  },
   opencode: {
     contentHash: 'cb2092b524abe3e3343238875303fce2c9a8b2ba602a9c029c09916e21b3b0fe',
     points: [
@@ -223,6 +358,21 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Save the code font for code.',
       'Never rotate, stretch or outline the logo.',
       'Never use a secondary symbol as the main logo.',
+    ],
+  },
+  twenty: {
+    contentHash: 'b2330d522e4af6566c038375a2816a8cfcb6cd631011df4502a30dd46766e33a',
+    points: [
+      'Copy the nearest screen that already does the job.',
+      'Hierarchy comes from weight and gray steps first.',
+      'Every action is reachable from the command menu.',
+      'The accent means action, focus, selection or a change.',
+      'Hide an action that cannot run.',
+      'A modal is only for a short yes or no.',
+      'Put secondary work in the side panel.',
+      'Truncate long text and offer the full value.',
+      'Keep one name for each concept everywhere.',
+      'Check the change in its real parent screen.',
     ],
   },
   supabase: {
