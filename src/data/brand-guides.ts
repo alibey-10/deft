@@ -33,8 +33,6 @@ export const savedAs = (guide: Pick<BrandGuide, 'slug'>) =>
 export type BrandGuideGroup = {
   /** A whole design system to learn from, or rules for using a brand's name and logo. */
   kind: 'design-md' | 'guidelines'
-  /** Introduces the group's table. The first group follows the page's own intro and needs none. */
-  heading?: { title: string; description: string }
   /** What to tell an agent once the guide is saved. */
   prompt: (guide: BrandGuide) => string
   /** Said under the ways to use it, when there's something to watch out for. */
@@ -280,11 +278,6 @@ export const brandGuideGroups: BrandGuideGroup[] = [
   },
   {
     kind: 'guidelines',
-    heading: {
-      title: 'Brand guidelines',
-      description:
-        'Rules for using a brand’s name, logo and colors. Good to have when your app shows or mentions one, but not a design system to learn from.',
-    },
     prompt: (guide) => `Follow ${savedAs(guide)} wherever the ${guide.brand} name or logo appears.`,
     guides: [
       {

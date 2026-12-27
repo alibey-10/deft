@@ -5,13 +5,11 @@ import { CopyPrompt } from '#/components/copy-prompt.tsx'
 import { DesignMdComparison } from '#/components/design-md-comparison.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import {
-  brandGuideGroups,
   brandGuides,
   brandGuideTitle,
   referencePrompt,
   sourceLabel,
   type BrandGuide,
-  type BrandGuideGroup,
 } from '#/data/brand-guides.ts'
 import { linkClass } from '#/lib/link-class.ts'
 import { breadcrumbs, pageHead, SITE_URL } from '#/lib/page-head.ts'
@@ -19,6 +17,9 @@ import { breadcrumbs, pageHead, SITE_URL } from '#/lib/page-head.ts'
 const TITLE = 'DESIGN.md design system examples from Resend and Nuxt'
 const DESCRIPTION =
   'Browse DESIGN.md examples from Resend, NVIDIA, Mintlify and Nuxt. See how each design system handles color and type, then save one to your project.'
+
+/** DESIGN.md files and brand guidelines in one list, by brand. */
+const listed = [...brandGuides].sort((a, b) => a.brand.localeCompare(b.brand, 'en'))
 
 export const Route = createFileRoute('/design-md/')({
   head: () =>
@@ -35,7 +36,7 @@ export const Route = createFileRoute('/design-md/')({
           url: `${SITE_URL}/design-md`,
           mainEntity: {
             '@type': 'ItemList',
-            itemListElement: brandGuides.map((guide, i) => ({
+            itemListElement: listed.map((guide, i) => ({
               '@type': 'ListItem',
               position: i + 1,
               name: brandGuideTitle(guide),
@@ -72,36 +73,11 @@ function BrandGuidesPage() {
             }
             className="-mb-4 pb-0"
           />
-          {brandGuideGroups
-            .filter((group) => group.kind === 'design-md')
-            .map((group) => (
-              <BrandGuideSection key={group.kind} group={group} />
-            ))}
+          <BrandGuideTable />
           <Notes />
-          {brandGuideGroups
-            .filter((group) => group.kind === 'guidelines')
-            .map((group) => (
-              <BrandGuideSection key={group.kind} group={group} />
-            ))}
         </div>
       </div>
     </>
-  )
-}
-
-function BrandGuideSection({ group: { heading, guides } }: { group: BrandGuideGroup }) {
-  return (
-    <section className="flex flex-col gap-7">
-      {heading && (
-        <div className="flex flex-col gap-1.5">
-          <h2 className="text-[1.3125rem] font-semibold tracking-[-0.015em]">{heading.title}</h2>
-          <p className="max-w-[62ch] text-sm text-pretty text-muted-foreground">
-            {heading.description}
-          </p>
-        </div>
-      )}
-      <BrandGuideTable label={heading?.title ?? 'DESIGN.md examples'} guides={guides} />
-    </section>
   )
 }
 
@@ -113,9 +89,9 @@ const columns =
  * Guides as a table. It's built from roles because a row is one big link, and stacks on small
  * screens, where the header row is only read out.
  */
-function BrandGuideTable({ label, guides }: { label: string; guides: BrandGuideGroup['guides'] }) {
+function BrandGuideTable() {
   return (
-    <div role="table" aria-label={label}>
+    <div role="table" aria-label="DESIGN.md examples">
       <div role="rowgroup" className="max-md:sr-only">
         <div role="row" className={cn(columns, 'pb-2.5 text-[0.8125rem] text-muted-foreground')}>
           <span role="columnheader">Brand</span>
@@ -124,7 +100,7 @@ function BrandGuideTable({ label, guides }: { label: string; guides: BrandGuideG
         </div>
       </div>
       <div role="rowgroup" className="flex flex-col gap-1 border-t pt-2">
-        {guides.map((guide) => (
+        {listed.map((guide) => (
           <div
             key={guide.slug}
             role="none"
