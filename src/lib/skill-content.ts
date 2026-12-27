@@ -4,8 +4,6 @@ import { isValidElement } from 'react'
 export type TocEntry = { id: string; text: string; depth: number }
 
 export type ParsedSkill = {
-  /** Scalar frontmatter fields, e.g. name, description, license. */
-  frontmatter: Record<string, string>
   body: string
   toc: TocEntry[]
 }
@@ -63,27 +61,6 @@ function splitFrontmatter(source: string): { yaml: string; body: string } {
     : { yaml: '', body: source }
 }
 
-function parseFrontmatter(source: string) {
-  const { yaml, body } = splitFrontmatter(source)
-
-  const frontmatter: Record<string, string> = {}
-  let currentKey: string | null = null
-  for (const line of yaml.split(/\r?\n/)) {
-    const pair = /^([A-Za-z][\w-]*):\s*(.*)$/.exec(line)
-    if (pair) {
-      currentKey = pair[1]
-      const value = pair[2].replace(/^[>|][-+]?$/, '').replace(/^(['"])(.*)\1$/, '$2')
-      frontmatter[currentKey] = value
-    } else if (currentKey && /^\s+\S/.test(line)) {
-      // Folded/indented continuation of the previous value.
-      frontmatter[currentKey] = `${frontmatter[currentKey]} ${line.trim()}`.trim()
-    } else {
-      currentKey = null
-    }
-  }
-  return { frontmatter, body }
-}
-
 /** The headings of a Markdown file, each with the line it's on, counted from 1. */
 function scanHeadings(body: string): (TocEntry & { line: number })[] {
   const headings: (TocEntry & { line: number })[] = []
@@ -134,8 +111,8 @@ export const headingIds = (body: string) =>
   new Map(scanHeadings(body).map(({ line, id }) => [line, id]))
 
 export function parseSkill(source: string): ParsedSkill {
-  const { frontmatter, body } = parseFrontmatter(source)
-  return { frontmatter, body, toc: extractToc(body) }
+  const { body } = splitFrontmatter(source)
+  return { body, toc: extractToc(body) }
 }
 
 /**
