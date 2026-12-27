@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { cn } from 'cn'
 import { Link } from '@tanstack/react-router'
 
-import { DeftLogo } from '#/components/site-header.tsx'
+import { DeftConstruction } from '#/components/deft-construction.tsx'
 import { uiTools } from '#/data/ui-tools.ts'
 
 const groups = [
@@ -32,13 +32,13 @@ const groups = [
 const linkClass =
   'inline-block rounded-sm py-1 underline decoration-transparent underline-offset-[0.3em] outline-offset-3 transition-[text-decoration-color] duration-150 ease-out hover:decoration-current focus-visible:decoration-current focus-visible:outline-2 focus-visible:outline-ring'
 
-/** The wordmark and the site's links in three groups, in the color of the text around it. */
+/** The wordmark, drawn as a construction, and the site's links in three groups, in the color of the text around it. */
 export function SiteFooter({ className }: { className?: string }) {
   const id = useId()
 
   return (
     <footer className={cn('flex flex-col gap-8 md:flex-row md:justify-between', className)}>
-      <DeftLogo className="h-[clamp(3.5rem,9vw,8rem)] w-auto shrink-0 self-start" />
+      <DeftConstruction className="shrink-0 self-start" />
       <nav
         aria-label="Footer"
         className="flex justify-between gap-x-4 text-sm leading-5 sm:justify-start sm:gap-x-16 sm:text-[0.9375rem] md:gap-x-12 lg:gap-x-20"

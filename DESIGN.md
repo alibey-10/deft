@@ -349,7 +349,9 @@ The main unit of the directory. One 64px row from 48rem up: avatar, name, a desc
 
 ### Footer
 
-The wordmark at up to 8rem, with three short columns of links at the right, or under it on phones: _Browse_ (the directory), _Deft_ (Ask Deft, MCP, GitHub) and _UI Tools_. Headings are weight 600 and links 400, at Row size, or 0.875rem on phones, 28px apart. It takes the color of the text around it: white on the homepage's red closing section, ink under a hairline on every other page that has it. Links are underlined only on hover and focus.
+The wordmark as a construction drawing, with three short columns of links at the right, or under it on phones: _Browse_ (the directory), _Deft_ (Ask Deft, MCP, GitHub) and _UI Tools_. Headings are weight 600 and links 400, at Row size, or 0.875rem on phones, 28px apart. It takes the color of the text around it: white on the homepage's red closing section, ink under a hairline on every other page that has it. Links are underlined only on hover and focus.
+
+The drawing (`components/deft-construction.tsx`) is the logo's outline in 1px lines at every size, in one color. The crossbar shared by the f and the t is hatched, and dashed circles finish the curves of both letters. Opacity sets the order: the outline in full, circles at 32%, hatching at 18%, guides at 14%. It is 74px tall on phones, 92px from 48rem and 138px from 64rem. On screens at least 80rem wide and 49rem tall it is 184px, and adds the axes, two radii, the stem width and one label at 11px. The header keeps the solid wordmark.
 
 ### Selection frame
 
