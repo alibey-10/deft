@@ -9,7 +9,7 @@ import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 export const Route = createFileRoute('/topics/')({
   head: () =>
     pageHead({
-      title: 'Design skills by topic - Deft',
+      title: 'Design Skills by Topic: Motion, UI, Accessibility | Deft',
       description:
         'Browse design skills for coding agents by topic: motion, typography, color, accessibility and more, plus React, Next.js and SwiftUI.',
       path: '/topics',

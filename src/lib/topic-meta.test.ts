@@ -4,10 +4,10 @@ import { topicBySlug, topics } from '#/data/topics.ts'
 import { getTopicDescription, getTopicMeta } from './topic-meta.ts'
 
 describe('getTopicMeta', () => {
-  it('formats every topic title as "[topic] skills - design skills - Deft" within 60 characters', () => {
+  it('formats every topic title as "[topic] Skills for Coding Agents | Deft" within 60 characters', () => {
     for (const topic of topics) {
       const { title } = getTopicMeta(topic)
-      expect(title).toBe(`${topic.label} skills - design skills - Deft`)
+      expect(title).toBe(`${topic.label} Skills for Coding Agents | Deft`)
       expect(title.length, `${topic.slug}: "${title}"`).toBeLessThanOrEqual(60)
       expect(title).not.toContain(' UI skills')
     }

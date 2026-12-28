@@ -121,7 +121,10 @@ export function FiveRules() {
   })
 
   return (
-    <section data-slot="home-rules" aria-label="Five skills applied to one booking form">
+    <section data-slot="home-rules" aria-labelledby="rules-title">
+      <h2 id="rules-title" className="sr-only">
+        Five skills applied to one booking form
+      </h2>
       <div ref={track} data-slot="rules-track">
         <div data-slot="rules-stage">
           <div data-slot="rules-side">

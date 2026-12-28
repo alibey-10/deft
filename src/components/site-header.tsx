@@ -308,6 +308,7 @@ export function PageIntro({
   children,
   reading = false,
   hero = false,
+  headingAs = 'h1',
   className,
 }: {
   eyebrow?: React.ReactNode
@@ -318,8 +319,11 @@ export function PageIntro({
   reading?: boolean
   /** A page that opens on its title (`/skills`, `/topics`, `/authors`, `/ask`): display size at weight 500, with more air. */
   hero?: boolean
+  /** Use `p` when another element owns the page's single `h1` (e.g. active search heading). */
+  headingAs?: 'h1' | 'p'
   className?: string
 }) {
+  const Heading = headingAs
   return (
     <div
       className={cn(
@@ -338,7 +342,7 @@ export function PageIntro({
           {eyebrow}
         </div>
       )}
-      <h1
+      <Heading
         className={cn(
           'text-balance',
           hero
@@ -350,7 +354,7 @@ export function PageIntro({
         )}
       >
         {title}
-      </h1>
+      </Heading>
       {description && (
         <p
           className={cn(

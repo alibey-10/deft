@@ -49,6 +49,7 @@ import { useCopyToClipboard } from '#/hooks/use-copy-to-clipboard.ts'
 import { getIsAdminServerFn } from '#/lib/admin.ts'
 import { toBlocks, type MessageBlock } from '#/lib/assistant/blocks.ts'
 import { linkClass } from '#/lib/link-class.ts'
+import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 import { DEFAULT_MODEL, isPresetModel, MODEL_ID_PATTERN } from '#/lib/assistant/models.ts'
 
 export const Route = createFileRoute('/ask')({
@@ -57,12 +58,14 @@ export const Route = createFileRoute('/ask')({
     return q ? { q } : {}
   },
   loader: async () => ({ isAdmin: await getIsAdminServerFn() }),
-  head: () => ({
-    meta: [
-      { title: 'Ask Deft' },
-      { name: 'description', content: 'Ask Deft which design skills fit your task.' },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: 'Ask Deft: AI Assistant to Find UI & Design Skills',
+      description:
+        'Describe what you are building or what looks off in your UI. Ask Deft searches the directory and recommends the right SKILL.md guides for your agent.',
+      path: '/ask',
+      structuredData: [breadcrumbs([{ name: 'Ask Deft', path: '/ask' }])],
+    }),
   component: AskPage,
 })
 

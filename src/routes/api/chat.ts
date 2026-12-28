@@ -41,6 +41,11 @@ const json = (status: number, error: string) =>
 export const Route = createFileRoute('/api/chat')({
   server: {
     handlers: {
+      GET: () =>
+        new Response('Method Not Allowed', {
+          status: 405,
+          headers: { Allow: 'POST', 'Cache-Control': 'no-store' },
+        }),
       POST: async ({ request }) => {
         const apiKey = process.env.OPENROUTER_API_KEY
         if (!apiKey) return json(500, 'The assistant is not configured (OPENROUTER_API_KEY).')

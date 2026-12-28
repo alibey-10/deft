@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://usedeft.dev'
 
-const absolute = (path: string) => new URL(path, SITE_URL).toString()
+export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString()
 
 type Crumb = { name: string; path: string }
 
@@ -11,30 +11,33 @@ export const breadcrumbs = (crumbs: Crumb[]) => ({
     '@type': 'ListItem',
     position: i + 1,
     name,
-    item: absolute(path),
+    item: absoluteUrl(path),
   })),
 })
 
 /**
  * Head tags for a page with its own title: the title and description, repeated for link previews,
- * the page's canonical URL, and structured data (schema.org nodes) if it has any.
+ * the page's canonical URL, optional robots directive, and structured data (schema.org nodes).
  */
 export function pageHead({
   title,
   description,
   path,
+  robots,
   structuredData = [],
 }: {
   title: string
   description: string
   path: string
+  robots?: string
   structuredData?: object[]
 }) {
-  const url = absolute(path)
+  const url = absoluteUrl(path)
   return {
     meta: [
       { title },
       { name: 'description', content: description },
+      ...(robots ? [{ name: 'robots', content: robots }] : []),
       { property: 'og:url', content: url },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },

@@ -147,12 +147,13 @@ function Question({
   input?: RefObject<HTMLInputElement | null>
 }) {
   const id = onDraft ? 'close' : 'close-paper'
+  const Heading = onDraft ? 'h2' : 'p'
   return (
     <div className="mx-auto flex h-full w-full max-w-[100rem] flex-col justify-between gap-10 px-(--gutter) pt-[clamp(5rem,15svh,9rem)] pb-8">
       <form onSubmit={onSubmit} className="flex flex-col gap-[clamp(2rem,7svh,4.5rem)]">
-        <h2 id={`${id}-title`} data-slot="home-statement" data-size="line">
+        <Heading id={`${id}-title`} data-slot="home-statement" data-size="line">
           <label htmlFor={`${id}-ask`}>What are you building?</label>
-        </h2>
+        </Heading>
         <div className="flex flex-col gap-4">
           <div data-slot="close-ask">
             <input

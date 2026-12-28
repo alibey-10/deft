@@ -10,12 +10,13 @@ import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 export const Route = createFileRoute('/authors/')({
   validateSearch: validateSkillSearch,
-  head: () =>
+  head: ({ match }) =>
     pageHead({
-      title: 'Design skills by author - Deft',
+      title: 'Design Skill Authors: Anthropic, Figma & More | Deft',
       description:
         'Find design skills for coding agents by who wrote them, from Anthropic and Figma to Emil Kowalski. Read every skill in full before you install it.',
       path: '/authors',
+      robots: match.search.q ? 'noindex, follow' : undefined,
       structuredData: [breadcrumbs([{ name: 'Authors', path: '/authors' }])],
     }),
   component: AuthorsPage,

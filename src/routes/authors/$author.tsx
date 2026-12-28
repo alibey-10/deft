@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { GithubIcon } from '@hugeicons/core-free-icons'
 
@@ -9,20 +9,61 @@ import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { CappedSkillGrid, validateShowSearch } from '#/components/capped-skill-grid.tsx'
 import { RepoStars } from '#/components/repo-stars.tsx'
+import { buttonVariants } from '#/components/ui/button.tsx'
 import { Card, CardDescription, CardHeader, CardTitle } from '#/components/ui/card.tsx'
-import { loadDirectory, useDirectory } from '#/lib/directory.ts'
+import { getAuthorDescription, getAuthorTitle } from '#/lib/author-meta.ts'
+import { loadDirectory, topicLabel, useDirectory } from '#/lib/directory.ts'
 import { linkClass } from '#/lib/link-class.ts'
+import { absoluteUrl, breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 export const Route = createFileRoute('/authors/$author')({
   validateSearch: validateShowSearch,
   loader: async ({ params, context }) => {
     const author = (await loadDirectory(context.queryClient)).getAuthor(params.author)
     if (!author) throw notFound()
-    return { authorKey: author.key, authorName: author.name }
+    const displayName = author.profile?.name?.trim() || author.name
+    const topicCounts = new Map<string, number>()
+    for (const skill of author.skills) {
+      for (const slug of skill.topics) {
+        const label = topicLabel(slug)
+        topicCounts.set(label, (topicCounts.get(label) ?? 0) + 1)
+      }
+    }
+    const topTopics = [...topicCounts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 3)
+      .map(([label]) => label)
+    return {
+      authorKey: author.key,
+      displayName,
+      bio: author.profile?.bio ?? null,
+      skillCount: author.skills.length,
+      topTopics,
+    }
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData ? [{ title: `Design skills by ${loaderData.authorName} - Deft` }] : [],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [] }
+    const { authorKey, displayName, bio, skillCount, topTopics } = loaderData
+    const path = `/authors/${authorKey}`
+    const description = getAuthorDescription({ displayName, skillCount, topTopics, bio })
+    return pageHead({
+      title: getAuthorTitle(displayName),
+      description,
+      path,
+      structuredData: [
+        breadcrumbs([
+          { name: 'Authors', path: '/authors' },
+          { name: displayName, path },
+        ]),
+        {
+          '@type': 'CollectionPage',
+          name: `${displayName} design skills`,
+          description,
+          url: absoluteUrl(path),
+        },
+      ],
+    })
+  },
   component: AuthorPage,
 })
 
@@ -31,7 +72,6 @@ const formatCount = (n: number) =>
 
 function AuthorPage() {
   const { show } = Route.useSearch()
-  const navigate = Route.useNavigate()
   const { authorKey } = Route.useLoaderData()
   const author = useDirectory().getAuthor(authorKey)
   if (!author) throw notFound()
@@ -130,9 +170,18 @@ function AuthorPage() {
           skills={author.skills}
           meta="topics"
           show={show}
-          onShowMore={(next) =>
-            navigate({ search: { show: next }, replace: true, resetScroll: false })
-          }
+          renderShowMore={(next) => (
+            <Link
+              to="/authors/$author"
+              params={{ author: authorKey }}
+              search={{ show: next }}
+              replace
+              resetScroll={false}
+              className={cn(buttonVariants({ variant: 'outline' }), 'self-center')}
+            >
+              Show more
+            </Link>
+          )}
         />
       </section>
     </PageWithPicks>

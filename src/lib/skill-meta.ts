@@ -1,3 +1,10 @@
+import { formatSkillSummary } from '#/lib/skill-summary.ts'
+
+const TITLE_MAX = 60
+const DESCRIPTION_MAX = 158
+const DESCRIPTION_SHORT_MIN = 110
+const YAML_SCALAR_RE = /^[>|][-+]?$/
+
 const WORD_CASING: Record<string, string> = {
   '2d': '2D',
   '3d': '3D',
@@ -133,8 +140,48 @@ export function formatAuthorName(author: string): string {
   return trimmed[0].toUpperCase() + trimmed.slice(1)
 }
 
+function truncateAtWord(text: string, max: number): string {
+  if (text.length <= max) return text
+  const cut = text.lastIndexOf(' ', max - 1)
+  const head = text.slice(0, cut > 0 ? cut : max - 1)
+  return `${head.replace(/[\s,;:.—–-]+$/, '')}…`
+}
+
 export function getSkillTitle(name: string, author: string): string {
   const heading = getSkillHeading(name)
   const formattedAuthor = formatAuthorName(author)
-  return formattedAuthor ? `${heading} - ${formattedAuthor}` : heading
+  const withBrand = `${heading} | Deft`
+  if (formattedAuthor) {
+    const withAuthorAndBrand = `${heading} by ${formattedAuthor} | Deft`
+    if (withAuthorAndBrand.length <= TITLE_MAX) return withAuthorAndBrand
+  }
+  if (withBrand.length <= TITLE_MAX) return withBrand
+  return heading
+}
+
+export function getSkillMetaDescription(
+  description: string,
+  heading: string,
+  author: string,
+): string {
+  const summary = formatSkillSummary(description)
+  if (!summary || YAML_SCALAR_RE.test(summary)) {
+    const fallback = `Read ${heading}${author ? ` by ${author}` : ''} (SKILL.md) on Deft and install it in your coding agent with one command.`
+    return truncateAtWord(fallback, DESCRIPTION_MAX)
+  }
+
+  if (summary.length > DESCRIPTION_MAX) {
+    return truncateAtWord(summary, DESCRIPTION_MAX)
+  }
+
+  if (summary.length < DESCRIPTION_SHORT_MIN) {
+    const punctuated = /[.!?]$/.test(summary) ? summary : `${summary}.`
+    const fullCta = `${punctuated} Read SKILL.md and install on Deft.`
+    if (fullCta.length <= DESCRIPTION_MAX) return fullCta
+    const shortCta = `${punctuated} Read SKILL.md on Deft.`
+    if (shortCta.length <= DESCRIPTION_MAX) return shortCta
+    return punctuated
+  }
+
+  return summary
 }

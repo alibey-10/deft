@@ -40,7 +40,7 @@ describe('buildSitemapXml', () => {
   const xml = buildSitemapXml(directory, 'https://usedeft.dev')
   const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
 
-  it('lists static, brand guide, topic, author, skill and skill file pages with absolute URLs', () => {
+  it('lists canonical static, brand guide, topic, author, and skill pages with absolute URLs', () => {
     expect(locs).toEqual([
       'https://usedeft.dev/',
       'https://usedeft.dev/skills',
@@ -55,7 +55,6 @@ describe('buildSitemapXml', () => {
       'https://usedeft.dev/authors/acme',
       'https://usedeft.dev/skills/acme/a11y',
       'https://usedeft.dev/skills/acme/motion',
-      'https://usedeft.dev/skills/acme/motion?file=refs%2Fcurves%20%26%20timing.md',
     ])
   })
 

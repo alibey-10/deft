@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { api } from '../../convex/_generated/api'
 import { buildDirectory } from '#/lib/directory.ts'
+import { SITE_URL } from '#/lib/page-head.ts'
 import { buildSitemapXml } from '#/lib/sitemap.ts'
 import { getConvex } from '#/lib/skill-source.server.ts'
 
@@ -9,9 +10,9 @@ import { getConvex } from '#/lib/skill-source.server.ts'
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
-      GET: async ({ request }) => {
+      GET: async () => {
         const data = await getConvex().query(api.directory.get, {})
-        const xml = buildSitemapXml(buildDirectory(data), new URL(request.url).origin)
+        const xml = buildSitemapXml(buildDirectory(data), SITE_URL)
         return new Response(xml, {
           headers: {
             'Content-Type': 'application/xml; charset=utf-8',
