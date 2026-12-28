@@ -112,6 +112,25 @@ export const encodePath = (parts: RawUrlParts) => ({
 export const isSkillFile = (path: string) =>
   (path === 'SKILL.md' || path.endsWith('/SKILL.md')) && !path.includes('node_modules/')
 
+/** Longest description kept. */
+const MAX_DESCRIPTION = 500
+
+/**
+ * Cuts a long description to the cap, ending in an ellipsis after a whole word. Text without a
+ * space near the end, such as Chinese, is cut between characters instead.
+ */
+export function capDescription(description: string) {
+  if (description.length <= MAX_DESCRIPTION) return description
+  const head = description.slice(0, MAX_DESCRIPTION)
+  const wordEnd = head.search(/\s+\S*$/)
+  // The last replace drops half of a split emoji, which Convex can't store.
+  const cut =
+    wordEnd > MAX_DESCRIPTION - 100
+      ? head.slice(0, wordEnd)
+      : head.slice(0, -1).replace(/[\uD800-\uDBFF]$/, '')
+  return `${cut.replace(/[\s,;:—–-]+$/, '')}…`
+}
+
 /** `name` and `description` from SKILL.md frontmatter, including folded (`>`) values. */
 export function readFrontmatter(markdown: string) {
   const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1]
@@ -131,7 +150,7 @@ export function readFrontmatter(markdown: string) {
   }
   return {
     name: fields.name || undefined,
-    description: fields.description?.slice(0, 500) || undefined,
+    description: fields.description ? capDescription(fields.description) : undefined,
   }
 }
 

@@ -57,7 +57,7 @@ function ReportPage() {
     <>
       <PageIntro
         title="Skills update report"
-        description="Every 3 days, each known author's GitHub repos are checked for SKILL.md files that aren't in the directory yet, and every directory skill is checked for a source file that has gone missing."
+        description="Every 3 days, each known author's GitHub repos are checked for SKILL.md files that aren't in the directory yet, and every directory skill is checked for a source file that has gone missing. Descriptions that changed on GitHub are updated, except for skills in the static registry."
       />
       {!run ? (
         <p className="py-12 text-center text-muted-foreground">No scans have run yet.</p>
@@ -80,6 +80,7 @@ function RunSummary({ run, isLatest }: { run: Run; isLatest: boolean }) {
     { label: 'New skills', value: run.added },
     { label: 'Newly missing', value: run.newlyMissing },
     { label: 'Restored', value: run.restored },
+    { label: 'Descriptions updated', value: run.descriptionsUpdated ?? 0 },
     { label: 'Repos read', value: run.reposScanned },
     { label: 'Repos unchanged', value: run.reposUnchanged },
     { label: 'Baseline files', value: run.baselined },

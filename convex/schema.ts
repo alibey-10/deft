@@ -117,6 +117,8 @@ export default defineSchema({
     added: v.number(),
     newlyMissing: v.number(),
     restored: v.number(),
+    /** Skills whose description changed on GitHub; unset on runs from before the scan synced them. */
+    descriptionsUpdated: v.optional(v.number()),
     /** Capped; see `MAX_RUN_ERRORS`. */
     errors: v.array(v.object({ target: v.string(), message: v.string() })),
   }).index('by_startedAt', ['startedAt']),

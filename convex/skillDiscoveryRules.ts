@@ -202,12 +202,13 @@ export function parseVerdicts(content: string, ids: string[]): Map<string, Verdi
 
 /**
  * Identity of a skill's content for spotting copies published under other repos. Null without a
- * description, since a bare name like "setup" says nothing about sameness.
+ * description, since a bare name like "setup" says nothing about sameness. Only the start of the
+ * description counts, so two copies match however their stored text was shortened.
  */
 export function skillFingerprint(name: string | undefined, description: string | undefined) {
   if (!description?.trim()) return null
   const norm = (text: string) => text.toLowerCase().replace(/\s+/g, ' ').trim()
-  return `${norm(name ?? '')}\n${norm(description)}`
+  return `${norm(name ?? '')}\n${norm(description).slice(0, 400)}`
 }
 
 /** The skill's slug: its folder name, or the repo name for a SKILL.md at the repo root. */
