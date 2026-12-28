@@ -7,6 +7,7 @@
  */
 import { v } from 'convex/values'
 import type { FunctionArgs, FunctionReturnType } from 'convex/server'
+import { registry } from '../src/data/registry'
 import { internal } from './_generated/api'
 import type { Id } from './_generated/dataModel'
 import { internalAction } from './_generated/server'
@@ -29,6 +30,10 @@ import { githubUrlFor, parseRawUrl, rawUrlFor, repoKey, type RawUrlParts } from 
 import type { MissingReason } from './validators'
 
 const TREE_CONCURRENCY = 6
+/** SKILL.md files read at a time within one repo to refresh listed skills' descriptions. */
+const DESCRIPTION_CONCURRENCY = 5
+/** Registry skills keep the descriptions written for them, which the seed would put back anyway. */
+const registryRawUrls = new Set(registry.map((s) => s.rawUrl))
 /** Repo trees read per author per scan; caps very active orgs. Repos over the cap are reported. */
 const MAX_TREES_PER_AUTHOR = 150
 /** On an author's first scan, repos created this recently count as new rather than baseline. */
@@ -114,7 +119,7 @@ type TrackedRepo = {
   /** Every directory path in this repo, any status, so rejected skills aren't re-reported. */
   knownPaths: Set<string>
   /** Listed skills, plus ones hidden as missing so they can come back. */
-  checked: Array<{ _id: Id<'skills'>; parts: RawUrlParts }>
+  checked: Array<{ _id: Id<'skills'>; parts: RawUrlParts; syncDescription: boolean }>
 }
 
 type Job = {
@@ -146,7 +151,11 @@ async function scan(state: AuthorState, token: string, result: Result) {
     }
     repo.knownPaths.add(parts.path)
     if (skill.status === 'approved' || skill.status === 'missing')
-      repo.checked.push({ _id: skill._id, parts })
+      repo.checked.push({
+        _id: skill._id,
+        parts,
+        syncDescription: !registryRawUrls.has(skill.rawUrl),
+      })
   }
 
   // First scan: only repos created in the lookback window matter, and created implies pushed.
@@ -287,10 +296,10 @@ async function scan(state: AuthorState, token: string, result: Result) {
       errors.push({ target: label, message })
     }
 
-    // Missing checks for directory skills, on each skill's own branch.
-    for (const skill of job.tracked?.checked ?? []) {
+    // Missing checks and description refreshes for directory skills, on each skill's own branch.
+    await eachLimited(job.tracked?.checked ?? [], DESCRIPTION_CONCURRENCY, async (skill) => {
       const branchTree = trees.get(skill.parts.branch)!
-      if (branchTree.kind === 'error') continue // Unknown; don't flip state on a transient error.
+      if (branchTree.kind === 'error') return // Unknown; don't flip state on a transient error.
       let missing: MissingReason | null = null
       if (branchTree.kind === 'not-found') missing = 'branch-not-found'
       else if (!branchTree.blobs.has(skill.parts.path)) {
@@ -300,10 +309,22 @@ async function scan(state: AuthorState, token: string, result: Result) {
             method: 'HEAD',
           }).catch(() => null)
           if (response?.status === 404) missing = 'file-not-found'
-          else if (!response?.ok) continue
+          else if (!response?.ok) return
         }
       }
-      result.checks.push({ skillId: skill._id, missing })
-    }
+      let description: string | undefined
+      if (!missing && skill.syncDescription) {
+        // One unreadable file keeps its old description and mustn't stop the author's scan.
+        try {
+          const response = await fetch(rawUrlFor(encodePath(skill.parts)))
+          if (!response.ok) throw new Error(await describe(response))
+          description = readFrontmatter(await response.text()).description
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error)
+          errors.push({ target: label, message: `Reading ${skill.parts.path}: ${message}` })
+        }
+      }
+      result.checks.push({ skillId: skill._id, missing, description })
+    })
   })
 }

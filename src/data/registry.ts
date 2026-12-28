@@ -1,4 +1,4 @@
-import type { TopicSlug } from '../../convex/validators.ts'
+import type { TopicSlug } from '../../convex/validators'
 
 export type RegistrySkill = {
   slug: string

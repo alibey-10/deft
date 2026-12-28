@@ -60,6 +60,8 @@ vp run update-author-profiles   # rewrite src/data/author-profiles.json from Git
 
 The GitHub scripts use `$GITHUB_TOKEN`, falling back to `gh auth token`. Convex crons in
 `convex/crons.ts` rescan author repos every 72 hours and pull new UI skills from skills.sh every 48.
+The rescan also updates descriptions that changed on GitHub, except for skills in the registry: edit
+those in `src/data/registry.ts` and seed again.
 
 ## Deploy
 

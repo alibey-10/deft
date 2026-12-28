@@ -1,6 +1,7 @@
 /**
  * Skill scan: looks through known authors' GitHub repos for SKILL.md files that aren't in the
- * directory yet, and for directory skills whose source file is gone.
+ * directory yet, and for directory skills whose source file is gone. It also copies changed
+ * descriptions from GitHub, except for skills in the static registry, whose text is written by hand.
  *
  * Flow: `start` (cron every 3 days, or manual) creates a `scanRuns` row and schedules one
  * `skillScanNode.scanAuthor` action per author. Each action reads GitHub and reports back through
@@ -13,6 +14,7 @@ import { internal } from './_generated/api'
 import type { Doc } from './_generated/dataModel'
 import { internalMutation, internalQuery, query, type MutationCtx } from './_generated/server'
 import { parseRawUrl } from './githubUrls'
+import { skillSearchText } from './seed'
 import { vMissingReason } from './validators'
 
 /** Spread author actions out so GitHub sees a steady trickle rather than a burst. */
@@ -49,6 +51,7 @@ export const start = internalMutation({
       added: 0,
       newlyMissing: 0,
       restored: 0,
+      descriptionsUpdated: 0,
       errors: [],
     })
     authors.forEach((author, i) =>
@@ -122,7 +125,12 @@ const vAuthorResult = {
   added: v.array(vAdded),
   /** Listed or hidden-missing skills whose source was checked; `missing` is null when found. */
   checks: v.array(
-    v.object({ skillId: v.id('skills'), missing: v.union(vMissingReason, v.null()) }),
+    v.object({
+      skillId: v.id('skills'),
+      missing: v.union(vMissingReason, v.null()),
+      /** What the source file says now; unset when it wasn't read or has none. */
+      description: v.optional(v.string()),
+    }),
   ),
   reposScanned: v.number(),
   reposUnchanged: v.number(),
@@ -165,9 +173,19 @@ async function applyResult(
 
   let newlyMissing = 0
   let restored = 0
+  let descriptionsUpdated = 0
   for (const check of args.checks) {
     const skill = await ctx.db.get(check.skillId)
     if (!skill) continue
+    const { description } = check
+    if (description && description !== skill.description) {
+      // `updatedAt` stays put: `skillDiscovery.undoRun` reads a change there as an edit by a person.
+      await ctx.db.patch(skill._id, {
+        description,
+        searchText: skillSearchText({ ...skill, description }),
+      })
+      descriptionsUpdated++
+    }
     const finding = {
       runId: args.runId,
       sourceKey: author.key,
@@ -176,7 +194,7 @@ async function applyResult(
       githubUrl: skill.githubUrl,
       rawUrl: skill.rawUrl,
       name: skill.name,
-      description: skill.description,
+      description: description ?? skill.description,
       skillId: skill._id,
     }
     if (check.missing) {
@@ -211,7 +229,7 @@ async function applyResult(
       restored++
     }
   }
-  return { added, newlyMissing, restored }
+  return { added, newlyMissing, restored, descriptionsUpdated }
 }
 
 export const recordAuthorResult = internalMutation({
@@ -224,8 +242,15 @@ export const recordAuthorResult = internalMutation({
     let added = 0
     let newlyMissing = 0
     let restored = 0
+    let descriptionsUpdated = 0
     // A deleted author still counts towards the run, or it would never finish.
-    if (author) ({ added, newlyMissing, restored } = await applyResult(ctx, args, author, now))
+    if (author)
+      ({ added, newlyMissing, restored, descriptionsUpdated } = await applyResult(
+        ctx,
+        args,
+        author,
+        now,
+      ))
     // Use the run's start so pushes made while the scan ran are picked up next time.
     if (author && args.completed) await ctx.db.patch(author._id, { lastScannedAt: run.startedAt })
 
@@ -239,6 +264,7 @@ export const recordAuthorResult = internalMutation({
       added: run.added + added,
       newlyMissing: run.newlyMissing + newlyMissing,
       restored: run.restored + restored,
+      descriptionsUpdated: (run.descriptionsUpdated ?? 0) + descriptionsUpdated,
       errors: [...run.errors, ...args.errors].slice(0, MAX_RUN_ERRORS),
       ...(done && { status: 'done' as const, finishedAt: now }),
     })
