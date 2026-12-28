@@ -25,7 +25,7 @@ import { getTheme, type Theme } from '#/lib/theme.ts'
 import appCss from '../styles.css?url'
 
 const OG_IMAGE_URL = `${SITE_URL}/og.png`
-const SITE_TITLE = 'Deft - Design skills directory for coding agents'
+const SITE_TITLE = 'Design Skills Directory for Coding Agents | Deft'
 const SITE_DESCRIPTION =
   'Browse design skills for coding agents. Find SKILL.md guides for accessibility, motion, typography, and design systems by topic or author.'
 
@@ -74,7 +74,7 @@ export const Route = createRootRouteWithContext<{
       // Open Graph / X (Twitter) cards. Crawlers need absolute image URLs.
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'Deft' },
-      { property: 'og:url', content: SITE_URL },
+      { property: 'og:url', content: `${SITE_URL}/` },
       { property: 'og:title', content: SITE_TITLE },
       {
         property: 'og:description',
@@ -101,6 +101,19 @@ export const Route = createRootRouteWithContext<{
       },
     ],
     links: [
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossOrigin: 'anonymous',
+      },
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Fragment+Mono&display=swap',
+      },
       {
         rel: 'stylesheet',
         href: appCss,

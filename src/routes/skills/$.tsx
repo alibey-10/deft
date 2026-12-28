@@ -15,9 +15,15 @@ import { loadDirectory, topicLabel, useDirectory, type RegistrySkill } from '#/l
 import { fetchSkillMarkdown } from '#/lib/fetch-skill.ts'
 import { buildInstallCommand } from '#/lib/install-command.ts'
 import { linkClass } from '#/lib/link-class.ts'
-import { pageHead } from '#/lib/page-head.ts'
+import { absoluteUrl, breadcrumbs, pageHead } from '#/lib/page-head.ts'
 import { parseSkill } from '#/lib/skill-content.ts'
-import { getSkillHeading, getSkillTitle } from '#/lib/skill-meta.ts'
+import {
+  formatAuthorName,
+  getSkillHeading,
+  getSkillMetaDescription,
+  getSkillTitle,
+} from '#/lib/skill-meta.ts'
+import { formatSkillSummary } from '#/lib/skill-summary.ts'
 
 /** Up to this many files (SKILL.md included) show as plain tabs; more get the file switcher. */
 const MAX_FILE_TABS = 3
@@ -34,6 +40,7 @@ export const Route = createFileRoute('/skills/$')({
     if (!skill) throw notFound()
     if (deps.file && !skill.files?.includes(deps.file)) throw notFound()
     const author = directory.getAuthor(skill.sourceKey)
+    const authorDisplayName = author?.profile?.name?.trim() || author?.name || skill.user
     const { url, text } = await fetchSkillMarkdown({
       data: { pathSlug: skill.pathSlug, file: deps.file },
     })
@@ -43,7 +50,9 @@ export const Route = createFileRoute('/skills/$')({
       url,
       meta: {
         name: skill.name,
-        author: author?.name ?? skill.user,
+        author: authorDisplayName,
+        authorKey: skill.sourceKey,
+        githubUrl: skill.githubUrl,
         description: skill.description,
       },
       ...parseSkill(text),
@@ -51,11 +60,29 @@ export const Route = createFileRoute('/skills/$')({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {}
-    const { name, author, description } = loaderData.meta
+    const { name, author, authorKey, githubUrl, description } = loaderData.meta
+    const heading = getSkillHeading(name)
+    const formattedAuthor = formatAuthorName(author)
+    const metaDescription = getSkillMetaDescription(description, heading, formattedAuthor)
+    const path = `/skills/${loaderData.pathSlug}`
     return pageHead({
       title: getSkillTitle(name, author),
-      description,
-      path: `/skills/${loaderData.pathSlug}`,
+      description: metaDescription,
+      path,
+      structuredData: [
+        breadcrumbs([
+          { name: 'Skills', path: '/skills' },
+          { name: formattedAuthor || author, path: `/authors/${authorKey}` },
+          { name: heading, path },
+        ]),
+        {
+          '@type': 'SoftwareSourceCode',
+          name: heading,
+          description: metaDescription,
+          url: absoluteUrl(path),
+          codeRepository: githubUrl,
+        },
+      ],
     })
   },
   staleTime: FRESH_MS,
@@ -88,6 +115,8 @@ function SkillPage() {
         <div data-slot="skill-body" className="min-w-0">
           <SkillMarkdown skill={skill} markdown={body} sourceUrl={url} />
         </div>
+
+        <RelatedSkills skill={skill} />
       </ReadingSheet>
 
       {/* Sticks just under the header and its hairline, which is where it already sits. */}
@@ -211,6 +240,60 @@ function FileTabs({ skill, active }: { skill: RegistrySkill; active?: string }) 
         )
       })}
     </nav>
+  )
+}
+
+function RelatedSkills({ skill }: { skill: RegistrySkill }) {
+  const { allSkills, getAuthor } = useDirectory()
+  const topicSet = new Set(skill.topics)
+  const related = allSkills
+    .filter((other) => other.pathSlug !== skill.pathSlug)
+    .map((other) => ({
+      skill: other,
+      shared: other.topics.filter((topic) => topicSet.has(topic)).length,
+    }))
+    .filter((entry) => entry.shared > 0)
+    .sort(
+      (a, b) =>
+        b.shared - a.shared ||
+        (b.skill.stars ?? 0) - (a.skill.stars ?? 0) ||
+        a.skill.name.localeCompare(b.skill.name),
+    )
+    .slice(0, 4)
+
+  if (related.length === 0) return null
+
+  return (
+    <section aria-labelledby="related-skills-heading" className="mt-16 border-t pt-8">
+      <h2 id="related-skills-heading" className="text-sm font-semibold">
+        Related skills
+      </h2>
+      <ul className="mt-2 divide-y">
+        {related.map(({ skill: item }) => {
+          const author = getAuthor(item.sourceKey)
+          const authorName = author?.profile?.name?.trim() || author?.name || item.user
+          return (
+            <li key={item.pathSlug}>
+              <Link
+                to="/skills/$"
+                params={{ _splat: item.pathSlug }}
+                className="group flex flex-col gap-0.5 py-3 text-sm outline-none"
+              >
+                <span className="flex items-baseline gap-2">
+                  <span className="font-medium underline-offset-4 group-hover:underline group-hover:decoration-redline group-focus-visible:underline group-focus-visible:decoration-redline">
+                    {item.name}
+                  </span>
+                  <span className="text-muted-foreground">by {authorName}</span>
+                </span>
+                <span className="line-clamp-2 text-muted-foreground">
+                  {formatSkillSummary(item.description)}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 

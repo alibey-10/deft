@@ -1,10 +1,13 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { cn } from 'cn'
 
 import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { CappedSkillGrid, validateShowSearch } from '#/components/capped-skill-grid.tsx'
 import { SkillSortTabs, sortSkills, validateSortSearch } from '#/components/skill-sort.tsx'
+import { buttonVariants } from '#/components/ui/button.tsx'
 import { getTopic, useDirectory } from '#/lib/directory.ts'
+import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 import { getTopicMeta } from '#/lib/topic-meta.ts'
 
 export const Route = createFileRoute('/topics/$topic')({
@@ -20,16 +23,18 @@ export const Route = createFileRoute('/topics/$topic')({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [] }
     const { title, description } = getTopicMeta(loaderData.topic)
-    return {
-      meta: [
-        { title },
-        { name: 'description', content: description },
-        { property: 'og:title', content: title },
-        { property: 'og:description', content: description },
-        { name: 'twitter:title', content: title },
-        { name: 'twitter:description', content: description },
+    const path = `/topics/${loaderData.topic.slug}`
+    return pageHead({
+      title,
+      description,
+      path,
+      structuredData: [
+        breadcrumbs([
+          { name: 'Topics', path: '/topics' },
+          { name: `${loaderData.topic.label} skills`, path },
+        ]),
       ],
-    }
+    })
   },
   component: TopicPage,
 })
@@ -60,13 +65,18 @@ function TopicPage() {
         <CappedSkillGrid
           skills={skills}
           show={show}
-          onShowMore={(next) =>
-            navigate({
-              search: (prev) => ({ ...prev, show: next }),
-              replace: true,
-              resetScroll: false,
-            })
-          }
+          renderShowMore={(next) => (
+            <Link
+              to="/topics/$topic"
+              params={{ topic: topic.slug }}
+              search={{ ...(sort !== 'recent' ? { sort } : {}), show: next }}
+              replace
+              resetScroll={false}
+              className={cn(buttonVariants({ variant: 'outline' }), 'self-center')}
+            >
+              Show more
+            </Link>
+          )}
         />
       </section>
     </PageWithPicks>

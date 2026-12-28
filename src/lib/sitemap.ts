@@ -16,7 +16,7 @@ const toDate = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 
 type Entry = { path: string; lastmod?: number }
 
-/** Every indexable page: static pages, brand guides, topics with skills, authors, skills and their extra files. */
+/** Every canonical indexable page: static pages, brand guides, topics with skills, authors, and skills. */
 export function sitemapEntries(directory: Directory): Entry[] {
   const newest = (skills: { addedAt: number }[]) => Math.max(...skills.map((s) => s.addedAt))
   const latest = directory.allSkills.length > 0 ? newest(directory.allSkills) : undefined
@@ -38,9 +38,6 @@ export function sitemapEntries(directory: Directory): Entry[] {
   }
   for (const skill of directory.allSkills) {
     entries.push({ path: `/skills/${skill.pathSlug}` })
-    for (const file of skill.files ?? []) {
-      entries.push({ path: `/skills/${skill.pathSlug}?file=${encodeURIComponent(file)}` })
-    }
   }
   return entries
 }

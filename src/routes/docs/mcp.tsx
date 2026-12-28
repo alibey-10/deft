@@ -12,6 +12,7 @@ import { PageIntro } from '#/components/site-header.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
 import { linkClass } from '#/lib/link-class.ts'
+import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 /** The MCP endpoint on whichever host served this page (prod, preview or localhost). */
 const getMcpUrl = createServerFn({ method: 'GET' }).handler(() =>
@@ -27,16 +28,14 @@ const isApp = (value: unknown): value is App => APPS.some((app) => app === value
 export const Route = createFileRoute('/docs/mcp')({
   validateSearch: (search: Record<string, unknown>): { app?: App } =>
     isApp(search.app) && search.app !== APPS[0] ? { app: search.app } : {},
-  head: () => ({
-    meta: [
-      { title: 'MCP - Deft' },
-      {
-        name: 'description',
-        content:
-          'Connect Claude, Cursor, VS Code, Codex or any MCP client to Deft’s skills and DESIGN.md files.',
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: 'Deft MCP Server: Setup for Claude Code, Cursor & VS Code',
+      description:
+        'Connect Claude Code, Cursor, VS Code, Codex, or Windsurf to Deft’s free public MCP server so your coding agent can search and read UI skills and DESIGN.md files.',
+      path: '/docs/mcp',
+      structuredData: [breadcrumbs([{ name: 'MCP', path: '/docs/mcp' }])],
+    }),
   loader: async () => ({ url: await getMcpUrl() }),
   component: McpPage,
 })

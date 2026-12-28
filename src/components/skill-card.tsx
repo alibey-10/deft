@@ -100,7 +100,7 @@ export function SkillCard({
               </span>
             </>
           )}
-          <h3 className="min-w-0 truncate font-medium text-foreground">
+          <h2 className="min-w-0 truncate font-medium text-foreground">
             <Link
               to="/skills/$"
               params={{ _splat: skill.pathSlug }}
@@ -118,7 +118,7 @@ export function SkillCard({
                 {skill.name}
               </span>
             </Link>
-          </h3>
+          </h2>
         </div>
       </div>
 

@@ -19,7 +19,7 @@ const PROPER_CASE_LABELS = new Set([
 ])
 
 export function getTopicTitle(label: string): string {
-  return `${label} skills - design skills - Deft`
+  return `${label} Skills for Coding Agents | Deft`
 }
 
 export function getTopicDescription(topic: Pick<Topic, 'label' | 'description'>): string {

@@ -38,7 +38,7 @@ import {
 import { useCopyToClipboard } from '#/hooks/use-copy-to-clipboard.ts'
 import { fetchBrandGuide } from '#/lib/fetch-brand-guide.ts'
 import { linkClass } from '#/lib/link-class.ts'
-import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
+import { absoluteUrl, breadcrumbs, pageHead } from '#/lib/page-head.ts'
 import { joinBrandGuide, parseBrandGuide } from '#/lib/skill-content.ts'
 
 /** How long a loaded or preloaded guide is reused. The server caches the source for longer. */
@@ -72,7 +72,8 @@ export const Route = createFileRoute('/design-md/$slug')({
           '@type': 'CreativeWork',
           name,
           description: guide.summary,
-          url: guide.href,
+          url: absoluteUrl(path),
+          isBasedOn: guide.href,
           publisher: { '@type': 'Organization', name: guide.brand },
         },
       ],

@@ -127,9 +127,16 @@ function SelectionFrame({ memory }: { memory: RefObject<FrameMemory | null> }) {
 }
 
 /** A group's title. Weight and space set it apart: the column has enough hairlines above. */
-function SectionLabel({ title }: { title: string }) {
+function SectionLabel({ title, first = false }: { title: string; first?: boolean }) {
   return (
-    <h3 className="px-2 pt-6 pb-1.5 text-[0.8125rem] font-semibold text-foreground">{title}</h3>
+    <p
+      className={cn(
+        'px-2 pb-1.5 text-[0.8125rem] font-semibold text-foreground',
+        first ? 'pt-1' : 'pt-6',
+      )}
+    >
+      {title}
+    </p>
   )
 }
 
@@ -270,9 +277,9 @@ export function DirectorySidebar() {
           <TabsContent value="topics" className="min-h-0">
             <ScrollArea className="h-full">
               <div ref={topicsList} className="relative px-2 pt-2 pb-4">
-                {filteredGroups.map((group) => (
-                  <div key={group.title} className="flex flex-col first:[&_h3]:pt-1">
-                    <SectionLabel title={group.title} />
+                {filteredGroups.map((group, groupIndex) => (
+                  <div key={group.title} className="flex flex-col">
+                    <SectionLabel title={group.title} first={groupIndex === 0} />
                     {group.items.map((topic) => (
                       <Link
                         key={topic.slug}

@@ -4605,7 +4605,8 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md',
     name: 'ponytail',
     topics: ['craft', 'visual', 'systems'],
-    description: '>',
+    description:
+      'Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says "ponytail", "be lazy", "simplest solution", "yagni", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.',
   },
   {
     slug: 'ponytail-audit',
@@ -4617,7 +4618,8 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-audit/SKILL.md',
     name: 'ponytail-audit',
     topics: ['craft', 'visual', 'systems'],
-    description: '>',
+    description:
+      'Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for "audit this codebase", "review the whole repo", "find bloat", "what can I delete", /ponytail-audit.',
   },
   {
     slug: 'ponytail-debt',
@@ -4628,7 +4630,8 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-debt/SKILL.md',
     name: 'ponytail-debt',
     topics: ['craft', 'visual', 'systems'],
-    description: '>',
+    description:
+      'List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for "ponytail debt", "what did ponytail defer", "list the shortcuts", /ponytail-debt.',
   },
   {
     slug: 'ponytail-gain',
@@ -4639,7 +4642,8 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-gain/SKILL.md',
     name: 'ponytail-gain',
     topics: ['craft', 'visual', 'systems'],
-    description: '>',
+    description:
+      'Show ponytail\'s measured savings (code, cost, speed) from the benchmark. One-shot display. Use for /ponytail-gain, "what does ponytail save", "ponytail impact".',
   },
   {
     slug: 'ponytail-help',
@@ -4650,7 +4654,8 @@ const registrySource: RegistrySourceSkill[] = [
     githubUrl: 'https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-help/SKILL.md',
     name: 'ponytail-help',
     topics: ['craft', 'visual', 'systems'],
-    description: '>',
+    description:
+      'Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponytail-help, "ponytail help", "how do I use ponytail".',
   },
   {
     slug: 'ponytail-review',
@@ -4662,7 +4667,8 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md',
     name: 'ponytail-review',
     topics: ['craft', 'visual', 'systems'],
-    description: '>',
+    description:
+      'Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for "review this", "code review", "review the last commit", "review my PR", "is this over-engineered", /ponytail-review.',
   },
   {
     slug: 'graphify',
@@ -5410,7 +5416,8 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/bencium/bencium-marketplace/blob/main/design-audit/skills/design-audit/SKILL.md',
     name: 'design-audit',
     topics: ['visual', 'craft', 'systems'],
-    description: '>',
+    description:
+      "Premium UI/UX design audit and refinement skill. Conducts systematic visual audits of existing apps and produces phased, implementation-ready design plans. Use this skill whenever the user asks to audit a UI, improve an app's visual design, make an interface feel more polished or premium, review design consistency, fix visual hierarchy, or refine spacing/typography/color.",
   },
   {
     slug: 'relationship-design',
@@ -5435,7 +5442,8 @@ const registrySource: RegistrySourceSkill[] = [
       'https://github.com/bencium/bencium-marketplace/blob/main/typography/skills/typography/SKILL.md',
     name: 'ui-typography',
     topics: ['visual', 'craft', 'systems'],
-    description: '>',
+    description:
+      'Professional typography rules for UI design, web applications, software interfaces, and all screen-based text. Enforces timeless typographic correctness that LLMs consistently get wrong: proper quote marks, dashes, spacing, hierarchy, and layout.',
   },
   {
     slug: 'react-component-performance',

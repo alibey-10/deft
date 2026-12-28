@@ -12,11 +12,22 @@ import { PageWithPicks } from '#/components/page-with-picks.tsx'
 import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { UrlSkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
+import { buttonVariants } from '#/components/ui/button.tsx'
 import { SKILLS_SEARCH_ID, useSkillsSearchHotkey } from '#/hooks/use-nav-hotkeys.ts'
 import { useDirectory, type Author, type RegistrySkill, type TopicSlug } from '#/lib/directory.ts'
 import { linkClass } from '#/lib/link-class.ts'
+import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 const PAGE_SIZE = 20
+
+const validateSkillsListSearch = (
+  search: Record<string, unknown>,
+): { q?: string; page?: number } => {
+  const { q } = validateSkillSearch(search)
+  const rawPage = Number(search.page)
+  const page = Number.isInteger(rawPage) && rawPage >= 2 ? rawPage : undefined
+  return { ...(q ? { q } : {}), ...(page ? { page } : {}) }
+}
 
 /** The first page, fetched in the loader so the server can render it. */
 const firstPageQuery = (q: string) =>
@@ -26,22 +37,21 @@ const firstPageQuery = (q: string) =>
   })
 
 export const Route = createFileRoute('/skills/')({
-  validateSearch: validateSkillSearch,
-  head: () => ({
-    meta: [
-      { title: 'All design skills - Deft' },
-      {
-        name: 'description',
-        content:
-          'Search every design skill for coding agents on Deft. Read each SKILL.md in full, see who wrote it, and copy its install command.',
-      },
-    ],
-  }),
+  validateSearch: validateSkillsListSearch,
+  head: ({ match }) =>
+    pageHead({
+      title: 'Browse UI & Design Skills for Coding Agents | Deft',
+      description:
+        'Search every UI and design skill for coding agents on Deft. Read each SKILL.md in full, see who wrote it, and copy its install command.',
+      path: match.search.page ? `/skills?page=${match.search.page}` : '/skills',
+      robots: match.search.q || match.search.page ? 'noindex, follow' : undefined,
+      structuredData: [breadcrumbs([{ name: 'Skills', path: '/skills' }])],
+    }),
   // Only the initial load waits for the first page. Typing a search fetches in the component,
   // keeping the previous results on screen, so the input never waits on the network.
   loader: async ({ context, location }) => {
-    const { q = '' } = location.search as { q?: string }
-    await context.queryClient.ensureQueryData(firstPageQuery(q))
+    const { q = '', page } = location.search as { q?: string; page?: number }
+    if (!page) await context.queryClient.ensureQueryData(firstPageQuery(q))
   },
   component: SkillsPage,
 })
@@ -53,20 +63,21 @@ export const Route = createFileRoute('/skills/')({
 let lastList: { q: string; skills: RegistrySkill[] } | undefined
 
 function SkillsPage() {
-  const { q = '' } = Route.useSearch()
+  const { q = '', page } = Route.useSearch()
   const navigate = Route.useNavigate()
+  const { allSkills } = useDirectory()
   useSkillsSearchHotkey()
   const [remembered] = useState(() => lastList)
   const restored = remembered?.q === q ? remembered.skills : undefined
   const { results, status, loadMore } = usePaginatedQuery(
     api.directory.list,
-    { q: q || undefined },
+    !q && page ? 'skip' : { q: q || undefined },
     { initialNumItems: Math.max(PAGE_SIZE, restored?.length ?? 0) },
   )
   const loading = status === 'LoadingFirstPage'
   // `usePaginatedQuery` only runs in the browser: show the loader's first page until it loads.
   // Disabled afterwards so it doesn't hold a second subscription to the same page.
-  const firstPage = useQuery({ ...firstPageQuery(q), enabled: loading }).data?.page
+  const firstPage = useQuery({ ...firstPageQuery(q), enabled: !page && loading }).data?.page
   const loaded = useStickyValue(loading ? firstPage : results, loading && !firstPage)
   // Until as many rows have loaded again, so the page never gets shorter under the reader.
   const shown =
@@ -75,11 +86,22 @@ function SkillsPage() {
       : loaded
 
   useEffect(() => {
-    if (shown) lastList = { q, skills: shown }
-  }, [q, shown])
+    if (!page && shown) lastList = { q, skills: shown }
+  }, [page, q, shown])
+
+  const isStaticPage = !q && page !== undefined
+  const sortedAll = isStaticPage
+    ? [...allSkills].sort((a, b) => b.addedAt - a.addedAt || a.name.localeCompare(b.name))
+    : []
+  const totalPages = Math.max(1, Math.ceil(allSkills.length / PAGE_SIZE))
+  const currentPage = page ?? 1
+  const pageSkills = isStaticPage
+    ? sortedAll.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+    : (shown ?? [])
 
   const sentinel = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (isStaticPage) return
     const node = sentinel.current
     if (!node || status !== 'CanLoadMore') return
     const observer = new IntersectionObserver(
@@ -90,7 +112,7 @@ function SkillsPage() {
     )
     observer.observe(node)
     return () => observer.disconnect()
-  }, [status, loadMore])
+  }, [isStaticPage, status, loadMore])
 
   return (
     <PageWithPicks>
@@ -103,7 +125,7 @@ function SkillsPage() {
         )}
       >
         <div className="min-h-0 overflow-clip [overflow-clip-margin:0.25rem]">
-          <Intro />
+          <Intro headingAs={q ? 'p' : 'h1'} />
         </div>
       </div>
       {q && <h1 className="sr-only">Design skills matching “{q}”</h1>}
@@ -124,11 +146,48 @@ function SkillsPage() {
             navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
           }
         />
-        <div aria-busy={loading || status === 'LoadingMore'} className="flex flex-col gap-4">
-          <SkillGrid skills={shown ?? []} query={q} />
-          <div ref={sentinel} aria-hidden />
-          {status === 'LoadingMore' && (
+        <div
+          aria-busy={!isStaticPage && (loading || status === 'LoadingMore')}
+          className="flex flex-col gap-4"
+        >
+          <SkillGrid skills={pageSkills} query={q} />
+          {!isStaticPage && <div ref={sentinel} aria-hidden />}
+          {!isStaticPage && status === 'LoadingMore' && (
             <p className="py-4 text-center text-sm text-muted-foreground">Loading more skills…</p>
+          )}
+          {!q && !isStaticPage && allSkills.length > PAGE_SIZE && status !== 'Exhausted' && (
+            <Link
+              to="/skills"
+              search={{ page: 2 }}
+              className={cn(buttonVariants({ variant: 'outline' }), 'self-center')}
+            >
+              Next page
+            </Link>
+          )}
+          {isStaticPage && (
+            <nav aria-label="Pagination" className="flex items-center justify-center gap-3 pt-2">
+              {currentPage > 1 && (
+                <Link
+                  to="/skills"
+                  search={currentPage === 2 ? {} : { page: currentPage - 1 }}
+                  className={buttonVariants({ variant: 'outline' })}
+                >
+                  Previous page
+                </Link>
+              )}
+              <span className="text-sm text-muted-foreground tabular-nums">
+                Page {currentPage} of {totalPages}
+              </span>
+              {currentPage < totalPages && (
+                <Link
+                  to="/skills"
+                  search={{ page: currentPage + 1 }}
+                  className={buttonVariants({ variant: 'outline' })}
+                >
+                  Next page
+                </Link>
+              )}
+            </nav>
           )}
         </div>
       </section>
@@ -144,7 +203,7 @@ const UNFEATURED_AUTHORS = ['addyosmani']
 const topStars = (author: Author) => Math.max(0, ...author.skills.map((skill) => skill.stars ?? 0))
 
 /** Says what the directory is for and who wrote what's in it, then gets out of the way. */
-function Intro() {
+function Intro({ headingAs = 'h1' }: { headingAs?: 'h1' | 'p' }) {
   const { authors, getAuthor } = useDirectory()
   const pinned = PINNED_AUTHORS.map(getAuthor).filter((author) => author !== undefined)
   // Mostly the authors whose repos have the most GitHub stars: names a visitor is likely to know.
@@ -159,6 +218,7 @@ function Intro() {
   return (
     <PageIntro
       hero
+      headingAs={headingAs}
       title={
         <>
           Design skills for <HeadlineTopics />
@@ -212,21 +272,29 @@ const HEADLINE_TOPIC_MS = 2800
 function HeadlineTopics() {
   const { topicsWithSkills } = useDirectory()
   const counts = new Map(topicsWithSkills.map((topic) => [topic.slug, topic.count]))
-  const items = HEADLINE_TOPICS.filter(([slug]) => counts.get(slug)).map(([slug, word]) => ({
-    slug,
-    word,
-  }))
+  const items: Array<{ slug: TopicSlug | null; word: string }> = [
+    { slug: null, word: 'coding agents' },
+    ...HEADLINE_TOPICS.filter(([slug]) => counts.get(slug)).map(([slug, word]) => ({
+      slug,
+      word,
+    })),
+  ]
+  const [mounted, setMounted] = useState(false)
   const [active, setActive] = useState(0)
   const paused = useRef(false)
 
   useEffect(() => {
-    if (items.length < 2) return
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted || items.length < 2) return
     const timer = setInterval(() => {
       if (paused.current || document.hidden) return
       setActive((index) => (index + 1) % items.length)
     }, HEADLINE_TOPIC_MS)
     return () => clearInterval(timer)
-  }, [items.length])
+  }, [mounted, items.length])
 
   const hold = (value: boolean) => () => {
     paused.current = value
@@ -241,13 +309,25 @@ function HeadlineTopics() {
       onFocus={hold(true)}
       onBlur={hold(false)}
     >
-      {items.map((item, index) => {
+      {(mounted ? items : items.slice(0, 1)).map((item, index) => {
         const state =
           index === active
             ? 'active'
             : index === (active - 1 + items.length) % items.length
               ? 'exiting'
               : 'idle'
+        if (item.slug === null) {
+          return (
+            <span
+              key="coding-agents"
+              data-state={state}
+              aria-hidden={state !== 'active' || undefined}
+              className="[grid-area:1/1] whitespace-nowrap"
+            >
+              {item.word}
+            </span>
+          )
+        }
         return (
           <Link
             key={item.slug}
