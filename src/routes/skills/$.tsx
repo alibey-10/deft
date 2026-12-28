@@ -15,7 +15,9 @@ import { loadDirectory, topicLabel, useDirectory, type RegistrySkill } from '#/l
 import { fetchSkillMarkdown } from '#/lib/fetch-skill.ts'
 import { buildInstallCommand } from '#/lib/install-command.ts'
 import { linkClass } from '#/lib/link-class.ts'
+import { pageHead } from '#/lib/page-head.ts'
 import { parseSkill } from '#/lib/skill-content.ts'
+import { getSkillHeading, getSkillTitle } from '#/lib/skill-meta.ts'
 
 /** Up to this many files (SKILL.md included) show as plain tabs; more get the file switcher. */
 const MAX_FILE_TABS = 3
@@ -27,9 +29,11 @@ export const Route = createFileRoute('/skills/$')({
     typeof search.file === 'string' && search.file ? { file: search.file } : {},
   loaderDeps: ({ search }) => ({ file: search.file }),
   loader: async ({ params, deps, context }) => {
-    const skill = (await loadDirectory(context.queryClient)).getSkill(params._splat ?? '')
+    const directory = await loadDirectory(context.queryClient)
+    const skill = directory.getSkill(params._splat ?? '')
     if (!skill) throw notFound()
     if (deps.file && !skill.files?.includes(deps.file)) throw notFound()
+    const author = directory.getAuthor(skill.sourceKey)
     const { url, text } = await fetchSkillMarkdown({
       data: { pathSlug: skill.pathSlug, file: deps.file },
     })
@@ -37,16 +41,22 @@ export const Route = createFileRoute('/skills/$')({
       pathSlug: skill.pathSlug,
       file: deps.file,
       url,
-      meta: { name: skill.name, user: skill.user, description: skill.description },
+      meta: {
+        name: skill.name,
+        author: author?.name ?? skill.user,
+        description: skill.description,
+      },
       ...parseSkill(text),
     }
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {}
-    const { name, user, description } = loaderData.meta
-    return {
-      meta: [{ title: `${name} by ${user} - Deft` }, { name: 'description', content: description }],
-    }
+    const { name, author, description } = loaderData.meta
+    return pageHead({
+      title: getSkillTitle(name, author),
+      description,
+      path: `/skills/${loaderData.pathSlug}`,
+    })
   },
   staleTime: FRESH_MS,
   preloadStaleTime: FRESH_MS,
@@ -110,7 +120,7 @@ function SkillHeader({ skill }: { skill: RegistrySkill }) {
       }
       title={
         <span data-morph={`/skills/${skill.pathSlug}`} className="inline-block">
-          {skill.name}
+          {getSkillHeading(skill.name)}
         </span>
       }
       description={<InlineCode text={skill.description} />}
