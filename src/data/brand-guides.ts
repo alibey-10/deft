@@ -411,6 +411,13 @@ export function sourceLabel({ href }: BrandGuide): string {
     : `${host}${pathname}`
 }
 
+/** Whose site the guide is on: `vercel.com`, `github.com/NVIDIA`. */
+export const guideOrigin = (guide: BrandGuide) =>
+  sourceLabel(guide)
+    .split('/')
+    .slice(0, sourceLabel(guide).startsWith('github.com/') ? 2 : 1)
+    .join('/')
+
 /**
  * Makes a link (`href`) or image (`src`) inside the guide absolute, against the brand's site.
  * Anchors stay on the page, in the lower case its heading ids use.

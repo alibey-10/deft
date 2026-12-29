@@ -14,9 +14,9 @@ import {
 import { linkClass } from '#/lib/link-class.ts'
 import { breadcrumbs, pageHead, SITE_URL } from '#/lib/page-head.ts'
 
-const TITLE = 'DESIGN.md design system examples from Resend and Nuxt'
+const TITLE = 'DESIGN.md design system examples from Clerk and Nuxt'
 const DESCRIPTION =
-  'Browse DESIGN.md examples from Resend, NVIDIA, Mintlify and Nuxt. See how each design system handles color and type, then save one to your project.'
+  'Browse DESIGN.md examples from Clerk, NVIDIA, Mintlify and Nuxt. See how each design system handles color and type, then save one to your project.'
 
 /** DESIGN.md files and brand guidelines in one list, by brand. */
 const listed = [...brandGuides].sort((a, b) => a.brand.localeCompare(b.brand, 'en'))
@@ -27,6 +27,10 @@ export const Route = createFileRoute('/design-md/')({
       title: `${TITLE} - Deft`,
       description: DESCRIPTION,
       path: '/design-md',
+      image: {
+        path: '/og/design-md.png',
+        alt: 'DESIGN.md examples: files from Clerk, Linear, Nuxt and more, one of them framed in red',
+      },
       structuredData: [
         breadcrumbs([{ name: 'DESIGN.md', path: '/design-md' }]),
         {

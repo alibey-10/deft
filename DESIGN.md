@@ -399,7 +399,11 @@ Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages le
 
 ### Link previews
 
-A 1200 × 630 card on the reading sheet's cotton paper, always light. A skill's card has its name with a slash, as typed in an agent, over its author, halfway between the wordmark and the domain. Beside them the opening of the skill's own file sits in the selection frame. The frame's label is its top left corner, so that corner has no handle. The name goes from 96px down to 48px as it gets longer and breaks after hyphens. `/og/skills/` draws the card on request. Every other page shares `public/og.png`: the homepage's headline beside a wall of skill sheets, one of them framed.
+A 1200 × 630 card on the reading sheet's cotton paper, always light. A skill's card has its name with a slash, as typed in an agent, over its author, halfway between the wordmark and the domain. Beside them the opening of the skill's own file sits in the selection frame. The frame's label is its top left corner, so that corner has no handle. The name goes from 96px down to 48px as it gets longer and breaks after hyphens. `/og/skills/` draws the card on request.
+
+A brand's card under `/design-md` has the same layout. The title is always two lines, the brand over “DESIGN.md” or “brand guidelines”, at 96px or the largest size both fit. Under it are the logo and the site the file is from, such as “From vercel.com”. Only the logo has the brand's colors, so the card never looks like the brand made it. White logos get a faint ring. The label is the name the file is saved under, and the text starts at its first heading. The list page's card is a wall of real files beside “DESIGN.md examples”, with Clerk's framed. It shows files, not a grid of logos, which would look like a list of customers. `/og/design-md/` and `/og/design-md.png` draw them on request.
+
+Every other page shares `public/og.png`: the homepage's headline beside a wall of skill sheets, one of them framed.
 
 ## Do's and Don'ts
 
