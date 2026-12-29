@@ -17,7 +17,7 @@
 [data-slot='scroll-under-bar'] {
   --strength: 0;
   --cast: 28 32 48;
-  --cast-alpha: 0.13;
+  --cast-alpha: 0.08;
   --cast-reach: 52px;
   box-shadow: 0 10px 18px -8px rgb(var(--cast) / calc(var(--cast-alpha) * 1.6 * var(--strength)));
 }
@@ -31,6 +31,11 @@
   opacity: var(--strength);
   background: radial-gradient(50% 100% at 50% 0, rgb(var(--cast) / var(--cast-alpha)), transparent);
   pointer-events: none;
+}
+
+/* Sinking items look further below the bar, so its shadow is stronger. */
+[data-effect='sink'] [data-slot='scroll-under-bar'] {
+  --cast-alpha: 0.13;
 }
 
 /* Shadows barely show on dark paper, so the bar's edge gets lighter as well. */
