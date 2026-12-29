@@ -69,6 +69,10 @@ export const Route = createFileRoute('/skills/$')({
       title: getSkillTitle(name, author),
       description: metaDescription,
       path,
+      image: {
+        path: `/og/skills/${loaderData.pathSlug}.png`,
+        alt: `${heading} by ${formattedAuthor || author}, with the opening of its file`,
+      },
       structuredData: [
         breadcrumbs([
           { name: 'Skills', path: '/skills' },

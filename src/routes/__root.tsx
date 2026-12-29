@@ -25,6 +25,7 @@ import { getTheme, type Theme } from '#/lib/theme.ts'
 import appCss from '../styles.css?url'
 
 const OG_IMAGE_URL = `${SITE_URL}/og.png`
+const OG_IMAGE_ALT = 'Teach your agent good design. Design skills for coding agents, on Deft.'
 const SITE_TITLE = 'Design Skills Directory for Coding Agents | Deft'
 const SITE_DESCRIPTION =
   'Browse design skills for coding agents. Find SKILL.md guides for accessibility, motion, typography, and design systems by topic or author.'
@@ -86,7 +87,7 @@ export const Route = createRootRouteWithContext<{
       { property: 'og:image:height', content: '630' },
       {
         property: 'og:image:alt',
-        content: 'Deft: design skills directory with built-in AI assistant',
+        content: OG_IMAGE_ALT,
       },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: SITE_TITLE },
@@ -97,7 +98,7 @@ export const Route = createRootRouteWithContext<{
       { name: 'twitter:image', content: OG_IMAGE_URL },
       {
         name: 'twitter:image:alt',
-        content: 'Deft: design skills directory with built-in AI assistant',
+        content: OG_IMAGE_ALT,
       },
     ],
     links: [
