@@ -323,7 +323,7 @@ Compact and plain. Most are 32px high with 14px text and an 8px radius.
 Fields have a visible edge and turn red on focus.
 
 - **Input:** 32px high, 8px radius, Input-coloured border, same focus ring as buttons. Errors use Destructive.
-- **Search:** 48px high with 16px text, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right.
+- **Search:** 48px high with 16px text, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right. On `/skills` it sticks 16px below the header, and rows fade out under it. From 48rem it is as wide as a row's hover there.
 - **Sidebar filter:** one underline instead of a box. It thickens to 2px of Redline on focus.
 - **Closing input:** display-size type on a 3px white underline. The underline doubles on focus.
 

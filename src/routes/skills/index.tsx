@@ -114,6 +114,16 @@ function SkillsPage() {
     return () => observer.disconnect()
   }, [isStaticPage, status, loadMore])
 
+  const section = useRef<HTMLElement>(null)
+  const field = useRef<HTMLDivElement>(null)
+  /** Searching from down the list brings the new results' first row up under the stuck field. */
+  const scrollToResults = () => {
+    if (!section.current || !field.current) return
+    const past =
+      field.current.getBoundingClientRect().top - section.current.getBoundingClientRect().top
+    if (past > 0) window.scrollBy({ top: -past, behavior: 'instant' })
+  }
+
   return (
     <PageWithPicks>
       {/* Folds away while a search is on, so its results start under the field. */}
@@ -132,23 +142,39 @@ function SkillsPage() {
 
       {/* Without the intro, the field takes the page's top line. */}
       <section
+        ref={section}
         aria-label="All skills"
         className={cn(
           'flex flex-col gap-6 transition-[padding] duration-200 ease-out motion-reduce:transition-none',
           q && 'lg:pt-2',
         )}
       >
-        <UrlSkillSearch
-          id={SKILLS_SEARCH_ID}
-          value={q}
-          hotkey="/"
-          onChange={(value) =>
-            navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
-          }
-        />
+        {/* Rows scroll under the field, so it's opaque and brings the page's colour with it: solid up
+            to the header, fading out just below. From `md` the field is as wide as a row's hover, and
+            its icon lines up with the avatars. */}
+        <div
+          ref={field}
+          className="sticky top-18 z-16 md:-mx-3 before:pointer-events-none before:absolute before:-inset-x-4 before:-inset-y-4 md:before:-inset-x-1 before:-z-10 before:bg-linear-to-b before:from-background before:from-[calc(100%-1rem)] before:to-transparent"
+        >
+          <UrlSkillSearch
+            id={SKILLS_SEARCH_ID}
+            value={q}
+            hotkey="/"
+            onChange={(value) => {
+              scrollToResults()
+              void navigate({
+                search: value ? { q: value } : {},
+                replace: true,
+                resetScroll: false,
+              })
+            }}
+            className="bg-card md:px-3"
+          />
+        </div>
         <div
           aria-busy={!isStaticPage && (loading || status === 'LoadingMore')}
-          className="flex flex-col gap-4"
+          // Links reached with the keyboard stop below the stuck field, not behind it.
+          className="flex flex-col gap-4 [&_a]:scroll-mt-36"
         >
           <SkillGrid skills={pageSkills} query={q} />
           {!isStaticPage && <div ref={sentinel} aria-hidden />}
