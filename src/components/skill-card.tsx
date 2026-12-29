@@ -6,6 +6,7 @@ import { AuthorAvatar } from '#/components/author-avatar.tsx'
 import { HighlightedText } from '#/components/highlighted-text.tsx'
 import { RepoStars } from '#/components/repo-stars.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
+import { ScrollUnderItem } from '#/components/ui/scroll-under.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#/components/ui/tooltip.tsx'
 import { topicLabel, useDirectory, type RegistrySkill } from '#/lib/directory.ts'
 import { formatSkillSummary } from '#/lib/skill-summary.ts'
@@ -220,9 +221,9 @@ export function SkillGrid({
       </div>
       <ul className="-mx-2 mt-2 flex flex-col gap-1 md:-mx-3">
         {skills.map((skill) => (
-          <li key={skill.pathSlug} data-slot="skill-ledger-item" className="relative">
+          <ScrollUnderItem key={skill.pathSlug} data-slot="skill-ledger-item" className="relative">
             <SkillCard skill={skill} meta={meta} query={query} />
-          </li>
+          </ScrollUnderItem>
         ))}
       </ul>
     </div>

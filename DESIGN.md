@@ -323,7 +323,7 @@ Compact and plain. Most are 32px high with 14px text and an 8px radius.
 Fields have a visible edge and turn red on focus.
 
 - **Input:** 32px high, 8px radius, Input-coloured border, same focus ring as buttons. Errors use Destructive.
-- **Search:** 48px high with 16px text, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right. On `/skills` it sticks 16px below the header, and rows sink under it: over the last 56px they shrink to 93%, dim to 40% and blur by just under 1px. The field casts a soft shadow on them. From 48rem it is as wide as a row's hover there.
+- **Search:** 48px high with 16px text, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right. On `/skills` it sticks 16px below the header as the bar of a scroll-under list, and from 48rem it is as wide as a row's hover.
 - **Sidebar filter:** one underline instead of a box. It thickens to 2px of Redline on focus.
 - **Closing input:** display-size type on a 3px white underline. The underline doubles on focus.
 
@@ -334,6 +334,13 @@ The one thing to copy, so it is the darkest thing on the page. A 48px slab with 
 ### Skill row
 
 The main unit of the directory. One 64px row from 48rem up: avatar, name, a description of up to two lines, date and stars. The name column is 15rem, and 17rem from 80rem up, so the description gets the spare width. Topic and author pages show 30 rows, then a _Show more_ button. Inset hairlines separate rows. On hover or focus the row gains a Card fill, a hairline ring and a 2px Redline bar on the left, and the hairlines beside it fade.
+
+### Scroll-under list
+
+A list that passes under a stuck bar with some depth (`ui/scroll-under.tsx`). The bar casts a soft shadow once the list goes under it. The effect follows the scroll and has two variants:
+
+- **Wheel:** used on `/skills`. Over the last 96px rows roll back over a drum, like a picker's, and fade towards 25% as they turn out of sight.
+- **Sink:** over the last 56px rows shrink to 93%, dim to 40% and blur by just under 1px.
 
 ### Navigation
 
@@ -395,7 +402,7 @@ A terminal-like panel on the slab, in mono, joined to the booking form it is fix
 
 ### Motion
 
-Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. On `/skills` only the headline's last word moves by itself: the picks play while they're pointed at or focused. The intro folds away while a search is on. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them. Rows on `/skills` stop sinking under the search field, which keeps its shadow.
+Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. On `/skills` only the headline's last word moves by itself: the picks play while they're pointed at or focused. The intro folds away while a search is on. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them. Rows on `/skills` stop turning under the search field, which keeps its shadow.
 
 ### Link previews
 

@@ -1,0 +1,129 @@
+/*
+ * Lists that scroll under a stuck bar (components/ui/scroll-under.tsx): the bar's shadow, and what
+ * the items do as they reach it.
+ */
+
+/* Where the bar sticks and how tall it is. A page whose bar differs sets these on the component. */
+[data-slot='scroll-under'] {
+  --scroll-under-top: 4.5rem;
+  --scroll-under-height: 3rem;
+  --scroll-under-edge: calc(var(--scroll-under-top) + var(--scroll-under-height));
+}
+
+/*
+ * A tight shadow from the bar's edge and a wide, soft one across the first item. The component
+ * raises `--strength` as the list starts to go under.
+ */
+[data-slot='scroll-under-bar'] {
+  --strength: 0;
+  --cast: 28 32 48;
+  --cast-alpha: 0.13;
+  --cast-reach: 52px;
+  box-shadow: 0 10px 18px -8px rgb(var(--cast) / calc(var(--cast-alpha) * 1.6 * var(--strength)));
+}
+
+[data-slot='scroll-under-bar']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: var(--cast-reach);
+  opacity: var(--strength);
+  background: radial-gradient(50% 100% at 50% 0, rgb(var(--cast) / var(--cast-alpha)), transparent);
+  pointer-events: none;
+}
+
+/* Shadows barely show on dark paper, so the bar's edge gets lighter as well. */
+.dark [data-slot='scroll-under-bar'] {
+  --cast: 0 0 0;
+  --cast-alpha: 0.75;
+  --border: color-mix(in oklab, var(--tint) calc(12% + 6% * var(--strength)), transparent);
+}
+
+/*
+ * Each variant starts when an item's middle is `--scroll-under-distance` below the bar.
+ *
+ * Wheel: the list meets a drum there, and has turned by `--wheel-bend` where the bar covers it,
+ * which sets the drum's size. An item follows the drum for a quarter turn, to where it's edge on.
+ */
+[data-slot='scroll-under'][data-effect='wheel'] {
+  --scroll-under-distance: 96px;
+  --wheel-bend: 50deg;
+  --wheel-perspective: 2400px;
+  --wheel-opacity: 0.25;
+  --wheel-radius: calc(var(--scroll-under-distance) / sin(var(--wheel-bend)));
+  --wheel-arc: calc(var(--wheel-radius) * pi / 2);
+}
+
+/* Sink: what an item looks like at its deepest. */
+[data-slot='scroll-under'][data-effect='sink'] {
+  --scroll-under-distance: 56px;
+  --sink-scale: 0.93;
+  --sink-opacity: 0.4;
+  --sink-blur: 0.9px;
+  --sink-lift: 4px;
+  --sink-ease: cubic-bezier(0.33, 0, 0.67, 1);
+}
+
+/* Links reached with the keyboard stop where the effect starts. */
+[data-slot='scroll-under-content'] :is(a, button) {
+  scroll-margin-top: calc(var(--scroll-under-edge) + var(--scroll-under-distance) - 1rem);
+}
+
+/* Neither animation fills: by its end the item is hidden, so items out of the zone cost nothing. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-effect='wheel'] [data-scroll-under-item] {
+      animation: scroll-under-wheel linear;
+      animation-range: exit calc(50% - var(--scroll-under-distance)) exit
+        calc(50% - var(--scroll-under-distance) + var(--wheel-arc));
+      animation-timeline: view(block var(--scroll-under-edge) 0);
+    }
+
+    [data-effect='sink'] [data-scroll-under-item] {
+      animation: scroll-under-sink linear;
+      animation-range: exit calc(50% - var(--scroll-under-distance)) exit 100%;
+      animation-timeline: view(block var(--scroll-under-edge) 0);
+    }
+  }
+}
+
+/*
+ * `translateY` holds the item where the list meets the drum, undoing the scroll, and the drum's turn
+ * moves it from there. Both are linear in the scroll, so the curve is exact without more stops.
+ *
+ * The drum keeps items on screen after they'd have scrolled off. In a list that sets
+ * `content-visibility: auto`, Chrome can go on skipping them after a long scroll and leave a gap,
+ * so an item on the drum is always drawn.
+ */
+@keyframes scroll-under-wheel {
+  from {
+    content-visibility: visible;
+    opacity: 1;
+    transform: translateY(0) perspective(var(--wheel-perspective))
+      translateZ(calc(var(--wheel-radius) * -1)) rotateX(0deg) translateZ(var(--wheel-radius));
+  }
+  to {
+    content-visibility: visible;
+    opacity: var(--wheel-opacity);
+    transform: translateY(var(--wheel-arc)) perspective(var(--wheel-perspective))
+      translateZ(calc(var(--wheel-radius) * -1)) rotateX(90deg) translateZ(var(--wheel-radius));
+  }
+}
+
+@keyframes scroll-under-sink {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: var(--sink-ease);
+  }
+  75%,
+  to {
+    opacity: var(--sink-opacity);
+    filter: blur(var(--sink-blur));
+    translate: 0 calc(var(--sink-lift) * -1);
+    scale: var(--sink-scale);
+  }
+}

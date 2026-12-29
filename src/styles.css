@@ -17,6 +17,7 @@
 @import './styles/home-topics.css';
 @import './styles/home-agent.css';
 @import './styles/design-md.css';
+@import './styles/scroll-under.css';
 
 @source '../node_modules/streamdown/dist/*.js';
 @source '../node_modules/@streamdown/code/dist/*.js';
@@ -482,77 +483,6 @@ body {
 @media (min-width: 768px) {
   [data-slot='skill-ledger-item'] {
     contain-intrinsic-size: auto 64px;
-  }
-}
-
-/*
- * The skills page's search sticks over the list, and rows sink as they pass under it. The field
- * casts a shadow on them: a tight one from its edge and a wide, soft one across the first row.
- * The page raises `--strength` as the list starts to go under.
- */
-[data-slot='skills-search'] {
-  --strength: 0;
-  --cast: 28 32 48;
-  --cast-alpha: 0.13;
-  --cast-reach: 52px;
-  box-shadow: 0 10px 18px -8px rgb(var(--cast) / calc(var(--cast-alpha) * 1.6 * var(--strength)));
-}
-
-[data-slot='skills-search']::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  height: var(--cast-reach);
-  opacity: var(--strength);
-  background: radial-gradient(50% 100% at 50% 0, rgb(var(--cast) / var(--cast-alpha)), transparent);
-  pointer-events: none;
-}
-
-/* Shadows barely show on dark paper, so the field's edge gets lighter as well. */
-.dark [data-slot='skills-search'] {
-  --cast: 0 0 0;
-  --cast-alpha: 0.75;
-  --border: color-mix(in oklab, var(--tint) calc(12% + 6% * var(--strength)), transparent);
-}
-
-/* How far below the field a row starts to sink, and what it looks like at its deepest. */
-[data-slot='skills-list'] {
-  --sink-distance: 56px;
-  --sink-scale: 0.93;
-  --sink-opacity: 0.4;
-  --sink-blur: 0.9px;
-  --sink-lift: 4px;
-  --sink-ease: cubic-bezier(0.33, 0, 0.67, 1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* 7.5rem is the stuck field's bottom edge. A row starts to sink when its middle is
-       `--sink-distance` below it, and is at its deepest just after its middle passes it. No fill:
-       by the end the row is hidden, so rows out of the zone cost nothing. */
-    [data-slot='skills-list'] [data-slot='skill-ledger-item'] {
-      animation: skill-row-sink linear;
-      animation-range: exit calc(50% - var(--sink-distance)) exit 100%;
-      animation-timeline: view(block 7.5rem 0);
-    }
-  }
-}
-
-@keyframes skill-row-sink {
-  from {
-    opacity: 1;
-    filter: blur(0);
-    translate: 0 0;
-    scale: 1;
-    animation-timing-function: var(--sink-ease);
-  }
-  75%,
-  to {
-    opacity: var(--sink-opacity);
-    filter: blur(var(--sink-blur));
-    translate: 0 calc(var(--sink-lift) * -1);
-    scale: var(--sink-scale);
   }
 }
 

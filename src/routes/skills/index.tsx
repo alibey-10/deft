@@ -13,14 +13,18 @@ import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { UrlSkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
+import {
+  ScrollUnderBar,
+  ScrollUnderContent,
+  WheelScrollUnder,
+  useScrollUnder,
+} from '#/components/ui/scroll-under.tsx'
 import { SKILLS_SEARCH_ID, useSkillsSearchHotkey } from '#/hooks/use-nav-hotkeys.ts'
 import { useDirectory, type Author, type RegistrySkill, type TopicSlug } from '#/lib/directory.ts'
 import { linkClass } from '#/lib/link-class.ts'
 import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 const PAGE_SIZE = 20
-/** Scroll distance, in px, over which the stuck search field's shadow comes in. */
-const SHADOW_RAMP = 48
 
 const validateSkillsListSearch = (
   search: Record<string, unknown>,
@@ -66,7 +70,6 @@ let lastList: { q: string; skills: RegistrySkill[] } | undefined
 
 function SkillsPage() {
   const { q = '', page } = Route.useSearch()
-  const navigate = Route.useNavigate()
   const { allSkills } = useDirectory()
   useSkillsSearchHotkey()
   const [remembered] = useState(() => lastList)
@@ -116,34 +119,6 @@ function SkillsPage() {
     return () => observer.disconnect()
   }, [isStaticPage, status, loadMore])
 
-  const section = useRef<HTMLElement>(null)
-  const field = useRef<HTMLDivElement>(null)
-  /** How far, in px, the list has scrolled under the stuck field. */
-  const scrolledUnder = () =>
-    section.current && field.current
-      ? field.current.getBoundingClientRect().top - section.current.getBoundingClientRect().top
-      : 0
-  /** Searching from down the list brings the new results' first row up under the stuck field. */
-  const scrollToResults = () => {
-    const past = scrolledUnder()
-    if (past > 0) window.scrollBy({ top: -past, behavior: 'instant' })
-  }
-
-  // The field's shadow comes in as the list starts to pass under it. The 8px is the section's top
-  // padding while a search is on, when the field is at rest.
-  useEffect(() => {
-    let shown = ''
-    const update = () => {
-      const strength = Math.min(1, Math.max(0, (scrolledUnder() - 8) / SHADOW_RAMP)).toFixed(3)
-      if (strength === shown) return
-      shown = strength
-      field.current?.style.setProperty('--strength', strength)
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-
   return (
     <PageWithPicks>
       {/* Folds away while a search is on, so its results start under the field. */}
@@ -161,85 +136,83 @@ function SkillsPage() {
       {q && <h1 className="sr-only">Design skills matching “{q}”</h1>}
 
       {/* Without the intro, the field takes the page's top line. */}
-      <section
-        ref={section}
-        aria-label="All skills"
+      <div
         className={cn(
-          'flex flex-col gap-6 transition-[padding] duration-200 ease-out motion-reduce:transition-none',
+          'transition-[padding] duration-200 ease-out motion-reduce:transition-none',
           q && 'lg:pt-2',
         )}
       >
-        {/* Rows sink as they scroll under the field (styles.css), so it's opaque and covers the gap up
-            to the header too. From `md` it's as wide as a row's hover, and its icon lines up with
-            the avatars. */}
-        <div
-          ref={field}
-          data-slot="skills-search"
-          className="sticky top-18 z-16 rounded-lg before:pointer-events-none before:absolute before:-inset-x-4 before:-top-4 before:bottom-2 before:-z-10 before:bg-background md:-mx-3 md:before:-inset-x-1"
-        >
-          <UrlSkillSearch
-            id={SKILLS_SEARCH_ID}
-            value={q}
-            hotkey="/"
-            onChange={(value) => {
-              scrollToResults()
-              void navigate({
-                search: value ? { q: value } : {},
-                replace: true,
-                resetScroll: false,
-              })
-            }}
-            className="bg-card md:px-3"
-          />
-        </div>
-        <div
-          aria-busy={!isStaticPage && (loading || status === 'LoadingMore')}
-          data-slot="skills-list"
-          // Links reached with the keyboard stop below the stuck field, clear of the sinking rows.
-          className="flex flex-col gap-4 [&_a]:scroll-mt-40"
-        >
-          <SkillGrid skills={pageSkills} query={q} />
-          {!isStaticPage && <div ref={sentinel} aria-hidden />}
-          {!isStaticPage && status === 'LoadingMore' && (
-            <p className="py-4 text-center text-sm text-muted-foreground">Loading more skills…</p>
-          )}
-          {!q && !isStaticPage && allSkills.length > PAGE_SIZE && status !== 'Exhausted' && (
-            <Link
-              to="/skills"
-              search={{ page: 2 }}
-              className={cn(buttonVariants({ variant: 'outline' }), 'self-center')}
-            >
-              Next page
-            </Link>
-          )}
-          {isStaticPage && (
-            <nav aria-label="Pagination" className="flex items-center justify-center gap-3 pt-2">
-              {currentPage > 1 && (
-                <Link
-                  to="/skills"
-                  search={currentPage === 2 ? {} : { page: currentPage - 1 }}
-                  className={buttonVariants({ variant: 'outline' })}
-                >
-                  Previous page
-                </Link>
-              )}
-              <span className="text-sm text-muted-foreground tabular-nums">
-                Page {currentPage} of {totalPages}
-              </span>
-              {currentPage < totalPages && (
-                <Link
-                  to="/skills"
-                  search={{ page: currentPage + 1 }}
-                  className={buttonVariants({ variant: 'outline' })}
-                >
-                  Next page
-                </Link>
-              )}
-            </nav>
-          )}
-        </div>
-      </section>
+        <WheelScrollUnder aria-label="All skills">
+          {/* From `md` it's as wide as a row's hover, and its icon lines up with the avatars. */}
+          <ScrollUnderBar className="md:-mx-3">
+            <SkillsSearch q={q} />
+          </ScrollUnderBar>
+          <ScrollUnderContent aria-busy={!isStaticPage && (loading || status === 'LoadingMore')}>
+            <SkillGrid skills={pageSkills} query={q} />
+            {!isStaticPage && <div ref={sentinel} aria-hidden />}
+            {!isStaticPage && status === 'LoadingMore' && (
+              <p className="py-4 text-center text-sm text-muted-foreground">Loading more skills…</p>
+            )}
+            {!q && !isStaticPage && allSkills.length > PAGE_SIZE && status !== 'Exhausted' && (
+              <Link
+                to="/skills"
+                search={{ page: 2 }}
+                className={cn(buttonVariants({ variant: 'outline' }), 'self-center')}
+              >
+                Next page
+              </Link>
+            )}
+            {isStaticPage && (
+              <nav aria-label="Pagination" className="flex items-center justify-center gap-3 pt-2">
+                {currentPage > 1 && (
+                  <Link
+                    to="/skills"
+                    search={currentPage === 2 ? {} : { page: currentPage - 1 }}
+                    className={buttonVariants({ variant: 'outline' })}
+                  >
+                    Previous page
+                  </Link>
+                )}
+                <span className="text-sm text-muted-foreground tabular-nums">
+                  Page {currentPage} of {totalPages}
+                </span>
+                {currentPage < totalPages && (
+                  <Link
+                    to="/skills"
+                    search={{ page: currentPage + 1 }}
+                    className={buttonVariants({ variant: 'outline' })}
+                  >
+                    Next page
+                  </Link>
+                )}
+              </nav>
+            )}
+          </ScrollUnderContent>
+        </WheelScrollUnder>
+      </div>
     </PageWithPicks>
+  )
+}
+
+/** The page's search. Searching from down the list goes back up to the new results' first row. */
+function SkillsSearch({ q }: { q: string }) {
+  const navigate = Route.useNavigate()
+  const { actions } = useScrollUnder()
+  return (
+    <UrlSkillSearch
+      id={SKILLS_SEARCH_ID}
+      value={q}
+      hotkey="/"
+      onChange={(value) => {
+        actions.scrollToStart()
+        void navigate({
+          search: value ? { q: value } : {},
+          replace: true,
+          resetScroll: false,
+        })
+      }}
+      className="bg-card md:px-3"
+    />
   )
 }
 
