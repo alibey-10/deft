@@ -28,6 +28,7 @@ import {
   downloadCommand,
   getBrandGuide,
   getBrandGuideGroup,
+  guideOrigin,
   relatedBrandGuides,
   resolveGuideUrl,
   savedAs,
@@ -63,6 +64,10 @@ export const Route = createFileRoute('/design-md/$slug')({
       title: `${name}: ${guide.covers} - Deft`,
       description: guide.summary,
       path,
+      image: {
+        path: `/og${path}.png`,
+        alt: `${name}, from ${guideOrigin(guide)}, with the opening of the file`,
+      },
       structuredData: [
         breadcrumbs([
           { name: 'DESIGN.md', path: '/design-md' },

@@ -23,11 +23,13 @@ export function slashName({ name, pathSlug }: { name: string; pathSlug: string }
   return `/${/^[\w.-]+$/.test(name) ? name : pathSlug.split('/').at(-1)}`
 }
 
-/** Advance widths of Hanken Grotesk 500 in thousandths of an em, for the characters in a slug. */
+/** Advance widths of Hanken Grotesk 500 in thousandths of an em, for the characters in a name. */
 const WIDTHS = new Map(
   Object.entries({
     ij: 232,
     '.': 240,
+    I: 252,
+    ' ': 260,
     l: 269,
     '-': 327,
     f: 339,
@@ -36,24 +38,36 @@ const WIDTHS = new Map(
     '/': 419,
     _: 434,
     sz: 472,
+    L: 498,
     gc: 519,
     vxy: 527,
     aek: 542,
     hnu: 553,
+    JP: 557,
     '0123456789': 560,
+    FS: 568,
     o: 575,
     bdpq: 583,
+    ET: 586,
+    RBYZ: 610,
+    AKXUV: 661,
+    DHN: 683,
+    CG: 732,
+    OQ: 778,
     w: 750,
     m: 833,
+    M: 845,
+    W: 964,
   }).flatMap(([chars, width]) => Array.from(chars, (char) => [char, width] as const)),
 )
-/** For capitals, which are rare in a slug: wider than most of them. */
+/** For any other character: wider than most of them. */
 const WIDE = 760
 
 export const NAME_TRACKING = -0.035
 export const NAME_WIDTH = 572
 
-const measure = (text: string, size: number) =>
+/** About how wide a line of a name is, in pixels. */
+export const measure = (text: string, size: number) =>
   Array.from(text).reduce(
     (sum, char) => sum + (WIDTHS.get(char) ?? WIDE) / 1000 + NAME_TRACKING,
     0,
