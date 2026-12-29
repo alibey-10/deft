@@ -397,6 +397,10 @@ A terminal-like panel on the slab, in mono, joined to the booking form it is fix
 
 Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. On `/skills` only the headline's last word moves by itself: the picks play while they're pointed at or focused. The intro folds away while a search is on. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them.
 
+### Link previews
+
+A 1200 × 630 card on the reading sheet's cotton paper, always light. A skill's card has its name with a slash, as typed in an agent, over its author, halfway between the wordmark and the domain. Beside them the opening of the skill's own file sits in the selection frame. The frame's label is its top left corner, so that corner has no handle. The name goes from 96px down to 48px as it gets longer and breaks after hyphens. `/og/skills/` draws the card on request. Every other page shares `public/og.png`: the homepage's headline beside a wall of skill sheets, one of them framed.
+
 ## Do's and Don'ts
 
 ### Do:

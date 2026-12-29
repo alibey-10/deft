@@ -18,18 +18,22 @@ export const breadcrumbs = (crumbs: Crumb[]) => ({
 /**
  * Head tags for a page with its own title: the title and description, repeated for link previews,
  * the page's canonical URL, optional robots directive, and structured data (schema.org nodes).
+ * Pages without an `image` of their own share the site's, set in the root route.
  */
 export function pageHead({
   title,
   description,
   path,
   robots,
+  image,
   structuredData = [],
 }: {
   title: string
   description: string
   path: string
   robots?: string
+  /** Link preview image, 1200 × 630 PNG like the site's. */
+  image?: { path: string; alt: string }
   structuredData?: object[]
 }) {
   const url = absoluteUrl(path)
@@ -43,6 +47,14 @@ export function pageHead({
       { property: 'og:description', content: description },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
+      ...(image
+        ? [
+            { property: 'og:image', content: absoluteUrl(image.path) },
+            { property: 'og:image:alt', content: image.alt },
+            { name: 'twitter:image', content: absoluteUrl(image.path) },
+            { name: 'twitter:image:alt', content: image.alt },
+          ]
+        : []),
       ...(structuredData.length > 0
         ? [
             {

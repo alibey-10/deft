@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://usedeft.dev">
-    <img src="public/og.png" alt="Deft: UI Skills Directory with a built-in AI assistant" width="720">
+    <img src="public/og.png" alt="Deft: Teach your agent good design. Design skills for coding agents" width="720">
   </a>
 </p>
 
