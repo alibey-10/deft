@@ -19,6 +19,8 @@ import { linkClass } from '#/lib/link-class.ts'
 import { breadcrumbs, pageHead } from '#/lib/page-head.ts'
 
 const PAGE_SIZE = 20
+/** Scroll distance, in px, over which the stuck search field's shadow comes in. */
+const SHADOW_RAMP = 48
 
 const validateSkillsListSearch = (
   search: Record<string, unknown>,
@@ -116,13 +118,31 @@ function SkillsPage() {
 
   const section = useRef<HTMLElement>(null)
   const field = useRef<HTMLDivElement>(null)
+  /** How far, in px, the list has scrolled under the stuck field. */
+  const scrolledUnder = () =>
+    section.current && field.current
+      ? field.current.getBoundingClientRect().top - section.current.getBoundingClientRect().top
+      : 0
   /** Searching from down the list brings the new results' first row up under the stuck field. */
   const scrollToResults = () => {
-    if (!section.current || !field.current) return
-    const past =
-      field.current.getBoundingClientRect().top - section.current.getBoundingClientRect().top
+    const past = scrolledUnder()
     if (past > 0) window.scrollBy({ top: -past, behavior: 'instant' })
   }
+
+  // The field's shadow comes in as the list starts to pass under it. The 8px is the section's top
+  // padding while a search is on, when the field is at rest.
+  useEffect(() => {
+    let shown = ''
+    const update = () => {
+      const strength = Math.min(1, Math.max(0, (scrolledUnder() - 8) / SHADOW_RAMP)).toFixed(3)
+      if (strength === shown) return
+      shown = strength
+      field.current?.style.setProperty('--strength', strength)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   return (
     <PageWithPicks>
@@ -149,12 +169,13 @@ function SkillsPage() {
           q && 'lg:pt-2',
         )}
       >
-        {/* Rows scroll under the field, so it's opaque and brings the page's colour with it: solid up
-            to the header, fading out just below. From `md` the field is as wide as a row's hover, and
-            its icon lines up with the avatars. */}
+        {/* Rows sink as they scroll under the field (styles.css), so it's opaque and covers the gap up
+            to the header too. From `md` it's as wide as a row's hover, and its icon lines up with
+            the avatars. */}
         <div
           ref={field}
-          className="sticky top-18 z-16 md:-mx-3 before:pointer-events-none before:absolute before:-inset-x-4 before:-inset-y-4 md:before:-inset-x-1 before:-z-10 before:bg-linear-to-b before:from-background before:from-[calc(100%-1rem)] before:to-transparent"
+          data-slot="skills-search"
+          className="sticky top-18 z-16 rounded-lg before:pointer-events-none before:absolute before:-inset-x-4 before:-top-4 before:bottom-2 before:-z-10 before:bg-background md:-mx-3 md:before:-inset-x-1"
         >
           <UrlSkillSearch
             id={SKILLS_SEARCH_ID}
@@ -173,8 +194,9 @@ function SkillsPage() {
         </div>
         <div
           aria-busy={!isStaticPage && (loading || status === 'LoadingMore')}
-          // Links reached with the keyboard stop below the stuck field, not behind it.
-          className="flex flex-col gap-4 [&_a]:scroll-mt-36"
+          data-slot="skills-list"
+          // Links reached with the keyboard stop below the stuck field, clear of the sinking rows.
+          className="flex flex-col gap-4 [&_a]:scroll-mt-40"
         >
           <SkillGrid skills={pageSkills} query={q} />
           {!isStaticPage && <div ref={sentinel} aria-hidden />}

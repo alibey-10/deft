@@ -323,7 +323,7 @@ Compact and plain. Most are 32px high with 14px text and an 8px radius.
 Fields have a visible edge and turn red on focus.
 
 - **Input:** 32px high, 8px radius, Input-coloured border, same focus ring as buttons. Errors use Destructive.
-- **Search:** 48px high with 16px text, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right. On `/skills` it sticks 16px below the header, and rows fade out under it. From 48rem it is as wide as a row's hover there.
+- **Search:** 48px high with 16px text, on Card, with a hairline and the Field shadow. Focus gives a Redline border and a thin ring. A mono hint sits at the right. On `/skills` it sticks 16px below the header, and rows sink under it: over the last 56px they shrink to 93%, dim to 40% and blur by just under 1px. The field casts a soft shadow on them. From 48rem it is as wide as a row's hover there.
 - **Sidebar filter:** one underline instead of a box. It thickens to 2px of Redline on focus.
 - **Closing input:** display-size type on a 3px white underline. The underline doubles on focus.
 
@@ -395,7 +395,7 @@ A terminal-like panel on the slab, in mono, joined to the booking form it is fix
 
 ### Motion
 
-Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. On `/skills` only the headline's last word moves by itself: the picks play while they're pointed at or focused. The intro folds away while a search is on. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them.
+Movement uses `cubic-bezier(0.2, 0, 0, 1)`. Fades use plain `ease-out`. Pages leave in 100ms, then enter with an 8px rise over 250ms. Small state changes take about 150ms. On `/skills` only the headline's last word moves by itself: the picks play while they're pointed at or focused. The intro folds away while a search is on. With reduced motion, the hero opening, pull-back, topic acts, typed examples, closing reveal and page rise are turned off. The file wall is shown as it ends up. The wipe and scan still follow scrolling, because the reader drives them. Rows on `/skills` stop sinking under the search field, which keeps its shadow.
 
 ### Link previews
 
