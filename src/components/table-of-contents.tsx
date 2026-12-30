@@ -7,7 +7,7 @@ import { clamp } from '#/hooks/use-toc.ts'
 import type { TocEntry } from '#/lib/skill-content.ts'
 
 const ITEM = 32 // px row height, and the drag distance for one row
-const FLAT = 80 // px either side of centre that stays flat: about five rows in all
+const FLAT = 144 // px either side of centre that stays flat: about nine rows in all
 const CURL = 72 // px radius of the bend at each edge: two or three rows roll over it
 const HALF = FLAT + CURL
 const HEIGHT = 2 * HALF

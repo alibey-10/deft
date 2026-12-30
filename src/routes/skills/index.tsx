@@ -13,6 +13,12 @@ import { PageIntro } from '#/components/site-header.tsx'
 import { SkillGrid } from '#/components/skill-card.tsx'
 import { UrlSkillSearch, validateSkillSearch } from '#/components/skill-search.tsx'
 import { buttonVariants } from '#/components/ui/button.tsx'
+import {
+  ScrollUnderBar,
+  ScrollUnderContent,
+  WheelScrollUnder,
+  useScrollUnder,
+} from '#/components/ui/scroll-under.tsx'
 import { SKILLS_SEARCH_ID, useSkillsSearchHotkey } from '#/hooks/use-nav-hotkeys.ts'
 import { useDirectory, type Author, type RegistrySkill, type TopicSlug } from '#/lib/directory.ts'
 import { linkClass } from '#/lib/link-class.ts'
@@ -64,7 +70,6 @@ let lastList: { q: string; skills: RegistrySkill[] } | undefined
 
 function SkillsPage() {
   const { q = '', page } = Route.useSearch()
-  const navigate = Route.useNavigate()
   const { allSkills } = useDirectory()
   useSkillsSearchHotkey()
   const [remembered] = useState(() => lastList)
@@ -131,67 +136,83 @@ function SkillsPage() {
       {q && <h1 className="sr-only">Design skills matching “{q}”</h1>}
 
       {/* Without the intro, the field takes the page's top line. */}
-      <section
-        aria-label="All skills"
+      <div
         className={cn(
-          'flex flex-col gap-6 transition-[padding] duration-200 ease-out motion-reduce:transition-none',
+          'transition-[padding] duration-200 ease-out motion-reduce:transition-none',
           q && 'lg:pt-2',
         )}
       >
-        <UrlSkillSearch
-          id={SKILLS_SEARCH_ID}
-          value={q}
-          hotkey="/"
-          onChange={(value) =>
-            navigate({ search: value ? { q: value } : {}, replace: true, resetScroll: false })
-          }
-        />
-        <div
-          aria-busy={!isStaticPage && (loading || status === 'LoadingMore')}
-          className="flex flex-col gap-4"
-        >
-          <SkillGrid skills={pageSkills} query={q} />
-          {!isStaticPage && <div ref={sentinel} aria-hidden />}
-          {!isStaticPage && status === 'LoadingMore' && (
-            <p className="py-4 text-center text-sm text-muted-foreground">Loading more skills…</p>
-          )}
-          {!q && !isStaticPage && allSkills.length > PAGE_SIZE && status !== 'Exhausted' && (
-            <Link
-              to="/skills"
-              search={{ page: 2 }}
-              className={cn(buttonVariants({ variant: 'outline' }), 'self-center')}
-            >
-              Next page
-            </Link>
-          )}
-          {isStaticPage && (
-            <nav aria-label="Pagination" className="flex items-center justify-center gap-3 pt-2">
-              {currentPage > 1 && (
-                <Link
-                  to="/skills"
-                  search={currentPage === 2 ? {} : { page: currentPage - 1 }}
-                  className={buttonVariants({ variant: 'outline' })}
-                >
-                  Previous page
-                </Link>
-              )}
-              <span className="text-sm text-muted-foreground tabular-nums">
-                Page {currentPage} of {totalPages}
-              </span>
-              {currentPage < totalPages && (
-                <Link
-                  to="/skills"
-                  search={{ page: currentPage + 1 }}
-                  className={buttonVariants({ variant: 'outline' })}
-                >
-                  Next page
-                </Link>
-              )}
-            </nav>
-          )}
-        </div>
-      </section>
+        <WheelScrollUnder aria-label="All skills">
+          {/* From `md` it's as wide as a row's hover, and its icon lines up with the avatars. */}
+          <ScrollUnderBar className="md:-mx-3">
+            <SkillsSearch q={q} />
+          </ScrollUnderBar>
+          <ScrollUnderContent aria-busy={!isStaticPage && (loading || status === 'LoadingMore')}>
+            <SkillGrid skills={pageSkills} query={q} />
+            {!isStaticPage && <div ref={sentinel} aria-hidden />}
+            {!isStaticPage && status === 'LoadingMore' && (
+              <p className="py-4 text-center text-sm text-muted-foreground">Loading more skills…</p>
+            )}
+            {!q && !isStaticPage && allSkills.length > PAGE_SIZE && status !== 'Exhausted' && (
+              <Link
+                to="/skills"
+                search={{ page: 2 }}
+                className={cn(buttonVariants({ variant: 'outline' }), 'self-center')}
+              >
+                Next page
+              </Link>
+            )}
+            {isStaticPage && (
+              <nav aria-label="Pagination" className="flex items-center justify-center gap-3 pt-2">
+                {currentPage > 1 && (
+                  <Link
+                    to="/skills"
+                    search={currentPage === 2 ? {} : { page: currentPage - 1 }}
+                    className={buttonVariants({ variant: 'outline' })}
+                  >
+                    Previous page
+                  </Link>
+                )}
+                <span className="text-sm text-muted-foreground tabular-nums">
+                  Page {currentPage} of {totalPages}
+                </span>
+                {currentPage < totalPages && (
+                  <Link
+                    to="/skills"
+                    search={{ page: currentPage + 1 }}
+                    className={buttonVariants({ variant: 'outline' })}
+                  >
+                    Next page
+                  </Link>
+                )}
+              </nav>
+            )}
+          </ScrollUnderContent>
+        </WheelScrollUnder>
+      </div>
     </PageWithPicks>
+  )
+}
+
+/** The page's search. Searching from down the list goes back up to the new results' first row. */
+function SkillsSearch({ q }: { q: string }) {
+  const navigate = Route.useNavigate()
+  const { actions } = useScrollUnder()
+  return (
+    <UrlSkillSearch
+      id={SKILLS_SEARCH_ID}
+      value={q}
+      hotkey="/"
+      onChange={(value) => {
+        actions.scrollToStart()
+        void navigate({
+          search: value ? { q: value } : {},
+          replace: true,
+          resetScroll: false,
+        })
+      }}
+      className="bg-card md:px-3"
+    />
   )
 }
 

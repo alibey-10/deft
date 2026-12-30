@@ -17,6 +17,7 @@
 @import './styles/home-topics.css';
 @import './styles/home-agent.css';
 @import './styles/design-md.css';
+@import './styles/scroll-under.css';
 
 @source '../node_modules/streamdown/dist/*.js';
 @source '../node_modules/@streamdown/code/dist/*.js';
