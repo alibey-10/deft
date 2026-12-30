@@ -851,9 +851,17 @@ body {
     0 8px 22px var(--sheet-shade);
 }
 
-/* The header stays live through a page transition, so its colour eases along with the page. */
+/* The header stays live through a page transition, so its colour and alignment ease along with the page. */
 :root:active-view-transition [data-slot='site-header'] {
-  transition: background-color 200ms ease-out;
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+:root:active-view-transition [data-slot='site-header-row'] {
+  transition:
+    max-width 260ms var(--page-ease),
+    padding-inline 260ms var(--page-ease);
 }
 
 /*
@@ -917,8 +925,9 @@ body {
 /*
  * Page transitions (lib/page-transition.ts). The frame of the site (header, sidebar, editor's
  * picks) is captured apart from the page, so it holds still while the content hands over: the old
- * page clears quickly, the new one fades in over a short rise. Going back, it settles down instead,
- * and between pages of the same level (topic to topic) it only fades.
+ * page clears quickly, the new one fades in over a short rise. Going back, it settles down instead;
+ * between header pages it slides horizontally following their left-to-right order; and between other
+ * pages of the same level (topic to topic) it only fades.
  * A skill's name or an author's avatar travels between its row and its page.
  *
  * Fades run on the mild built-in `ease-out`: on the steep curve the movement uses, a page would be
@@ -938,8 +947,10 @@ body {
 
 :root {
   --page-shift: 8px;
+  --page-slide: 1;
   --page-ease: cubic-bezier(0.2, 0, 0, 1);
   --page-leave: page-fade-out 100ms ease-out both;
+  --page-leave-motion: none;
   --page-rise: page-rise 250ms var(--page-ease) 50ms both;
   --page-enter: page-fade-in 200ms ease-out 50ms both;
 }
@@ -952,19 +963,35 @@ body {
   --page-rise: none;
 }
 
+:root:active-view-transition-type(header) {
+  --page-leave: page-fade-out 120ms ease-out both;
+  --page-leave-motion: page-slide-out 120ms ease-out both;
+  --page-enter: page-fade-in 200ms ease-out 40ms both;
+  --page-rise: page-slide-in 260ms var(--page-ease) 40ms both;
+}
+
+:root:active-view-transition-type(header-back) {
+  --page-slide: -1;
+}
+
 /* Shows between the two pages; without it the browser's own white would, even in dark mode. */
 ::view-transition {
   background: var(--background);
 }
 
 ::view-transition-old(root) {
-  animation: var(--page-leave);
+  animation: var(--page-leave), var(--page-leave-motion);
   mix-blend-mode: normal;
 }
 
 ::view-transition-new(root) {
   animation: var(--page-enter), var(--page-rise);
   mix-blend-mode: normal;
+}
+
+/* Keep the sticky header above transitioning content, sidebar and editor picks. */
+::view-transition-group(site-header) {
+  z-index: 20;
 }
 
 /* The same element before and after, so there is nothing to blend: show the live one at once. */
@@ -980,6 +1007,18 @@ body {
   display: none;
 }
 
+/* Only one of the two pages has the sidebar, so it comes and goes with that page. */
+::view-transition-old(directory-sidebar):only-child {
+  display: block;
+  animation: var(--page-leave), var(--page-leave-motion);
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(directory-sidebar):only-child {
+  animation: var(--page-enter), var(--page-rise);
+  mix-blend-mode: normal;
+}
+
 ::view-transition-group(editor-picks),
 ::view-transition-old(editor-picks),
 ::view-transition-new(editor-picks) {
@@ -989,11 +1028,13 @@ body {
 
 /* Only one of the two pages has the deck, so it comes and goes with that page. */
 ::view-transition-old(editor-picks):only-child {
-  animation: var(--page-leave);
+  animation: var(--page-leave), var(--page-leave-motion);
+  mix-blend-mode: normal;
 }
 
 ::view-transition-new(editor-picks):only-child {
   animation: var(--page-enter), var(--page-rise);
+  mix-blend-mode: normal;
 }
 
 /* The further it travels, the longer it takes (page-transition.ts). */
@@ -1026,9 +1067,27 @@ body {
   }
 }
 
+@keyframes page-slide-out {
+  to {
+    transform: translateX(calc(var(--page-slide) * -10px));
+  }
+}
+
+@keyframes page-slide-in {
+  from {
+    transform: translateX(calc(var(--page-slide) * 18px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root,
+  :root:active-view-transition-type(header) {
+    --page-leave-motion: none;
     --page-rise: none;
+  }
+
+  :root:active-view-transition [data-slot='site-header-row'] {
+    transition: none;
   }
 
   ::view-transition-group(*) {

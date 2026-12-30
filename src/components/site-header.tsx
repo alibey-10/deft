@@ -57,7 +57,7 @@ export function SiteHeader() {
 
   return (
     <header data-slot="site-header" className="sticky top-0 z-20 border-b bg-background">
-      <div className={row}>
+      <div data-slot="site-header-row" className={row}>
         <div className="flex items-center gap-7">
           <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
             <DeftLogo className="h-[1.125rem] w-auto" />

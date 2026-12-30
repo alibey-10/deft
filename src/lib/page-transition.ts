@@ -70,9 +70,45 @@ function clearMorph() {
   morph = undefined
 }
 
+/** Top-level pages linked in the site header (`components/site-header.tsx`), left to right. */
+export const HEADER_ROUTES = ['/', '/skills', '/design-md', '/docs/mcp', '/ask'] as const
+
+/** Lowercases a pathname and removes a single trailing slash (except for `/`). */
+export function normalizePathname(pathname: string): string {
+  const lower = pathname.toLowerCase()
+  return lower.length > 1 && lower.endsWith('/') ? lower.slice(0, -1) : lower
+}
+
+/** Position of a pathname in `HEADER_ROUTES`, or `-1` when it is not a header page. */
+export function headerRouteIndex(pathname: string): number {
+  const path = normalizePathname(pathname)
+  return HEADER_ROUTES.indexOf(path as (typeof HEADER_ROUTES)[number])
+}
+
 /** How deep a page sits: the sections, then a topic or an author, then a skill. */
-const levelOf = ({ pathname }: ParsedLocation) =>
-  pathname.startsWith('/skills/') ? 2 : pathname.split('/').filter(Boolean).length > 1 ? 1 : 0
+export function levelOf(pathname: string): number {
+  const path = normalizePathname(pathname)
+  if (headerRouteIndex(path) !== -1) return 0
+  return path.startsWith('/skills/') ? 2 : path.split('/').filter(Boolean).length > 1 ? 1 : 0
+}
+
+/** Picks the view transition type(s) for moving from one pathname to another. */
+export function resolveTransitionTypes(
+  fromPathname: string,
+  toPathname: string,
+  isBack: boolean,
+): string[] {
+  const fromHeader = headerRouteIndex(fromPathname)
+  const toHeader = headerRouteIndex(toPathname)
+  if (fromHeader !== -1 && toHeader !== -1 && fromHeader !== toHeader) {
+    return toHeader > fromHeader ? ['header', 'header-forward'] : ['header', 'header-back']
+  }
+
+  // Side by side, like two topics in the sidebar: neither is further in, so nothing should slide.
+  if (levelOf(fromPathname) === levelOf(toPathname)) return ['lateral']
+
+  return [isBack ? 'back' : 'forward']
+}
 
 /** `location.pathname` in the form `data-morph` uses. */
 const morphPath = (location: ParsedLocation) => location.pathname.toLowerCase()
@@ -86,10 +122,15 @@ const types: Exclude<ViewTransitionOptions['types'], Array<string>> = ({
   clearMorph()
   // Searching, sorting and switching a skill's file change the page in place.
   if (!fromLocation || !pathChanged) return false
+  if (normalizePathname(fromLocation.pathname) === normalizePathname(toLocation.pathname)) {
+    return false
+  }
   if (gestureKey && gestureKey === stateOf(toLocation).__TSR_key) return false
-  // The command palette is still fading out over the page: that covers the change, and the header
-  // and sidebar, captured on their own, would show through it.
-  if (document.querySelector('[data-slot=dialog-overlay]')) return false
+  // The command palette or mobile menu drawer is still fading out over the page: that covers the
+  // change, and the header and sidebar, captured on their own, would show through it.
+  if (document.querySelector('[data-slot=dialog-overlay], [data-slot=drawer-overlay]')) {
+    return false
+  }
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // Into a page from its row, or back out of a page to its row.
@@ -101,11 +142,8 @@ const types: Exclude<ViewTransitionOptions['types'], Array<string>> = ({
     }
   }
 
-  // Side by side, like two topics in the sidebar: neither is further in, so nothing should slide.
-  if (levelOf(fromLocation) === levelOf(toLocation)) return ['lateral']
-
   const back = (stateOf(toLocation).__TSR_index ?? 0) < (stateOf(fromLocation).__TSR_index ?? 0)
-  return [back ? 'back' : 'forward']
+  return resolveTransitionTypes(fromLocation.pathname, toLocation.pathname, back)
 }
 
 /**
