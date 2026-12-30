@@ -410,6 +410,8 @@ A 1200 × 630 card on the reading sheet's cotton paper, always light. A skill's 
 
 A brand's card under `/design-md` has the same layout. The title is always two lines, the brand over “DESIGN.md” or “brand guidelines”, at 96px or the largest size both fit. Under it are the logo and the site the file is from, such as “From vercel.com”. Only the logo has the brand's colors, so the card never looks like the brand made it. White logos get a faint ring. The label is the name the file is saved under, and the text starts at its first heading. The list page's card is a wall of real files beside “DESIGN.md examples”, with Clerk's framed. It shows files, not a grid of logos, which would look like a list of customers. `/og/design-md/` and `/og/design-md.png` draw them on request.
 
+The card of `/skills` has the page's headline beside its list, turned like the wheel the rows roll on, but seen whole. `/frontend-design` faces the reader in the frame, which has no label because it would cover the row above, so all four corners have handles. The rows are real skills, each by a different author, with spares for any that leave the directory. `/og/skills.png` draws it on request.
+
 Every other page shares `public/og.png`: the homepage's headline beside a wall of skill sheets, one of them framed.
 
 ## Do's and Don'ts

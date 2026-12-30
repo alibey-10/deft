@@ -154,7 +154,7 @@ export const drawPaper = (children: ReactNode) => (
   </div>
 )
 
-/** What the card is about, halfway between the wordmark and the domain, over who it's from. */
+/** What the card is about, halfway between the wordmark and the domain, over who it's from, if anyone. */
 export const drawTitle = ({
   size,
   lines,
@@ -162,7 +162,7 @@ export const drawTitle = ({
 }: {
   size: number
   lines: string[]
-  credit: ReactNode
+  credit?: ReactNode
 }) => (
   <div
     style={{
@@ -191,17 +191,19 @@ export const drawTitle = ({
         </div>
       ))}
     </div>
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        marginTop: 32,
-        fontSize: 32,
-        letterSpacing: '-0.01em',
-      }}
-    >
-      {credit}
-    </div>
+    {credit && (
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          marginTop: 32,
+          fontSize: 32,
+          letterSpacing: '-0.01em',
+        }}
+      >
+        {credit}
+      </div>
+    )}
   </div>
 )
 
@@ -276,23 +278,24 @@ export const drawCredit = (avatar: ReactNode, text: string) => (
 type Box = { left: number; top: number; width: number; height: number }
 
 /**
- * The selection frame. The label is its top left corner, so that corner has no handle. The bottom
- * handles are only drawn when they would be on the card.
+ * The selection frame. A label is its top left corner, so that corner only has a handle without
+ * one. The bottom handles are only drawn when they would be on the card.
  */
 export function drawFrame({
   box,
   label,
-  padding,
+  padding = 0,
   children,
 }: {
   box: Box
-  label: string
-  padding: string
-  children: ReactNode
+  label?: string
+  padding?: string | number
+  children?: ReactNode
 }) {
   const [left, right] = [box.left, box.left + box.width - FRAME_LINE]
   const [top, bottom] = [box.top, box.top + box.height - FRAME_LINE]
   const corners = [
+    ...(label ? [] : [[left, top]]),
     [right, top],
     ...(bottom < CARD.height
       ? [
@@ -320,28 +323,30 @@ export function drawFrame({
       >
         {children}
       </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: box.left,
-          top: box.top + FRAME_LINE - LABEL_HEIGHT,
-          display: 'flex',
-          alignItems: 'center',
-          maxWidth: box.width - HANDLE,
-          height: LABEL_HEIGHT,
-          padding: '0 14px',
-          overflow: 'hidden',
-          backgroundColor: REDLINE_FIELD,
-          color: '#ffffff',
-          fontFamily: 'Fragment Mono',
-          // From 29 characters on, a label at the usual size is wider than the frame around a file.
-          fontSize: label.length > 28 ? 21 : 24,
-          fontWeight: 400,
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {label}
-      </div>
+      {label && (
+        <div
+          style={{
+            position: 'absolute',
+            left: box.left,
+            top: box.top + FRAME_LINE - LABEL_HEIGHT,
+            display: 'flex',
+            alignItems: 'center',
+            maxWidth: box.width - HANDLE,
+            height: LABEL_HEIGHT,
+            padding: '0 14px',
+            overflow: 'hidden',
+            backgroundColor: REDLINE_FIELD,
+            color: '#ffffff',
+            fontFamily: 'Fragment Mono',
+            // From 29 characters on, a label at the usual size is wider than the frame around a file.
+            fontSize: label.length > 28 ? 21 : 24,
+            fontWeight: 400,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {label}
+        </div>
+      )}
       {corners.map(([x, y]) => (
         <div
           key={`${x} ${y}`}

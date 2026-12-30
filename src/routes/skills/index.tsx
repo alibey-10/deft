@@ -51,6 +51,10 @@ export const Route = createFileRoute('/skills/')({
         'Search every UI and design skill for coding agents on Deft. Read each SKILL.md in full, see who wrote it, and copy its install command.',
       path: match.search.page ? `/skills?page=${match.search.page}` : '/skills',
       robots: match.search.q || match.search.page ? 'noindex, follow' : undefined,
+      image: {
+        path: '/og/skills.png',
+        alt: 'Design skills for coding agents, beside a wheel of skills with /frontend-design picked',
+      },
       structuredData: [breadcrumbs([{ name: 'Skills', path: '/skills' }])],
     }),
   // Only the initial load waits for the first page. Typing a search fetches in the component,
