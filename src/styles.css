@@ -33,7 +33,7 @@
  */
 :root {
   color-scheme: light;
-  /* The homepage's side margin, shared by its header and sections. */
+  /* The homepage's side margin, shared by its sections. */
   --gutter: clamp(1rem, 2.8vw, 2.5rem);
   --paper: #fafaf9;
   --ink: #1c2030;
@@ -851,17 +851,11 @@ body {
     0 8px 22px var(--sheet-shade);
 }
 
-/* The header stays live through a page transition, so its colour and alignment ease along with the page. */
+/* The header stays live through a page transition, so its colour eases along with the page. */
 :root:active-view-transition [data-slot='site-header'] {
   transition:
     background-color 200ms ease-out,
     border-color 200ms ease-out;
-}
-
-:root:active-view-transition [data-slot='site-header-row'] {
-  transition:
-    max-width 260ms var(--page-ease),
-    padding-inline 260ms var(--page-ease);
 }
 
 /*
@@ -1084,10 +1078,6 @@ body {
   :root:active-view-transition-type(header) {
     --page-leave-motion: none;
     --page-rise: none;
-  }
-
-  :root:active-view-transition [data-slot='site-header-row'] {
-    transition: none;
   }
 
   ::view-transition-group(*) {
