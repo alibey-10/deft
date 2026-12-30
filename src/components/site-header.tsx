@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { cn } from 'cn'
-import { Link, useLocation, useMatch } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowUpRight01Icon,
@@ -48,16 +48,9 @@ const xLink = { href: 'https://x.com/alibey_10', label: 'Ali on X', icon: NewTwi
 
 export function SiteHeader() {
   const [submitting, setSubmitting] = useState(false)
-  const isHome = useMatch({ from: '/', shouldThrow: false }) !== undefined
-  // Lines up with whatever is under it: the homepage's sections or the directory's columns.
-  const row = cn(
-    'mx-auto flex h-14 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]',
-    isHome ? 'max-w-[100rem] px-(--gutter)' : 'max-w-page px-4 lg:px-6',
-  )
-
   return (
     <header data-slot="site-header" className="sticky top-0 z-20 border-b bg-background">
-      <div data-slot="site-header-row" className={row}>
+      <div className="mx-auto flex h-14 max-w-page items-center justify-between gap-4 px-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-6">
         <div className="flex items-center gap-7">
           <Link to="/" aria-label="Deft, home" className="-mx-1 rounded-sm px-1 py-2">
             <DeftLogo className="h-[1.125rem] w-auto" />
@@ -116,10 +109,7 @@ export function SiteHeader() {
           <Divider />
           <IconLinks links={[xLink]} />
         </div>
-        <MobileMenu
-          margin={isHome ? 'px-(--gutter)' : 'px-4'}
-          onSubmitSkill={() => setSubmitting(true)}
-        />
+        <MobileMenu onSubmitSkill={() => setSubmitting(true)} />
       </div>
       <NavigationProgress />
     </header>
@@ -130,14 +120,7 @@ export function SiteHeader() {
  * The header's links, behind one button, where the header's own links don't fit
  * (below `lg`): a drawer from the bottom of the screen, near the thumb.
  */
-function MobileMenu({
-  margin,
-  onSubmitSkill,
-}: {
-  /** The header's own side margin, so the links line up with the page. */
-  margin: string
-  onSubmitSkill: () => void
-}) {
+function MobileMenu({ onSubmitSkill }: { onSubmitSkill: () => void }) {
   const [open, setOpen] = useState(false)
   // A dialog picked in the menu opens once the menu has gone, so the two never hold focus at once.
   const next = useRef<() => void>(undefined)
@@ -179,12 +162,7 @@ function MobileMenu({
         <HugeiconsIcon icon={Menu01Icon} aria-hidden className="size-5" />
       </DrawerTrigger>
       <DrawerContent>
-        <div
-          className={cn(
-            'flex flex-col gap-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
-            margin,
-          )}
-        >
+        <div className="flex flex-col gap-3 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <div className="flex flex-col">
             <DrawerTitle className="sr-only">Menu</DrawerTitle>
             <DrawerClose

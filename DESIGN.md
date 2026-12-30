@@ -255,7 +255,7 @@ One sans does everything. Size and tight tracking carry the voice, not extra wei
 
 ## Layout
 
-Directory pages sit in a 112rem container (`max-w-page`) with a side margin of 1rem, or 1.5rem from 64rem. The homepage has its own: a 100rem container with `--gutter`, `clamp(1rem, 2.8vw, 2.5rem)`. Its sections run edge to edge, but their text keeps to that container. The header lines up with whichever page is under it.
+Directory pages and the header sit in a 112rem container (`max-w-page`) with a side margin of 1rem, or 1.5rem from 64rem, on every page. The homepage has its own: a 100rem container with `--gutter`, `clamp(1rem, 2.8vw, 2.5rem)`. Its sections run edge to edge, but their text keeps to that container.
 
 - **Header:** sticky, 56px plus a hairline. It holds the same links on every page: Design Skills, DESIGN.md, MCP and UI Tools beside the wordmark, search in the middle of the page, and the actions on the right. Search shrinks to its icon and shortcut below 75rem. Below 64rem it holds only the wordmark and a menu button.
 - **Directory pages:** a sticky 16rem sidebar beside the content, from 64rem. The gap is 32px, then `gutter` from 80rem: 48px, growing to 80px past 90rem. The lists of all topics and all authors have no sidebar, since it would repeat them. Both are centered at 64rem in up to three columns. Authors have a search field as wide as the list. Listing pages add a 16rem picks column from 90rem. Before that their content stops at 64rem wide.
