@@ -39,10 +39,12 @@ const nav = [
   { to: '/docs/mcp', label: 'MCP' },
 ] as const
 
-const iconLinks = [
-  { href: 'https://github.com/alibey-10/deft', label: 'Deft on GitHub', icon: GithubIcon },
-  { href: 'https://x.com/alibey_10', label: 'Ali on X', icon: NewTwitterIcon },
-] as const
+const githubLink = {
+  href: 'https://github.com/alibey-10/deft',
+  label: 'Deft on GitHub',
+  icon: GithubIcon,
+}
+const xLink = { href: 'https://x.com/alibey_10', label: 'Ali on X', icon: NewTwitterIcon }
 
 export function SiteHeader() {
   const [submitting, setSubmitting] = useState(false)
@@ -97,12 +99,22 @@ export function SiteHeader() {
           <CommandPalette />
         </div>
         <div className="hidden items-center gap-2 justify-self-end lg:flex">
+          <a
+            href={githubLink.href}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants({ variant: 'default', size: 'sm' }))}
+          >
+            <HugeiconsIcon icon={githubLink.icon} data-icon="inline-start" aria-hidden />
+            Star on GitHub
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
           <SubmitSkillDialog open={submitting} onOpenChange={setSubmitting} />
           <Link to="/ask" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             Ask Deft
           </Link>
           <Divider />
-          <IconLinks />
+          <IconLinks links={[xLink]} />
         </div>
         <MobileMenu
           margin={isHome ? 'px-(--gutter)' : 'px-4'}
@@ -219,7 +231,7 @@ function MobileMenu({
             </ul>
           </section>
           <div className="-mx-3 flex items-center">
-            <IconLinks className="size-11 [&_svg]:size-5" />
+            <IconLinks links={[githubLink, xLink]} className="size-11 [&_svg]:size-5" />
           </div>
         </div>
       </DrawerContent>
@@ -247,14 +259,14 @@ function UiTool({ tool }: { tool: (typeof uiTools)[number] }) {
   )
 }
 
-/** GitHub, X and the theme. */
-function IconLinks({ className }: { className?: string }) {
+/** Links out as bare icons, then the theme. */
+function IconLinks({ links, className }: { links: (typeof githubLink)[]; className?: string }) {
   const { theme, toggleTheme } = useTheme()
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
   const button = cn(buttonVariants({ variant: 'ghost', size: 'icon' }), className)
   return (
     <>
-      {iconLinks.map(({ href, label, icon }) => (
+      {links.map(({ href, label, icon }) => (
         <a
           key={href}
           href={href}

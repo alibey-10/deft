@@ -313,7 +313,7 @@ Compact and plain. Most are 32px high with 14px text and an 8px radius.
 - **Primary:** ink fill, paper text. Hover drops the fill to 80%.
 - **Outline:** paper fill, hairline border. Hover fills with Muted.
 - **Hero actions:** the same buttons, 48px high with 16px text. _Browse all skills_ is Primary. _View on GitHub_ is Ghost, with the GitHub mark. No decoration.
-- **Ghost:** no fill until hover. Used for header actions.
+- **Ghost:** no fill until hover. Used for header actions, except _Star on GitHub_, which is Primary with the GitHub mark at its left.
 - **Secondary, destructive, link:** also available. Destructive is a 10% tint with destructive text.
 - **Closing button:** white fill and ink text on the red field, 48px high. It scales to 0.97 on press.
 - **States:** focus turns the border Redline and adds a 3px ring at 50%. Press moves the button down 1px. Disabled is 50% opacity.
