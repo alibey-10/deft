@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -25,6 +26,7 @@ import {
   useMotionValue,
   useReducedMotion,
   useTransform,
+  type AnimationPlaybackControls,
   type MotionValue,
 } from 'motion/react'
 
@@ -154,7 +156,7 @@ function usePicks(): Pick[] {
 
 /**
  * Whether the deck may play video: on screen, in a visible tab, and not asked to save data or
- * motion. Off screen (including below `90rem`, where the aside is hidden) nothing plays or loads.
+ * motion (`allowed`). Off screen (including below `90rem`, where the aside is hidden) nothing plays or loads.
  */
 function usePlayback(target: React.RefObject<HTMLElement | null>, reduceMotion: boolean) {
   const [inView, setInView] = useState(false)
@@ -177,7 +179,8 @@ function usePlayback(target: React.RefObject<HTMLElement | null>, reduceMotion: 
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [target])
-  return inView && tabVisible && !saveData && !reduceMotion
+  const allowed = !saveData && !reduceMotion
+  return { allowed, canPlay: allowed && inView && tabVisible }
 }
 
 /** The stack's feel. */
@@ -204,6 +207,18 @@ const SETTLE = { type: 'spring', stiffness: 420, damping: 36 } as const
 const LEAVE = { duration: 0.26, ease: [0.32, 0, 0.67, 0] } as const
 /** Previous: the card comes back in from the side it left by and settles. */
 const ENTER = { duration: 0.34, ease: [0.2, 0, 0, 1] } as const
+/** Seconds from one turn to the next while the deck turns by itself: how long the bar takes to reach. */
+const CYCLE = 7
+/** The deck turning by itself. Linear, because each part of it below has its own easing. */
+const TURN = { duration: 1, ease: 'linear' } as const
+/** The reader reaches for the deck partway through a turn: get to the nearer card before they arrive. */
+const TURN_SETTLE = { duration: 0.18, ease: [0.2, 0, 0, 1] } as const
+/** px of a dot, and from one dot to the next. Must match the dots' `w-1.5` and `px-1`. */
+const DOT = 6
+const DOT_STEP = 14
+/** The bar moving to another dot: the end facing it goes first and the other catches up. */
+const BAR_LEAD = { duration: 0.28, ease: [0.2, 0, 0, 1] } as const
+const BAR_TRAIL = { duration: 0.55, ease: [0.2, 0, 0, 1] } as const
 /** The slowest a thrown card leaves at (px/s), so a card held still and let go still goes cleanly. */
 const THROW_MIN_SPEED = 700
 /** How hard a thrown card speeds up once released (px/s²): a toss, not a constant slide. */
@@ -240,8 +255,29 @@ function glide(value: MotionValue<number>, to: number, speed: number, releasedAt
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 
+/** Progress through the part of a turn from `from` to `to`, with no sudden start or stop. */
+const during = (turn: number, from: number, to: number) => {
+  const t = clamp01((turn - from) / (to - from))
+  return t * t * (3 - 2 * t)
+}
+/**
+ * The parts of a turn. The stack moves up while the front card still covers it, so what follows is
+ * a dissolve between two cards in the same place. The old name is gone before the new one shows:
+ * two lines of text fading through each other can't be read.
+ */
+const rise = (turn: number) => during(turn, 0, 0.5)
+const dissolve = (turn: number) => during(turn, 0.35, 1)
+const textOut = (turn: number) => during(turn, 0.3, 0.62)
+const textIn = (turn: number) => during(turn, 0.62, 1)
+
 /** Must match the card's `h-[14.25rem]`: the stage reserves this plus the peek of the cards behind. */
 const CARD_HEIGHT = '14.25rem'
+
+/**
+ * Where the deck was left. Each listing page mounts its own deck, so without this the pick would
+ * jump back to the first on every navigation. Only written in the browser.
+ */
+const left = { index: 0, stopped: false }
 
 const mediaLayoutId = (key: string) => `editor-pick-media-${key}`
 
@@ -257,16 +293,30 @@ const stretchedLink =
  * One motion value, the front card's `x`, drives the whole stack: every card's position is its
  * depth minus how far the front card has been dragged, so a throw that completes hands off to the
  * next state without a jump.
+ *
+ * Left alone it turns by itself. A throw would pull the eye, so there the stack moves up behind the
+ * front card, which then dissolves in place (`turn`). The
+ * bar over the dots reaches for the next one to show when. Pointing at the deck or focusing it holds it, and
+ * using it stops it for good, which is also how a reader turns the movement off.
  */
 export function EditorPicks() {
   const picks = usePicks()
   const n = picks.length
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() => (n > 0 ? left.index % n : 0))
   const reduceMotion = useReducedMotion() ?? false
   const x = useMotionValue(0)
   const spread = useMotionValue(0)
-  const lift = useTransform(() => clamp01(Math.abs(x.get()) / LIFT_AT))
+  const turn = useMotionValue(0)
+  const lift = useTransform(() => {
+    const dragged = clamp01(Math.abs(x.get()) / LIFT_AT)
+    return Math.max(dragged, rise(turn.get()))
+  })
   const busy = useRef(false)
+  // The front pick as of now: handlers that finish a turn first would otherwise read a stale `index`.
+  const front = useRef(index)
+  const turning = useRef<AnimationPlaybackControls | null>(null)
+  // The dots move as a turn starts, with the cards, instead of as a second event after it.
+  const [ahead, setAhead] = useState(false)
   // The side each pick last left by (1 right, -1 left), so Previous retraces its exit.
   const exits = useRef(new Map<string, number>())
   const stage = useRef<HTMLDivElement>(null)
@@ -275,50 +325,114 @@ export function EditorPicks() {
   const [viewer, setViewer] = useState<{ index: number; morph: boolean } | null>(null)
   const [muted, setMuted] = useState(true)
   // The card loops pause while the lightbox plays its own copy.
-  const canPlay = usePlayback(stage, reduceMotion) && !viewer
+  const playback = usePlayback(stage, reduceMotion)
+  const canPlay = playback.canPlay && !viewer
   // Clips wait for the pointer or the keyboard, so the deck doesn't move beside what's being read.
   const [pointed, setPointed] = useState(false)
   const [focused, setFocused] = useState(false)
   const playing = canPlay && (pointed || focused)
 
-  // `flushSync` commits the new order before `x` moves, so no frame shows the old front card snap back.
-  const commit = (next: number) => flushSync(() => setIndex(((next % n) + n) % n))
+  // Hovering or focusing any part of the section, controls included, holds the deck.
+  const [over, setOver] = useState(false)
+  const [within, setWithin] = useState(false)
+  const [stopped, setStopped] = useState(left.stopped)
+  // Whether the deck turns by itself at all, and whether it's running or held right now.
+  const turns = playback.allowed && !stopped && n > 1
+  const auto = turns && canPlay && !over && !within
+
+  const show = (next: number) => {
+    front.current = ((next % n) + n) % n
+    setIndex(front.current)
+    setAhead(false)
+  }
+  // Commits the new order with `x` and `turn` already where it needs them. Motion recomputes the
+  // cards inside the commit, so moving either one after it would paint a frame of the new order at
+  // the old position.
+  const commit = (next: number, from = 0) => {
+    x.jump(from) // jump, not set: also stops the exit tween and drops its velocity
+    turn.jump(0)
+    flushSync(() => show(next))
+  }
+
+  const turnTo = (to: 0 | 1, transition: typeof TURN | typeof TURN_SETTLE) => {
+    turning.current?.stop()
+    const controls = animate(turn, to, transition)
+    turning.current = controls
+    setAhead(to === 1)
+    void controls.then(() => {
+      // Stopped or replaced since: whoever did that owns the deck now.
+      if (turning.current !== controls) return
+      turning.current = null
+      if (to === 1) commit(front.current + 1)
+    })
+  }
+
+  const settleTurn = useEffectEvent(() => {
+    if (!turning.current) return
+    // A focused card has to stay in front, or it goes inert and drops the focus.
+    const keep = stage.current?.contains(document.activeElement) || turn.get() < 0.5
+    turnTo(keep ? 0 : 1, TURN_SETTLE)
+  })
+  useEffect(() => {
+    if (!auto) settleTurn()
+  }, [auto])
+  useEffect(
+    () => () => {
+      turning.current?.stop()
+      turning.current = null
+    },
+    [],
+  )
+  useEffect(() => {
+    left.index = index
+    left.stopped = stopped
+  }, [index, stopped])
+
+  /** The reader is moving the deck: end any turn at the nearer card, and don't start another. */
+  const takeOver = () => {
+    setStopped(true)
+    if (!turning.current) return
+    turning.current.stop()
+    turning.current = null
+    commit(front.current + (turn.get() < 0.5 ? 0 : 1))
+  }
 
   /** `release` is set only by a drag: the card carries on at the hand's speed from that moment. */
   const forward = async (direction = 1, release?: { velocity: number; at: number }) => {
     if (busy.current) return
+    takeOver()
     busy.current = true
-    exits.current.set(picks[index].key, direction)
+    exits.current.set(picks[front.current].key, direction)
     if (!reduceMotion) {
       await (release
         ? glide(x, direction * EXIT_X, release.velocity, release.at)
         : animate(x, direction * EXIT_X, LEAVE))
     }
-    commit(index + 1)
-    x.jump(0) // jump, not set: also stops the exit tween and drops its velocity
+    commit(front.current + 1)
     busy.current = false
   }
 
   const back = async () => {
     if (busy.current) return
+    takeOver()
     busy.current = true
     // A pick that hasn't left yet comes from the right, where the Next button sends cards.
-    const side = exits.current.get(picks[(index - 1 + n) % n].key) ?? 1
-    commit(index - 1)
-    if (!reduceMotion) {
-      x.jump(side * EXIT_X)
-      await animate(x, 0, ENTER)
-    }
+    const side = exits.current.get(picks[(front.current - 1 + n) % n].key) ?? 1
+    commit(front.current - 1, reduceMotion ? 0 : side * EXIT_X)
+    if (!reduceMotion) await animate(x, 0, ENTER)
     busy.current = false
   }
 
-  const open = (at: number) => setViewer({ index: at, morph: true })
+  const open = (at: number) => {
+    takeOver()
+    setViewer({ index: at, morph: true })
+  }
   // Paging in the lightbox moves the deck with it, so closing lands on the card you were watching.
   const page = (step: 1 | -1) => {
     if (!viewer) return
     const next = (viewer.index + step + n) % n
     setViewer({ index: next, morph: false })
-    setIndex(next)
+    show(next)
   }
 
   // The modal hands focus back to the button that opened it, but after paging that card sits
@@ -339,9 +453,11 @@ export function EditorPicks() {
   }, [viewer])
 
   const jump = (to: number) => {
-    if (busy.current || to === index) return
-    if (to === (index + 1) % n) return forward()
-    if (to === (index - 1 + n) % n) return back()
+    if (busy.current) return
+    takeOver()
+    if (to === front.current) return
+    if (to === (front.current + 1) % n) return forward()
+    if (to === (front.current - 1 + n) % n) return back()
     commit(to)
   }
 
@@ -356,9 +472,18 @@ export function EditorPicks() {
 
   if (n === 0) return null
   const current = picks[index]
+  const lit = ahead ? (index + 1) % n : index
 
   return (
-    <section aria-labelledby="editor-picks" aria-roledescription="carousel" onKeyDown={onKeyDown}>
+    <section
+      aria-labelledby="editor-picks"
+      aria-roledescription="carousel"
+      onKeyDown={onKeyDown}
+      onPointerEnter={() => setOver(true)}
+      onPointerLeave={() => setOver(false)}
+      onFocus={() => setWithin(true)}
+      onBlur={(event) => setWithin(event.currentTarget.contains(event.relatedTarget))}
+    >
       <h2 id="editor-picks" className="pb-1 text-sm leading-5 font-medium">
         Editor’s picks
       </h2>
@@ -389,16 +514,18 @@ export function EditorPicks() {
             total={n}
             x={x}
             lift={lift}
+            turn={turn}
             spread={spread}
             draggable={!reduceMotion}
-            canGrab={() => !busy.current}
+            canGrab={() => !busy.current && !turning.current}
             onThrow={forward}
             onSettle={(velocity) => animate(x, 0, { ...SETTLE, velocity })}
           />
         ))}
       </motion.div>
 
-      <p aria-live="polite" className="sr-only">
+      {/* Quiet while the deck turns by itself; it speaks once the reader is the one moving it. */}
+      <p aria-live={auto ? 'off' : 'polite'} className="sr-only">
         {`Pick ${index + 1} of ${n}: ${current.name}`}
       </p>
 
@@ -406,27 +533,16 @@ export function EditorPicks() {
           foreground at low alpha, so it reads the same on paper and in dark mode. */}
       <div className="mt-3 flex items-center justify-center gap-2">
         <StepButton label="Previous pick" icon={ArrowLeft02Icon} onClick={back} />
-        <div className="flex h-8 items-center rounded-full bg-foreground/[0.06] px-2">
-          {picks.map((pick, i) => (
-            <button
-              key={pick.key}
-              type="button"
-              aria-label={`Show ${pick.name}`}
-              aria-current={i === index || undefined}
-              onClick={() => jump(i)}
-              className="group/dot flex h-full items-center px-[3px] outline-none"
-            >
-              <span
-                className={cn(
-                  'block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-ring/60 motion-reduce:transition-none',
-                  i === index
-                    ? 'w-5 bg-foreground/85'
-                    : 'w-1.5 bg-foreground/25 group-hover/dot:bg-foreground/45',
-                )}
-              />
-            </button>
-          ))}
-        </div>
+        <PickDots
+          names={picks.map((pick) => pick.name)}
+          current={index}
+          lit={lit}
+          turns={turns}
+          running={auto}
+          reduceMotion={reduceMotion}
+          onReach={() => turnTo(1, TURN)}
+          onSelect={jump}
+        />
         <StepButton label="Next pick" icon={ArrowRight02Icon} onClick={() => forward()} />
       </div>
       <PickLightbox
@@ -438,6 +554,111 @@ export function EditorPicks() {
         onPage={page}
       />
     </section>
+  )
+}
+
+/**
+ * The dots, with one small bar marking the current pick. While the deck turns by itself the bar
+ * stretches from its dot until it reaches the next; then its tail lets go and it has moved there, as
+ * the card changes. On the last dot it stretches back the way it is about to go.
+ *
+ * The stretch is the deck's clock too: `onReach` is what turns the deck, and holding the deck holds
+ * the bar where it is, so the two can't disagree.
+ */
+function PickDots({
+  names,
+  current,
+  lit,
+  turns,
+  running,
+  reduceMotion,
+  onReach,
+  onSelect,
+}: {
+  names: string[]
+  current: number
+  /** The dot the bar belongs on: the next pick's from the moment a turn starts. */
+  lit: number
+  /** Whether the deck turns by itself at all; if not, the bar stays the size of a dot. */
+  turns: boolean
+  /** Whether it is turning right now, rather than held. */
+  running: boolean
+  reduceMotion: boolean
+  onReach: () => void
+  onSelect: (index: number) => void
+}) {
+  const width = (names.length - 1) * DOT_STEP + DOT
+  const start = useMotionValue(lit * DOT_STEP)
+  const end = useMotionValue(lit * DOT_STEP + DOT)
+  // How far the bar has stretched beyond its two ends, in px: right if positive, left if negative.
+  const reach = useMotionValue(0)
+  // A window onto a strip as wide as the row, so the ends stay round at any length.
+  const clipPath = useTransform(() => {
+    const from = start.get()
+    const to = end.get()
+    const by = reach.get()
+    return `inset(0 ${width - to - Math.max(0, by)}px 0 ${from + Math.min(0, by)}px round ${DOT}px)`
+  })
+
+  const clock = useRef<AnimationPlaybackControls | null>(null)
+  const reached = useEffectEvent(onReach)
+  const last = lit === names.length - 1
+  useEffect(() => {
+    // Move off from the shape the bar has now, stretch included.
+    const by = reach.get()
+    reach.jump(0)
+    start.jump(start.get() + Math.min(0, by))
+    end.jump(end.get() + Math.max(0, by))
+    const at = lit * DOT_STEP
+    if (reduceMotion) {
+      start.jump(at)
+      end.jump(at + DOT)
+      return
+    }
+    const right = at + DOT / 2 >= (start.get() + end.get()) / 2
+    animate(start, at, right ? BAR_TRAIL : BAR_LEAD)
+    animate(end, at + DOT, right ? BAR_LEAD : BAR_TRAIL)
+    if (!turns) return
+    const controls = animate(reach, last ? -DOT_STEP : DOT_STEP, {
+      duration: CYCLE,
+      ease: 'linear',
+      onComplete: () => reached(),
+    })
+    clock.current = controls
+    return () => {
+      controls.stop()
+      clock.current = null
+    }
+  }, [lit, last, turns, reduceMotion, start, end, reach])
+  // After the effect above, so a clock that starts while the deck is held starts held.
+  useEffect(() => {
+    if (running) clock.current?.play()
+    else clock.current?.pause()
+  }, [running, lit, last, turns, reduceMotion])
+
+  return (
+    <div className="flex h-8 items-center rounded-full bg-foreground/[0.06] px-2">
+      <div className="relative flex h-full items-center">
+        {names.map((name, i) => (
+          <button
+            key={name}
+            type="button"
+            aria-label={`Show ${name}`}
+            aria-current={i === current || undefined}
+            onClick={() => onSelect(i)}
+            className="group/dot flex h-full items-center px-1 outline-none"
+          >
+            <span className="block size-1.5 rounded-full bg-foreground/25 transition-colors duration-150 ease-out group-hover/dot:bg-foreground/45 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-ring/60" />
+          </button>
+        ))}
+        {/* Opaque, so the dots it passes over don't show through it. */}
+        <motion.span
+          aria-hidden
+          style={{ clipPath, width }}
+          className="pointer-events-none absolute left-1 h-1.5 bg-foreground"
+        />
+      </div>
+    </div>
   )
 }
 
@@ -472,6 +693,7 @@ function DeckCard({
   total,
   x,
   lift,
+  turn,
   spread,
   draggable,
   canGrab,
@@ -487,6 +709,8 @@ function DeckCard({
   total: number
   x: MotionValue<number>
   lift: MotionValue<number>
+  /** How far the deck has turned by itself, 0 to 1: the front card dissolves instead of leaving. */
+  turn: MotionValue<number>
   spread: MotionValue<number>
   draggable: boolean
   canGrab: () => boolean
@@ -529,13 +753,22 @@ function DeckCard({
     return depthValue.get() === 0 ? lean : 0
   })
   const opacity = useTransform(() => {
-    const leaving = 1 - clamp01((Math.abs(x.get()) - 100) / 190)
+    const leaving = (1 - clamp01((Math.abs(x.get()) - 100) / 190)) * (1 - dissolve(turn.get()))
     // Behind, it fades in as it moves up into the last visible slot, so the stack never pops.
     const behind = clamp01(DECK.visible - place.get())
     return depthValue.get() === 0 ? leaving : behind
   })
   // Cards behind show only their outline; their text would just be noise.
   const contentOpacity = useTransform(() => 1 - clamp01(place.get()) * 0.85)
+  const textOpacity = useTransform(() => {
+    const d = depthValue.get()
+    const t = turn.get()
+    if (d === 0) return 1 - textOut(t)
+    // Only while turning: a drag shows the next card's name as the front card uncovers it.
+    return d === 1 && t > 0 ? textIn(t) : 1
+  })
+  // The front card's shadow, handed over with the front instead of switching on arrival.
+  const shade = useTransform(() => 1 - clamp01(place.get()))
 
   /*
    * A hand-rolled horizontal drag. The pointer is only captured once it has moved, so a plain
@@ -613,16 +846,18 @@ function DeckCard({
         zIndex: total - depth,
       }}
       className={cn(
-        'absolute inset-x-0 top-0 flex h-[14.25rem] touch-pan-y flex-col will-change-transform rounded-xl border bg-card p-1.5 select-none [&_*]:[-webkit-user-drag:none]',
+        'absolute inset-x-0 top-0 flex h-[14.25rem] touch-pan-y flex-col will-change-transform rounded-xl border bg-card p-1.5 shadow-[0_1px_2px_rgb(34_33_31/0.05)] select-none [&_*]:[-webkit-user-drag:none]',
         // The front card is always at full size, so it can lean around its middle; the cards
         // behind shrink toward their bottom edge, which keeps their peek the same at every depth.
-        isFront ? 'origin-center' : 'origin-bottom',
-        isFront
-          ? 'group/card cursor-grab shadow-[0_1px_2px_rgb(34_33_31/0.05),0_14px_32px_-18px_rgb(34_33_31/0.28)] active:cursor-grabbing dark:shadow-[0_14px_32px_-18px_rgb(0_0_0/0.8)] dark:ring-1 dark:ring-foreground/[0.03] dark:ring-inset'
-          : 'shadow-[0_1px_2px_rgb(34_33_31/0.04)]',
+        isFront ? 'group/card origin-center cursor-grab active:cursor-grabbing' : 'origin-bottom',
         depth === 1 && 'cursor-pointer',
       )}
     >
+      <motion.span
+        aria-hidden
+        style={{ opacity: shade }}
+        className="pointer-events-none absolute -inset-px rounded-xl shadow-[0_14px_32px_-18px_rgb(34_33_31/0.28)] dark:shadow-[0_14px_32px_-18px_rgb(0_0_0/0.8)] dark:ring-1 dark:ring-foreground/[0.03] dark:ring-inset"
+      />
       <motion.div style={{ opacity: contentOpacity }} className="flex h-full flex-col">
         {/* Inner radius = card radius minus its 6px padding, so the two curves stay concentric. */}
         {/* Sits above the card's stretched skill link: the video opens the lightbox, the rest of
@@ -656,7 +891,10 @@ function DeckCard({
         {/* Name on its own line, then who made it and how far it has travelled: the same type as a
             directory row, so a pick reads as one of the listing's skills. The top padding matches
             the card's own, so the text sits as far from the media as from the card's edge. */}
-        <div className="flex min-h-0 flex-1 flex-col justify-center gap-1 px-2 pt-1.5">
+        <motion.div
+          style={{ opacity: textOpacity }}
+          className="flex min-h-0 flex-1 flex-col justify-center gap-1 px-2 pt-1.5"
+        >
           <h3 className="truncate text-base leading-5 font-medium tracking-[-0.011em] text-foreground">
             {'skill' in link ? (
               <Link
@@ -694,7 +932,7 @@ function DeckCard({
               </span>
             )}
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </motion.article>
   )
