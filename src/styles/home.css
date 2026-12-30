@@ -95,6 +95,12 @@
   line-height: 0.95;
   /* The T's bar starts inside its advance width: pull it out to the text edge below. */
   margin-left: -0.035em;
+  /*
+   * Safari draws the pencil again whenever the headline changes, which is too slow for every frame
+   * of the wipe. So it doesn't inherit the line's place, and has a layer of its own.
+   */
+  --wipe: 0;
+  will-change: transform;
 }
 
 [data-slot='hero-line'] {

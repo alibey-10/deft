@@ -14,6 +14,7 @@ import {
 import { GenericHero } from '#/components/home/generic-hero.tsx'
 import { HeroActions } from '#/components/home/hero-actions.tsx'
 import { HeroIndex } from '#/components/home/hero-index.tsx'
+import { PencilText } from '#/components/pencil-text.tsx'
 
 /** Where the line rests, as a percentage of the stage that is crafted. */
 const REST = 68
@@ -155,9 +156,11 @@ export function HeroWipe() {
         <div data-slot="hero-crafted">
           <div className="mx-auto flex h-full max-w-[100rem] flex-col px-(--gutter) pt-8 pb-16 md:pt-[clamp(1.5rem,6svh,5rem)]">
             <h1 id="home-title" data-slot="hero-title">
-              Teach <br />
-              your agent <br />
-              good design.
+              <PencilText>
+                Teach <br />
+                your agent <br />
+                good design.
+              </PencilText>
             </h1>
             <p className="mt-6 max-w-[30rem] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.45] text-balance text-muted-foreground md:mt-[clamp(1.75rem,5svh,3.25rem)]">
               A directory of design skills for coding agents, by Anthropic, Figma, Google and
