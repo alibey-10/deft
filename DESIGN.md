@@ -335,6 +335,10 @@ The one thing to copy, so it is the darkest thing on the page. A 48px slab with 
 
 The main unit of the directory. One 64px row from 48rem up: avatar, name, a description of up to two lines, date and stars. The name column is 15rem, and 17rem from 80rem up, so the description gets the spare width. Topic and author pages show 30 rows, then a _Show more_ button. Inset hairlines separate rows. On hover or focus the row gains a Card fill, a hairline ring and a 2px Redline bar on the left, and the hairlines beside it fade.
 
+### Pencil headline
+
+The homepage's headline looks drawn in pencil (`pencil-text.tsx`): its edges wander and paper grain shows through. From 48rem the hand is broader and the grain coarser, so it looks like the same pencil at every size. It is live text in Hanken Grotesk under an SVG filter, so it takes the theme's Ink. Only the homepage's title has it. Never use it on text under 44px. With more contrast requested, in forced colours and in print, the type is clean.
+
 ### Scroll-under list
 
 A list that passes under a stuck bar with some depth (`ui/scroll-under.tsx`). The bar casts a soft shadow once the list goes under it. The effect follows the scroll and has two variants:

@@ -893,6 +893,28 @@ body {
 }
 
 /*
+ * Text drawn in pencil (components/pencil-text.tsx). Clean where contrast matters more. No wider
+ * than its text, so there is less to draw.
+ */
+[data-slot='pencil-text'] {
+  display: block;
+  width: fit-content;
+  filter: url('#pencil');
+}
+
+@media (min-width: 48rem) {
+  [data-slot='pencil-text'] {
+    filter: url('#pencil-large');
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active), print {
+  [data-slot='pencil-text'] {
+    filter: none;
+  }
+}
+
+/*
  * Page transitions (lib/page-transition.ts). The frame of the site (header, sidebar, editor's
  * picks) is captured apart from the page, so it holds still while the content hands over: the old
  * page clears quickly, the new one fades in over a short rise. Going back, it settles down instead,
