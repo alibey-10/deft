@@ -1,3 +1,4 @@
+import defaultLogo from '../../../public/brands/default.svg?raw'
 import nvidia from '../../../public/brands/nvidia.svg?raw'
 import { getBrandGuide, type BrandGuide } from '#/data/brand-guides.ts'
 import { loadBrandGuideCopy } from '#/lib/brand-guide-source.server.ts'
@@ -8,7 +9,10 @@ import { cardExcerpt } from '#/lib/og/skill-card-text.ts'
 import { parseBrandGuide } from '#/lib/skill-content.ts'
 
 /** Logos from `public`, which the Worker can't fetch from itself. */
-const OWN_LOGOS: Record<string, string> = { '/brands/nvidia.svg': nvidia }
+const OWN_LOGOS: Record<string, string> = {
+  '/brands/default.svg': defaultLogo,
+  '/brands/nvidia.svg': nvidia,
+}
 
 const loadLogo = async ({ github, logo }: BrandGuide) =>
   logo && logo in OWN_LOGOS

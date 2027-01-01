@@ -13,6 +13,19 @@
 export type Takeaways = { points: string[]; contentHash: string }
 
 export const designMdTakeaways: Record<string, Takeaways | undefined> = {
+  asana: {
+    contentHash: 'e5a71b4a6519ecb0813348edb0144a0806786ec8efecaa48130dc002fd6141ac',
+    points: [
+      'Use the horizontal lockup unless space is tight.',
+      'Keep clear space as tall as the symbol.',
+      'Never recolor, stretch or add effects to the logo.',
+      'Keep the symbol paired with the wordmark.',
+      'Place partner logos at equal optical size.',
+      'Put your mark first when you lead the pairing.',
+      'Treat the name as an adjective, never a verb.',
+      'Do not imply a partnership you do not have.',
+    ],
+  },
   'ant-design': {
     contentHash: 'ed8ca7e3692a1a05980b09af24669c9a97a23d7c4f3421cf33e3eaeed989f5a9',
     points: [
@@ -58,6 +71,33 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Leave room for text to grow in translation.',
     ],
   },
+  browserbase: {
+    contentHash: '29598075a822201dbf9c9d69297ed08ad7affb9df1fc169caae618e69d947aa6',
+    points: [
+      'Use the full logo unless space is tight.',
+      'Save the symbol for icons, avatars and favicons.',
+      'Use the wordmark when the name should lead.',
+      'Pick the logo version made for that background.',
+      'Never invent a new lockup of the mark.',
+      'Never recolor the logo outside the approved set.',
+      'Keep secondary colors for small accents only.',
+    ],
+  },
+  axiom: {
+    contentHash: 'd67cf92acd9479da623cce62eec7c0b9a8eff659990bab20f7ef9c452158c24b',
+    points: [
+      'Let one accent mark what people can act on.',
+      'The rarer the accent, the more it says.',
+      'Status colors only ever describe a state.',
+      'Give each level of text its own contrast.',
+      'Use weight and contrast before bigger type.',
+      'Hold long text to one fixed column.',
+      'Save monospace for code, values and labels.',
+      'Borders shape the page, shadows lift what floats.',
+      'Darken bright colors when they carry text on white.',
+      'Hide the framework behind your own look.',
+    ],
+  },
   cal: {
     contentHash: '35ac1e1377efd7d02b6c5fb0f98c7cb5b0731edeb260c987af178ae5406b8746',
     points: [
@@ -95,6 +135,16 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Texture can make digital products feel more human.',
     ],
   },
+  convex: {
+    contentHash: 'f254803d52d2d0e35b03eaf6d0dceafe262b15ad8fcc11185bf9619db97350ce',
+    points: [
+      'Leave the logo files exactly as supplied.',
+      'Keep the built-in clear space around the mark.',
+      'Use brand colors sparingly beside warm neutrals.',
+      'Switch to black or white when contrast is weak.',
+      'Never invent new colors for the logo.',
+    ],
+  },
   clerk: {
     contentHash: 'd3e48fe72c0f6755b88641421b25472c28dc2c5b1971ace6af4cf520b6b395e0',
     points: [
@@ -108,6 +158,21 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Gate motion behind reduced-motion checks.',
       'Keep tap targets at least 44 pixels.',
       'Style embedded auth through its appearance API.',
+    ],
+  },
+  default: {
+    contentHash: '168a65ea80b2293910ef6a92d9d10c12101861f1cbbab866fdcc29da309dcbf7',
+    points: [
+      'Set hierarchy with opacity before reaching for color.',
+      'Keep color for status, never for decoration.',
+      'Pick blur from a fixed scale, not by eye.',
+      'Give paired buttons exactly the same size.',
+      'Match the space above a header to the space below it.',
+      'Keep mockup colors out of the page itself.',
+      'Use one light section to break up a dark page.',
+      'Keep motion short and eased, never bouncy.',
+      'Say what the product does, not how it feels.',
+      'Reuse a component before you build a new one.',
     ],
   },
   framer: {
@@ -125,6 +190,17 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Offer real product shots for articles and press.',
     ],
   },
+  flora: {
+    contentHash: 'd855550d98ecc6b7b32fed476470bec9b4e4f6d711e8b790eeeaf9248adeaa5d',
+    points: [
+      'Write the name one way and keep that spelling.',
+      'Keep the symbol paired with the wordmark.',
+      'Use the symbol alone only when space is tight.',
+      'Leave clear space as tall as the symbol.',
+      'Never stretch, rotate or recompose the lockup.',
+      'Give partner logos room and a balanced size.',
+    ],
+  },
   firecrawl: {
     contentHash: '3a22293f56ee294aac61041702973062782a8d0ca1e526b69c92b2093c73ad06',
     points: [
@@ -138,6 +214,31 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Toasts name what changed and skip successfully.',
       'Pair status color with an icon or label.',
       'Keep one radius family in a single view.',
+    ],
+  },
+  hashnode: {
+    contentHash: '281aee75834786a9d6df414e45c3daaf89819f7b5607919121f34982e7b57d37',
+    points: [
+      'Let quiet neutrals keep long reading calm.',
+      'Make the primary color a near-black or near-white.',
+      'Save each accent for one product meaning.',
+      'Build hierarchy with weight, size and surface.',
+      'Give the dark theme its own ladder of tones.',
+    ],
+  },
+  harness: {
+    contentHash: '321fcab16f24b7f0a11c8c2d40912b6c0f9626ca312e8893f6eb3d2a9fd9e56e',
+    points: [
+      'Keep the surface quiet so the data can be loud.',
+      'Components use named roles, never raw colors.',
+      'Separate with a border before you try a shadow.',
+      'Shadows belong to what floats, not to cards.',
+      'Two font weights on a surface is enough.',
+      'Allow one primary action on each surface.',
+      'Save pill shapes for badges, counters and avatars.',
+      'Never remove a focus ring without replacing it.',
+      'Every component has to work in light and dark.',
+      'Add a new color to every theme or not at all.',
     ],
   },
   infisical: {
@@ -215,6 +316,16 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Never mix product and marketing accents on one surface.',
     ],
   },
+  modal: {
+    contentHash: 'ac7b8c5140f3560a2b59053ce1826315054514e35f637ac5fb0430ddb9fcb4bf',
+    points: [
+      'Use the lockup first and the mark in square spaces.',
+      'Keep the original logo colors and proportions.',
+      'Lead with black, then off-white, then one accent.',
+      'Save the accent for small highlights, not fills.',
+      'Offer founder photos only for press and partners.',
+    ],
+  },
   mintlify: {
     contentHash: '1c16c09f6bffeabfc73683ef4bef02ff143df03539a630ee6a1899358bfb0d87',
     points: [
@@ -230,6 +341,21 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Blend borders into shadows for one soft edge.',
     ],
   },
+  morphic: {
+    contentHash: '93bfea27fcf0c6bdb584a65a2353f8abfaf7c1137d836f1ed4b4e0b254cbb33d',
+    points: [
+      'Keep backgrounds quiet so the content can be loud.',
+      'Use one primary action on each view.',
+      'Layer controls with translucent fills, not new grays.',
+      'Build depth from surface lightness, not shadows.',
+      'Keep type small and tight in a dense tool.',
+      'Stop headings at semibold, never bold.',
+      'Use accent colors to tag content, never chrome.',
+      'Do not invent a light theme for a dark product.',
+      'Keep nested corners smaller than their container.',
+      'Show a visible focus state on every control.',
+    ],
+  },
   mixpanel: {
     contentHash: '273dd95740c3fd6cca1f00eb7f5f338f6e6c31d077abc1a836f8241b265ba17b',
     points: [
@@ -243,6 +369,21 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Celebrate progress and take the shame out of failure.',
       'Icons are small accents, never the main attraction.',
       'Save the code font for technical details.',
+    ],
+  },
+  neon: {
+    contentHash: '8a0054a47ab0cda8ab5e952ca18c58bf7eadf873a962a8e0398974a35f29d9b1',
+    points: [
+      'Use the accent for highlights, not large fills.',
+      'Let button shape separate big actions from small ones.',
+      'Keep panels square with a thin border.',
+      'Keep surfaces flat and only slightly lighter.',
+      'Name a free fallback for a licensed typeface.',
+      'Use the logo files as they are.',
+      'Leave clear space as tall as the symbol.',
+      'Pick the logo file by its background.',
+      'Show the symbol alone only when space is tight.',
+      'Keep headings short and in sentence case.',
     ],
   },
   nuxt: {
@@ -330,6 +471,18 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Avoid bold type, even in headings.',
     ],
   },
+  posthog: {
+    contentHash: 'a7156ce90814368935dc899e9f0f08152daf5f847ff9de75b039a0e70f32b0b8',
+    points: [
+      'Use the full-color logo by default.',
+      'On dark backgrounds, switch to the light logo.',
+      'Save the logomark for favicons and app icons.',
+      'Never recolor the mark to fake a dark version.',
+      'Say a product works with the brand, not that it is official.',
+      'Keep mascot art out of marketing without permission.',
+      'Give vendors vector logos, hex colors and font files.',
+    ],
+  },
   prisma: {
     contentHash: '9fcc245ed16f7944a5642db8e6fb362a3c487c6faf709309d32515991bee7753',
     points: [
@@ -343,6 +496,21 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Every “learn more” link looks the same.',
       'Background texture should be barely noticeable.',
       'Give each font weight its own job.',
+    ],
+  },
+  revenuecat: {
+    contentHash: '444f29cacdebd9b1097aef6aee49d52da22ff3f7b09efc380833256cbeba0e19',
+    points: [
+      'Protect facts and constraints before visual polish.',
+      'Start with the reader’s job, not the page type.',
+      'Pair one filled button with one text link.',
+      'Alternate section backgrounds instead of adding borders.',
+      'Cards are earned, and they are never nested.',
+      'Keep headings, buttons and labels in sentence case.',
+      'Default to stillness, with short color transitions.',
+      'Charts keep honest scales and visible units.',
+      'Never shrink one heading because its string is longer.',
+      'Inspect the first viewport on desktop and mobile.',
     ],
   },
   resend: {
@@ -360,6 +528,21 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Never use a secondary symbol as the main logo.',
     ],
   },
+  trigger: {
+    contentHash: '2dad662ca945c7c3fcc57582f859122aab390b9ea407e4bbab3b99333085337b',
+    points: [
+      'Copy the closest live page when a rule is missing.',
+      'Use the supplied logo files as they are.',
+      'Keep pages dark, with one fill for the main action.',
+      'Give links their own color, separate from buttons.',
+      'Keep one typeface each for headings, body and code.',
+      'Hold content to a fixed width and column grid.',
+      'Pick lockup or mark by how much room you have.',
+      'Use different logo files on light and dark.',
+      'Keep body text quieter than the headings.',
+      'Partner pages should still look like the product.',
+    ],
+  },
   twenty: {
     contentHash: 'b2330d522e4af6566c038375a2816a8cfcb6cd631011df4502a30dd46766e33a',
     points: [
@@ -373,6 +556,62 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Truncate long text and offer the full value.',
       'Keep one name for each concept everywhere.',
       'Check the change in its real parent screen.',
+    ],
+  },
+  rootly: {
+    contentHash: '27ea06d8e22232304af80696a0a58abdb808f0f6b22994d03d34e3449b38de7b',
+    points: [
+      'Offer the glyph, word mark and full logo.',
+      'Give each logo a light and a dark file.',
+      'Keep one brand color for identity moments.',
+      'Give each type size a fixed job on the page.',
+      'Use illustration as atmosphere, not as a logo.',
+    ],
+  },
+  scale: {
+    contentHash: 'c638db5d16105ff818fe09c4778284408fe94823818fb791d9a7e4950f193b93',
+    points: [
+      'Keep the page flat, with no shadows or glow.',
+      'Use a simple spacing rhythm of three steps.',
+      'Give cards one generous default corner radius.',
+      'Tokenize text, border and fill by their job.',
+      'Prefer filled icons over hand-drawn paths.',
+      'Keep icon weight lighter than the title.',
+      'Swap theme surfaces instead of fading the text.',
+      'Use neutral gray as the default second color.',
+      'Start from the styleguide before a new page.',
+      'Keep images transparent against the page.',
+    ],
+  },
+  seline: {
+    contentHash: 'f2f429ea59c728740441dc02facc2b0107a73364e519f46f7a6a2ee5d6e336d5',
+    points: [
+      'Use the wide logo wherever there is room.',
+      'Save the mark for favicons, icons and avatars.',
+      'Never recolor, stretch or add effects to the logo.',
+      'Keep avatars separate from the official logo.',
+      'Give headings and body text different typefaces.',
+    ],
+  },
+  sparkles: {
+    contentHash: '9142dbbbad39d54bc085ebc422b3a5013fbb67009e89211fcb2ab70d15fd3c86',
+    points: [
+      'Use the wordmark when the name needs context.',
+      'Use the compact mark where the brand is known.',
+      'Pick light, dark or color art for the background.',
+      'Never stretch, crop, rotate or recolor the mark.',
+      'Keep mascots playful and the logo formal.',
+    ],
+  },
+  substack: {
+    contentHash: '252f526fbad384e74f4cc9623738f927710d4b6f787be4822c339d631b552ac2',
+    points: [
+      'Use only the logos the brand itself provides.',
+      'Never change color, proportions or lettering.',
+      'Leave white space around the logo.',
+      'Credit the original publication by its full name.',
+      'Never imply a partnership without written permission.',
+      'Do not put the logo on merchandise.',
     ],
   },
   supabase: {
@@ -396,6 +635,18 @@ export const designMdTakeaways: Record<string, Takeaways | undefined> = {
       'Build the palette from a few color families.',
       'Use one typeface for headlines and body text.',
       'Tell people the story behind your typeface.',
+    ],
+  },
+  vapi: {
+    contentHash: 'cca7ff68f9daf0ab13fe13607c59f0fcd001a7ea7d5989d12af3821284a58274',
+    points: [
+      'Spell the name one way, including the capital.',
+      'Tell people how to pronounce the name.',
+      'Use the wordmark whenever space allows.',
+      'Save the mark for tight layouts and icon grids.',
+      'Leave generous space around every brand asset.',
+      'Keep the palette to a few colors, with one accent.',
+      'Never alter the files or imply an endorsement.',
     ],
   },
   vercel: {

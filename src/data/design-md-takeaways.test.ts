@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vite-plus/test'
 import { brandGuides, getBrandGuideGroup } from './brand-guides.ts'
 import { designMdTakeaways } from './design-md-takeaways.ts'
 
-/** Words that would tie a takeaway to one listed brand. */
+/** Words that would tie a takeaway to one listed brand, without the ones everyone uses. */
 const brandWords = brandGuides
   .flatMap((guide) => [guide.brand, ...guide.brand.split(' ')])
-  .filter((word) => word !== 'AI')
+  .filter((word) => !['AI', 'Default'].includes(word))
 
 describe('designMdTakeaways', () => {
   it('covers every listed guide and no others', () => {

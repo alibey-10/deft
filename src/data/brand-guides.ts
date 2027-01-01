@@ -7,8 +7,8 @@ type Serving = 'accept' | 'user-agent'
 export type BrandGuide = {
   slug: string
   brand: string
-  /** GitHub organization, for the logo. */
-  github: string
+  /** GitHub organization, for the logo. Left out when the brand has none; it needs a `logo` then. */
+  github?: string
   /** Logo to use when the organization's is another brand's, or too detailed for a small circle. */
   logo?: string
   /** One line for lists. */
@@ -86,6 +86,17 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         href: 'https://atlassian.design/DESIGN.md',
       },
       {
+        slug: 'axiom',
+        brand: 'Axiom',
+        github: 'axiomhq',
+        description: 'A dense, dark docs site where one accent marks what you can act on.',
+        covers: 'docs color and type',
+        summary:
+          'Axiom’s official DESIGN.md for its docs. Graphite layers, a scarce orange signal, a fixed reading column, tight corners, and shadows only on what floats.',
+        href: 'https://github.com/axiomhq/docs/blob/main/DESIGN.md',
+        rawUrl: 'https://raw.githubusercontent.com/axiomhq/docs/main/DESIGN.md',
+      },
+      {
         slug: 'clerk',
         brand: 'Clerk',
         github: 'clerk',
@@ -106,6 +117,16 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         href: 'https://brand.composio.dev/guidelines.md',
       },
       {
+        slug: 'default',
+        brand: 'Default',
+        logo: '/brands/default.svg',
+        description: 'Dark marketing site where opacity, not color, sets the hierarchy.',
+        covers: 'color, glass and motion',
+        summary:
+          'Default’s official design.md for its marketing site. White text at four opacities, a fixed blur scale for glass, section spacing, motion and voice rules.',
+        href: 'https://www.default.com/design.md',
+      },
+      {
         slug: 'firecrawl',
         brand: 'Firecrawl',
         github: 'firecrawl',
@@ -114,6 +135,17 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         summary:
           'Firecrawl’s official design.md. Semantic light and dark tokens, one brand accent, type roles, spacing, components, motion and copy rules.',
         href: 'https://www.firecrawl.dev/design.md',
+      },
+      {
+        slug: 'harness',
+        brand: 'Harness',
+        github: 'harness',
+        description: 'Tokens and components for dense, multi-theme product screens.',
+        covers: 'tokens and components',
+        summary:
+          'The official DESIGN.md for Canary, the Harness design system. Two-layer color tokens, type roles, borders before shadows, and rules for dense product UI.',
+        href: 'https://github.com/harness/canary/blob/main/DESIGN.md',
+        rawUrl: 'https://raw.githubusercontent.com/harness/canary/main/DESIGN.md',
       },
       {
         slug: 'infisical',
@@ -176,6 +208,26 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         summary:
           'Mixpanel’s official brand guidelines, written as an agent skill. Color, type, grid and logo rules, plus the words it bans and the terms it prefers.',
         href: 'https://brand.mixpanel.com/skill.md',
+      },
+      {
+        slug: 'morphic',
+        brand: 'Morphic',
+        logo: 'https://morphic.com/apple-touch-icon.png',
+        description: 'Dark studio UI where media stays louder than the chrome.',
+        covers: 'tokens and components',
+        summary:
+          'Morphic’s official DESIGN.md. Dark gray surfaces, one blue action, small type, translucent layers, and media kept louder than the chrome around it.',
+        href: 'https://morphic.com/DESIGN.md',
+      },
+      {
+        slug: 'neon',
+        brand: 'Neon',
+        github: 'neondatabase',
+        description: 'How to match neon.com: colors, type, logo files and UI style.',
+        covers: 'colors, logo and UI style',
+        summary:
+          'Neon’s official design.md for partners and integrations. Green accents on black, pill buttons with square panels, type, logo files and clear space.',
+        href: 'https://neon.com/design.md',
       },
       {
         slug: 'nuxt',
@@ -243,6 +295,36 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         href: 'https://resend.com/design.md',
       },
       {
+        slug: 'revenuecat',
+        brand: 'RevenueCat',
+        github: 'RevenueCat',
+        description: 'Marketing pages with pill buttons, earned cards and honest proof.',
+        covers: 'pages, type and checks',
+        summary:
+          'RevenueCat’s official design.md. How to plan a page, set type and color, earn cards, keep charts honest, and reject generated-looking habits.',
+        href: 'https://www.revenuecat.com/design.md',
+      },
+      {
+        slug: 'scale',
+        brand: 'Scale',
+        github: 'scaleapi',
+        description: 'Flat marketing pages with cream surfaces and filled icons.',
+        covers: 'layout, type and icons',
+        summary:
+          'Scale’s official design.md for its website. Cream canvas, flat surfaces, a simple spacing rhythm, filled icons, and no shadows or glow.',
+        href: 'https://scale.com/design.md',
+      },
+      {
+        slug: 'trigger',
+        brand: 'Trigger.dev',
+        github: 'triggerdotdev',
+        description: 'Dark pages with logo files, a short palette and three typefaces.',
+        covers: 'logo, color and type',
+        summary:
+          'Trigger.dev’s official design.md. Logo files for light and dark, a dark palette, heading and body fonts, and a fixed content width.',
+        href: 'https://trigger.dev/design.md',
+      },
+      {
         slug: 'twenty',
         brand: 'Twenty',
         github: 'twentyhq',
@@ -281,6 +363,27 @@ export const brandGuideGroups: BrandGuideGroup[] = [
     prompt: (guide) => `Follow ${savedAs(guide)} wherever the ${guide.brand} name or logo appears.`,
     guides: [
       {
+        slug: 'asana',
+        brand: 'Asana',
+        github: 'Asana',
+        description: 'Logo lockups, clear space, color rules and partner pairing.',
+        covers: 'logo, color and partners',
+        summary:
+          'Asana’s official brand guidelines. Horizontal and vertical lockups, clear space, approved colors, logo don’ts, and how to pair with a partner.',
+        href: 'https://asana.com/brand.md',
+      },
+      {
+        slug: 'browserbase',
+        brand: 'Browserbase',
+        github: 'browserbase',
+        description: 'Logo, symbol, wordmark, colors, type and what not to do.',
+        covers: 'logo, colors and type',
+        summary:
+          'Browserbase’s official brand guidelines. Full logo, symbol and wordmark, approved colors, type, and the lockups and recolors to avoid.',
+        href: 'https://www.browserbase.com/brand',
+        serving: 'accept',
+      },
+      {
         slug: 'cal',
         brand: 'Cal.com',
         github: 'calcom',
@@ -290,6 +393,17 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         summary:
           'Cal.com’s official brand guidelines: a brand kit to download, the Lucide icons it uses and a list of its coss.com UI components with what each one does.',
         href: 'https://cal.com/brand.md',
+      },
+      {
+        slug: 'convex',
+        brand: 'Convex',
+        github: 'convex',
+        description: 'Logo, symbol construction, brand colors and don’ts.',
+        covers: 'logo, symbol and colors',
+        summary:
+          'Convex’s official brand guidelines. Logo downloads, how the symbol is built, the three brand colors, and the changes the logo must not get.',
+        href: 'https://www.convex.dev/brand',
+        serving: 'accept',
       },
       {
         slug: 'elevenlabs',
@@ -303,6 +417,16 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         serving: 'accept',
       },
       {
+        slug: 'flora',
+        brand: 'FLORA',
+        github: 'florafauna-ai',
+        description: 'How to write the name, size the logo and leave clear space.',
+        covers: 'name, logo and spacing',
+        summary:
+          'FLORA’s official brand guidelines. The name in all caps, minimum sizes, clear space, lockup rules, and how to place partner logos beside it.',
+        href: 'https://flora.ai/brand.md',
+      },
+      {
         slug: 'framer',
         brand: 'Framer',
         github: 'framer',
@@ -314,6 +438,16 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         serving: 'accept',
       },
       {
+        slug: 'hashnode',
+        brand: 'Hashnode',
+        github: 'Hashnode',
+        description: 'Graphite palette, logo files and why the accents stay rare.',
+        covers: 'logo, colors and type',
+        summary:
+          'Hashnode’s official brand guide. Graphite neutrals, a monochrome primary, rare accent colors, logo files, and dark mode designed first.',
+        href: 'https://hashnode.com/brand.md',
+      },
+      {
         slug: 'linear',
         brand: 'Linear',
         github: 'linear',
@@ -322,6 +456,16 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         summary:
           'Linear’s official brand guidelines: how to write the name, when to use the wordmark, the logo or the icon, and a download with every brand asset.',
         href: 'https://linear.app/brand.md',
+      },
+      {
+        slug: 'modal',
+        brand: 'Modal',
+        github: 'modal-labs',
+        description: 'Logo lockups, three brand colors and press photography.',
+        covers: 'logo, colors and photos',
+        summary:
+          'Modal’s official brand kit. Lockup and mark for light and dark, three brand colors, a download, and founder photos for press use.',
+        href: 'https://modal.com/brand.md',
       },
       {
         slug: 'opencode',
@@ -346,6 +490,59 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         serving: 'accept',
       },
       {
+        slug: 'posthog',
+        brand: 'PostHog',
+        github: 'PostHog',
+        description: 'Logo versions, third-party naming and mascot limits.',
+        covers: 'logo, colors and usage',
+        summary:
+          'PostHog’s official brand guidelines. Which logo to use where, how others may name the product, and why the mascot needs permission.',
+        href: 'https://posthog.com/handbook/brand/assets',
+        serving: 'accept',
+      },
+      {
+        slug: 'rootly',
+        brand: 'Rootly',
+        github: 'rootlyhq',
+        description: 'Logo files, palette, type scale and illustration style.',
+        covers: 'logo, color and type',
+        summary:
+          'Rootly’s official brand book. Logo, glyph and word mark downloads, the brand color, a type scale, and the illustration style.',
+        href: 'https://rootly.com/brand.md',
+      },
+      {
+        slug: 'seline',
+        brand: 'Seline',
+        github: 'getseline',
+        description: 'Wide logo, mark, avatars, colors and the two typefaces.',
+        covers: 'logo, colors and type',
+        summary:
+          'Seline’s official brand assets. Wide logo and mark for light and dark, avatars, brand colors, and the heading and body typefaces.',
+        href: 'https://seline.com/brand',
+        serving: 'accept',
+      },
+      {
+        slug: 'sparkles',
+        brand: 'Sparkles',
+        github: 'sparkles-dev',
+        description: 'Wordmark, logomark, mascots and how to keep the mark intact.',
+        covers: 'logo, mascot and usage',
+        summary:
+          'Sparkles’ official brand assets. When to use the wordmark or logomark, contrast on light and dark, and the rule against altering files.',
+        href: 'https://sparkles.dev/brand',
+        serving: 'accept',
+      },
+      {
+        slug: 'substack',
+        brand: 'Substack',
+        github: 'substackinc',
+        description: 'Logo downloads, credit rules and trademark limits.',
+        covers: 'logo, credit and rules',
+        summary:
+          'Substack’s official brand guidelines. Logo and wordmark downloads, how to credit a publication, and the trademark uses that are not allowed.',
+        href: 'https://substack.com/brand.md',
+      },
+      {
         slug: 'supabase',
         brand: 'Supabase',
         github: 'supabase',
@@ -364,6 +561,17 @@ export const brandGuideGroups: BrandGuideGroup[] = [
         summary:
           'Together AI’s official brand guidelines. The logo package to download, and the story of The Future, the typeface it uses for headlines and body text.',
         href: 'https://www.together.ai/brand',
+        serving: 'accept',
+      },
+      {
+        slug: 'vapi',
+        brand: 'Vapi',
+        github: 'VapiAI',
+        description: 'How to write the name, space the logo and use three colors.',
+        covers: 'name, logo and colors',
+        summary:
+          'Vapi’s official brand guidelines. How to spell and say the name, when to use the wordmark or mark, clear space, and three brand colors.',
+        href: 'https://vapi.ai/brand',
         serving: 'accept',
       },
     ],

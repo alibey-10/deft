@@ -42,7 +42,7 @@ describe('brand guides', () => {
       'ant-design',
       'assistant-ui',
       'atlassian',
-      'clerk',
+      'axiom',
     ])
     for (const f of guides) expect(relatedBrandGuides(f)).not.toContain(f)
   })
